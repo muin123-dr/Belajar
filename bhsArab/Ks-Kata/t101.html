@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alhamdulillah - Notifikasi Juara Hafalan Kosa Kata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Baloo 2', 'Segoe UI', Tahoma, sans-serif;
+    background: #ffe9a8;
+    color: #2b2b2b;
+    overflow-x: hidden;
+  }
+  .ar {
+    font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+  }
+
+  /* ============ PAGE SYSTEM ============ */
+  .page { display: none; min-height: 100vh; padding: 26px 16px 70px; }
+  .page.active { display: block; animation: fadeIn .45s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ============ HOME / NOTIFIKASI JUARA ============ */
+  .page-home {
+    background:
+      radial-gradient(circle at 15% 8%, #fff6c2 0%, rgba(255,246,194,0) 52%),
+      radial-gradient(circle at 88% 92%, #ffc4e1 0%, rgba(255,196,225,0) 52%),
+      linear-gradient(135deg, #ffd93b 0%, #ffab3d 42%, #ff6fa5 100%);
+  }
+  .page-home.active { display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative; }
+
+  .confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .confetti-layer span {
+    position: absolute;
+    animation: floaty 3.4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.12));
+    opacity: .95;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+    50% { transform: translateY(-22px) rotate(14deg) scale(1.15); }
+  }
+
+  .home-card {
+    position: relative;
+    z-index: 3;
+    width: min(720px, 96vw);
+    background: rgba(255,255,255,.9);
+    backdrop-filter: blur(8px);
+    border: 4px solid #fff;
+    border-radius: 30px;
+    padding: 34px 26px 30px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(140,40,0,.28), inset 0 0 0 3px rgba(255,215,0,.55);
+    animation: cardPop .7s cubic-bezier(.2,1.3,.4,1);
+  }
+  @keyframes cardPop { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+
+  .arabic-big {
+    font-size: clamp(34px, 9vw, 62px);
+    font-weight: 700;
+    line-height: 1.7;
+    color: #14803c;
+    text-shadow: 0 3px 0 #fff, 0 0 22px rgba(20,128,60,.28);
+    margin-bottom: 6px;
+    animation: shimmer 2.6s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(255,215,0,0)); }
+    50% { filter: drop-shadow(0 0 16px rgba(255,196,0,.95)); }
+  }
+
+  .pulse-text {
+    display: block;
+    font-size: clamp(19px, 4.6vw, 34px);
+    font-weight: 800;
+    letter-spacing: .5px;
+    color: #b3300a;
+    margin: 14px 0 18px;
+    line-height: 1.28;
+    animation: pulseScale 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseScale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
+
+  .badge-tingkat {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff9800, #ffcf00);
+    color: #5a2d00;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: clamp(13px, 3vw, 17px);
+    padding: 8px 26px;
+    border-radius: 999px;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 16px rgba(200,110,0,.35);
+    margin-bottom: 20px;
+  }
+
+  .desc-line {
+    font-size: clamp(15px, 3.6vw, 19px);
+    line-height: 1.75;
+    color: #42371f;
+    margin: 0 auto 8px;
+    max-width: 520px;
+    font-weight: 600;
+  }
+  .big-num {
+    display: inline-block;
+    font-size: 2.35em;
+    font-weight: 800;
+    line-height: 1;
+    vertical-align: -0.15em;
+    color: #e02a2a;
+    padding: 0 4px;
+    text-shadow: 0 3px 0 #fff, 0 0 18px rgba(255,180,0,.95);
+    animation: numGlow 1.4s ease-in-out infinite;
+  }
+  @keyframes numGlow {
+    0%, 100% { transform: scale(1) rotate(0deg); text-shadow: 0 3px 0 #fff, 0 0 12px rgba(255,180,0,.7); }
+    50% { transform: scale(1.13) rotate(-2deg); text-shadow: 0 3px 0 #fff, 0 0 26px rgba(255,120,0,1); }
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-block;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: clamp(15px, 3.6vw, 18px);
+    letter-spacing: .4px;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #2ec27e, #14915c);
+    box-shadow: 0 8px 0 #0d6b44, 0 12px 24px rgba(0,0,0,.22);
+    transition: transform .12s ease, box-shadow .12s ease, filter .2s;
+    margin: 8px 6px;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #0d6b44, 0 6px 14px rgba(0,0,0,.2); }
+
+  .btn-gold { background: linear-gradient(135deg, #ffcb3d, #ff9800); color: #5a2d00; box-shadow: 0 8px 0 #c46b00, 0 12px 24px rgba(0,0,0,.22); }
+  .btn-gold:active { box-shadow: 0 3px 0 #c46b00, 0 6px 14px rgba(0,0,0,.2); }
+
+  .btn-blue { background: linear-gradient(135deg, #49b6ff, #1a7fd4); box-shadow: 0 8px 0 #0e5b9c, 0 12px 24px rgba(0,0,0,.22); }
+  .btn-blue:active { box-shadow: 0 3px 0 #0e5b9c, 0 6px 14px rgba(0,0,0,.2); }
+
+  .btn-warn { background: linear-gradient(135deg, #ff8a5b, #e63f3f); box-shadow: 0 8px 0 #a82424, 0 12px 24px rgba(0,0,0,.22); }
+  .btn-warn:active { box-shadow: 0 3px 0 #a82424, 0 6px 14px rgba(0,0,0,.2); }
+
+  .btn-purple { background: linear-gradient(135deg, #b06bff, #7b2ff7); box-shadow: 0 8px 0 #4f16ac, 0 12px 24px rgba(0,0,0,.22); }
+  .btn-purple:active { box-shadow: 0 3px 0 #4f16ac, 0 6px 14px rgba(0,0,0,.2); }
+
+  .btn-sm {
+    font-size: 14px;
+    padding: 9px 20px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.25);
+  }
+
+  /* ============ VOCAB PAGE ============ */
+  .page-vocab {
+    background:
+      radial-gradient(circle at 90% 5%, #d7f5ff 0%, rgba(215,245,255,0) 45%),
+      linear-gradient(160deg, #eef9ff 0%, #d9f0ff 45%, #c9e7ff 100%);
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .page-title {
+    text-align: center;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 800;
+    color: #10557f;
+    margin: 6px 0 4px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 0 #fff;
+  }
+  .page-sub {
+    text-align: center;
+    font-size: clamp(14px, 3.4vw, 17px);
+    color: #3d6b88;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .table-shell {
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(16,85,127,.18);
+    overflow: hidden;
+    border: 3px solid #fff;
+  }
+  .table-scroll { max-height: 62vh; overflow-y: auto; }
+  table.vocab { width: 100%; border-collapse: collapse; }
+  table.vocab thead th {
+    position: sticky; top: 0; z-index: 5;
+    background: linear-gradient(135deg, #1a7fd4, #10557f);
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: .6px;
+    padding: 13px 10px;
+    text-align: left;
+  }
+  table.vocab thead th:nth-child(1) { width: 62px; text-align: center; }
+  table.vocab thead th:nth-child(2) { width: 34%; }
+  table.vocab tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e3f0f9;
+    font-size: 16px;
+    font-weight: 600;
+    color: #24455a;
+  }
+  table.vocab tbody td:first-child { text-align: center; color: #7c9bb0; font-weight: 800; }
+  table.vocab tbody td.kata {
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0c5c8a;
+    direction: rtl;
+    text-align: right;
+    padding-right: 18px;
+  }
+  table.vocab tbody tr:nth-child(even) { background: #f6fbff; }
+  table.vocab tbody tr:hover { background: #e8f5ff; }
+
+  .table-scroll::-webkit-scrollbar { width: 10px; }
+  .table-scroll::-webkit-scrollbar-track { background: #eaf4fb; }
+  .table-scroll::-webkit-scrollbar-thumb { background: #9ecbe8; border-radius: 10px; }
+
+  /* ============ READING PAGE ============ */
+  .page-reading {
+    background:
+      radial-gradient(circle at 8% 4%, #fff5d6 0%, rgba(255,245,214,0) 45%),
+      linear-gradient(165deg, #fffaf0 0%, #ffeed7 50%, #ffe0c2 100%);
+  }
+  .reading-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 26px 22px 30px;
+    box-shadow: 0 18px 44px rgba(140,90,20,.16);
+    border: 3px solid #fff;
+  }
+  .bonus-note {
+    background: linear-gradient(135deg, #fff8e0, #ffeec2);
+    border-left: 7px solid #ffb300;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: clamp(14px, 3.3vw, 16.5px);
+    font-weight: 600;
+    color: #6b4a00;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .story-title {
+    text-align: center;
+    font-size: clamp(24px, 6vw, 36px);
+    color: #8a4b00;
+    font-weight: 700;
+    margin: 6px 0 20px;
+    line-height: 1.8;
+  }
+  .arabic-text {
+    direction: rtl;
+    text-align: justify;
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+    font-size: clamp(20px, 4.6vw, 26px);
+    line-height: 2.25;
+    color: #33291c;
+  }
+  .arabic-text p { margin: 0 0 18px; }
+
+  /* ============ QUIZ PAGE ============ */
+  .page-quiz.lv1 {
+    background:
+      radial-gradient(circle at 85% 6%, #d6f6ff 0%, rgba(214,246,255,0) 48%),
+      linear-gradient(160deg, #e6f9ff 0%, #b8e9ff 45%, #86d4f7 100%);
+  }
+  .page-quiz.lv2 {
+    background:
+      radial-gradient(circle at 12% 8%, #fbe6ff 0%, rgba(251,230,255,0) 48%),
+      linear-gradient(160deg, #f6ecff 0%, #dcbfff 45%, #b98cf7 100%);
+  }
+  .page-quiz.lv3 {
+    background:
+      radial-gradient(circle at 88% 6%, #fff0cf 0%, rgba(255,240,207,0) 48%),
+      linear-gradient(160deg, #fff4dd 0%, #ffc98c 45%, #ff9d5c 100%);
+  }
+
+  .quiz-wrap { max-width: 760px; margin: 0 auto; }
+
+  .quiz-head {
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 14px 18px 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.14);
+    margin-bottom: 16px;
+    border: 3px solid #fff;
+  }
+  .level-title {
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #10557f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .page-quiz.lv2 .level-title { color: #5a1fa8; }
+  .page-quiz.lv3 .level-title { color: #b34700; }
+
+  .level-sub {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #1a7fd4;
+    color: #fff;
+  }
+  .page-quiz.lv2 .level-sub { background: #7b2ff7; }
+  .page-quiz.lv3 .level-sub { background: #e8630a; }
+
+  .progress-info {
+    display: flex; justify-content: space-between;
+    font-size: 13.5px; font-weight: 800; color: #4a6070;
+    margin: 10px 0 7px;
+  }
+  .progress-bar {
+    height: 12px; border-radius: 999px; background: rgba(0,0,0,.12); overflow: hidden;
+  }
+  #progressFill {
+    height: 100%; width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4be08a, #14a05a);
+    transition: width .35s ease;
+  }
+  .page-quiz.lv2 #progressFill { background: linear-gradient(90deg, #cf9bff, #7b2ff7); }
+  .page-quiz.lv3 #progressFill { background: linear-gradient(90deg, #ffd15c, #e8630a); }
+
+  .q-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px 20px 26px;
+    box-shadow: 0 18px 44px rgba(0,0,0,.18);
+    border: 3px solid #fff;
+    animation: qIn .35s ease;
+  }
+  @keyframes qIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+
+  .q-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #ffcb3d, #ff9800);
+    color: #5a2d00; font-weight: 800; font-size: 18px;
+    box-shadow: 0 5px 12px rgba(200,120,0,.35);
+    margin-bottom: 12px;
+  }
+  .q-text {
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+    font-size: clamp(21px, 5vw, 27px);
+    line-height: 1.95;
+    color: #23313d;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .options { display: flex; flex-direction: column; gap: 11px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px;
+    direction: rtl; text-align: right;
+    width: 100%;
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+    font-size: clamp(19px, 4.4vw, 23px);
+    font-weight: 700;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 3px solid #d7e6f0;
+    background: #f8fcff;
+    color: #23313d;
+    cursor: pointer;
+    transition: all .16s ease;
+  }
+  .opt:hover:not(:disabled) { background: #eaf6ff; border-color: #7cc4f0; transform: translateX(-4px); }
+  .opt:disabled { cursor: default; }
+  .opt-label {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: #dceaf5; color: #2a6a95;
+    font-family: 'Baloo 2', sans-serif; font-size: 16px; font-weight: 800;
+  }
+  .opt.correct {
+    background: #dcfbe7; border-color: #2ec27e; color: #0b6b40;
+    animation: popOk .4s ease;
+  }
+  .opt.correct .opt-label { background: #2ec27e; color: #fff; }
+  .opt.wrong {
+    background: #ffe4e4; border-color: #f26a6a; color: #9c1b1b;
+    animation: shake .35s ease;
+  }
+  .opt.wrong .opt-label { background: #f26a6a; color: #fff; }
+  @keyframes popOk { 0% { transform: scale(1); } 45% { transform: scale(1.045); } 100% { transform: scale(1); } }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  /* Result card */
+  .result-card {
+    background: #fff;
+    border-radius: 26px;
+    padding: 34px 22px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    border: 4px solid #fff;
+    animation: cardPop .5s cubic-bezier(.2,1.3,.4,1);
+  }
+  .result-emoji { font-size: 64px; line-height: 1; animation: pulseScale 1.3s ease-in-out infinite; }
+  .result-nilai {
+    font-size: clamp(46px, 12vw, 76px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 8px 0 2px;
+    background: linear-gradient(180deg, #ffcb3d, #ff7a00);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 3px 0 rgba(255,255,255,.9);
+  }
+  .result-label { font-size: 16px; font-weight: 800; letter-spacing: 2px; color: #6b7f8c; }
+  .result-msg { font-size: clamp(15px, 3.6vw, 18px); font-weight: 700; color: #3c5566; margin: 14px 0 4px; }
+
+  /* ============ FINAL PAGE ============ */
+  .page-final {
+    background:
+      radial-gradient(circle at 20% 10%, #fff6c2 0%, rgba(255,246,194,0) 50%),
+      radial-gradient(circle at 85% 88%, #c8f7d8 0%, rgba(200,247,216,0) 50%),
+      linear-gradient(135deg, #34d399 0%, #22b8cf 48%, #6366f1 100%);
+  }
+  .page-final.active { display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative; }
+
+  .final-card {
+    position: relative; z-index: 3;
+    width: min(760px, 95vw);
+    background: rgba(255,255,255,.93);
+    backdrop-filter: blur(9px);
+    border: 5px solid #fff;
+    border-radius: 34px;
+    padding: 44px 26px 40px;
+    text-align: center;
+    box-shadow: 0 26px 65px rgba(0,40,90,.35), inset 0 0 0 3px rgba(255,215,0,.6);
+    animation: cardPop .8s cubic-bezier(.2,1.3,.4,1);
+  }
+  .final-star { font-size: 66px; line-height: 1; animation: spinStar 3.4s linear infinite; display: inline-block; }
+  @keyframes spinStar {
+    0% { transform: rotate(0) scale(1); }
+    50% { transform: rotate(180deg) scale(1.18); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  .final-title {
+    font-size: clamp(24px, 6.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: .5px;
+    margin: 14px 0 8px;
+    background: linear-gradient(90deg, #ff5f6d, #ffc371, #2ec27e, #22b8cf, #ff5f6d);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 4s linear infinite, pulseScale 2s ease-in-out infinite;
+    text-shadow: 0 0 26px rgba(255,215,0,.6);
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+  .final-sub {
+    font-size: clamp(15px, 3.6vw, 18px);
+    font-weight: 700;
+    color: #3c5566;
+    margin-bottom: 8px;
+  }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    top: 22px; left: 50%;
+    transform: translate(-50%, -140%);
+    z-index: 9999;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: clamp(15px, 3.8vw, 19px);
+    color: #fff;
+    white-space: nowrap;
+    max-width: 94vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 14px 34px rgba(0,0,0,.3);
+    opacity: 0;
+    transition: transform .28s cubic-bezier(.2,1.4,.4,1), opacity .28s;
+    pointer-events: none;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  .toast.ok { background: linear-gradient(135deg, #3ee089, #129a5c); }
+  .toast.err { background: linear-gradient(135deg, #ff7b7b, #d92d2d); }
+
+  .center { text-align: center; }
+  .mt-18 { margin-top: 18px; }
+  .mt-26 { margin-top: 26px; }
+
+  @media (max-width: 480px) {
+    .home-card { padding: 26px 16px 24px; border-radius: 24px; }
+    .page { padding: 18px 10px 60px; }
+    .q-card { padding: 20px 14px 22px; }
+    .opt { padding: 11px 12px; gap: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 : NOTIFIKASI JUARA ================= -->
+<section id="page-home" class="page page-home active">
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="home-card">
+    <div class="arabic-big ar">الْحَمْدُ لِلَّهِ</div>
+    <span class="pulse-text">ANDA TELAH MENYELESAIKAN 10 LEVEL</span>
+    <div class="badge-tingkat">TINGKAT PERTAMA</div>
+    <p class="desc-line">
+      Anda telah menghafal minimal <span class="big-num">185</span> kata baik Isim, Fi&rsquo;il maupun Hurf.
+    </p>
+    <div class="mt-18">
+      <button class="btn btn-gold" onclick="go('page-vocab')">Daftar Kosa Kata</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 : DAFTAR KOSA KATA ================= -->
+<section id="page-vocab" class="page page-vocab">
+  <div class="wrap">
+    <h1 class="page-title">DAFTAR KOSA KATA</h1>
+    <p class="page-sub">Berikut ini kosa kata yang sudah Anda hafalkan:</p>
+
+    <div class="table-shell">
+      <div class="table-scroll">
+        <table class="vocab">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kata</th>
+              <th>Arti</th>
+            </tr>
+          </thead>
+          <tbody id="vocabBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="center mt-26">
+      <button class="btn btn-blue" onclick="go('page-reading')">Bacaan Bonus</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 3 : BACAAN BONUS ================= -->
+<section id="page-reading" class="page page-reading">
+  <div class="wrap">
+    <h1 class="page-title">BACAAN BONUS</h1>
+
+    <div class="reading-card">
+      <div class="bonus-note">
+        Bonus Bacaan ini memuat seluruh kosa kata yang sudah dihafal, dilengkapin dengan Uji Pemahaman untuk menguji hafalan kita.
+      </div>
+
+      <div class="story-title ar">يَوْمٌ جَمِيلٌ مَعَ الْعَائِلَةِ</div>
+
+      <div class="arabic-text">
+        <p>فِي صَبَاحِ يَوْمِ عُطْلَةٍ جَمِيلٍ، رَنَّ الْمُنَبِّهُ فِي السَّاعَةِ السَّادِسَةِ، فَاسْتَيْقَظَ أَحْمَدُ مِنَ النَّوْمِ، وَنَظَرَ إِلَى السَّاعَةِ، ثُمَّ قَالَ: الْحَمْدُ لِلَّهِ، أُحِبُّ أَنْ أَسْتَيْقِظَ مُبَكِّرًا لِأَنَّ الْوَقْتَ مُهِمٌّ فِي الْحَيَاةِ.</p>
+        <p>ذَهَبَ أَحْمَدُ إِلَى الْمَطْبَخِ، وَجَاءَ بِكُوبِ مَاءٍ، ثُمَّ جَلَسَ عِنْدَ النَّافِذَةِ. كَانَ الْهَوَاءُ نَقِيًّا، وَالسَّمَاءُ زَرْقَاءَ، وَالشَّمْسُ صَفْرَاءَ. نَظَرَ إِلَى الْحَدِيقَةِ، فَرَأَى الْعُشْبَ الْأَخْضَرَ وَالْأَزْهَارَ الْجَمِيلَةَ.</p>
+        <p>بَعْدَ ذَلِكَ، أَتَنَاوَلُ الْفُطُورَ مَعَ عَائِلَتِي؛ خُبْزًا وَحَلِيبًا وَقِطْعَةَ تُفَّاحَةٍ وَفَوَاكِهَ مُفِيدَةً لِلصِّحَّةِ. قَالَ أَبِي: هَذَا طَعَامٌ صِحِّيٌّ يَجْعَلُنِي سَعِيدًا. وَقَالَتْ أُمِّي: كُلُوا جَيِّدًا، وَأَحَافِظُوا عَلَى صِحَّتِكُمْ.</p>
+        <p>بَعْدَ الْفُطُورِ، ذَهَبَ أَحْمَدُ مَعَ أَبِيهِ وَأُمِّهِ وَأَخِيهِ وَأُخْتِهِ الصَّغِيرَةِ إِلَى سُوقٍ كَبِيرٍ مَلِيءٍ بِالنَّاسِ وَالْمَحَلَّاتِ الْكَثِيرَةِ. شَمَّ رَائِحَةَ الطَّعَامِ، فَدَخَلَ أَحَدَ الْمَحَلَّاتِ؛ لِأَنَّهُ أَرَادَ أَنْ يَشْتَرِيَ بَعْضَ الْأَغْرَاضِ. اخْتَارَ الْأَبُ أَرُزًّا وَخُبْزًا وَمَاءً، وَاشْتَرَى أَحْمَدُ تُفَّاحَةً وَفَوَاكِهَ أُخْرَى. جَمَعَ الْبَائِعُ الْأَغْرَاضَ، وَوَضَعَهَا فِي كِيسٍ. أَخْرَجَ أَبِي الْمَالَ، وَدَفَعَ الْحِسَابَ، فَأَخَذَ الْكِيسَ وَشَكَرَ الْبَائِعَ، ثُمَّ خَرَجْنَا مِنَ السُّوقِ.</p>
+        <p>عِنْدَمَا عَادُوا إِلَى الْبَيْتِ، كَانَ الْجَدُّ وَالْجَدَّةُ عِنْدَ الْبَابِ. قَالَ الْجَدُّ: مَرْحَبًا، كَيْفَ حَالُكُمْ؟ قَالَ أَحْمَدُ: نَحْنُ بِخَيْرٍ، شُكْرًا لَكُمْ. ابْتَسَمَتِ الْجَدَّةُ الطَّيِّبَةُ، وَقَالَتْ: السَّلَامُ عَلَيْكُمْ. وَأَشَارَ الْجَدُّ إِلَى الْحَدِيقَةِ، وَهُوَ مُبْتَسِمٌ.</p>
+        <p>فِي الْمَسَاءِ، جَلَسَ أَحْمَدُ فِي غُرْفَةِ النَّوْمِ، وَفَتَحَ الْخِزَانَةَ، وَأَخَذَ وَرَقَةً بَيْضَاءَ لِلرَّسْمِ. رَسَمَ أَشْيَاءَ مُهِمَّةً فِي الْحَيَاةِ: بَابًا أَسْوَدَ، وَسَمَاءً زَرْقَاءَ، وَشَمْسًا صَفْرَاءَ، وَعُشْبًا أَخْضَرَ، وَكِتَابًا أَحْمَرَ وَقَلَمًا أَزْرَقَ وَكُوبًا أَبْيَضَ. كَانَتِ الْأَلْوَانُ جَمِيلَةً.</p>
+        <p>ثُمَّ جَلَسَ مَعَ أَخِيهِ، وَقَالَ: أَنَا مِنْ إِنْدُونِيسِيَا، وَأَعِيشُ مَعَ عَائِلَتِي فِي مَدِينَةٍ جَمِيلَةٍ. كُلَّ صَبَاحٍ أَذْهَبُ إِلَى الْمَدْرَسَةِ، وَهُنَاكَ أَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ. أُحِبُّ أَنْ أَتَعَلَّمَ الْقُرْآنَ الْكَرِيمَ، وَأَحْفَظَ كَلِمَاتٍ جَدِيدَةً. وَفِي الْمَسَاءِ أُرَاجِعُ دُرُوسِي.</p>
+        <p>قَالَ أَخُوهُ: مَا اسْمُكَ؟ قَالَ: اسْمِي أَحْمَدُ. وَهَذَا أَخِي، وَهَذِهِ أُخْتِي. هُمَا يُحِبَّانِ التَّعَلُّمَ أَيْضًا. أَشَارَ أَحْمَدُ إِلَى كِتَابِهِ، وَقَالَ: فِيهِ أَرْقَامٌ؛ وَاحِدٌ، اِثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ، سِتَّةٌ، سَبْعَةٌ، ثَمَانِيَةٌ، تِسْعَةٌ، عَشَرَةٌ.</p>
+        <p>وَعِنْدَ نِهَايَةِ الْيَوْمِ، قَالَ أَحْمَدُ: أَتَمَنَّى لَكُمْ لِقَاءً سَعِيدًا مَرَّةً أُخْرَى. وَقَالَ أَبُوهُ: شُكْرًا، يَا أَحْمَدُ، عَلَى هَذَا الْيَوْمِ الْجَمِيلِ. كَانَ يَوْمًا فِيهِ نُورٌ وَهُدُوءٌ وَمَحَبَّةٌ. وَفِي اللَّيْلِ، ذَهَبَ الْجَمِيعُ إِلَى النَّوْمِ، وَكَانَ أَحْمَدُ سَعِيدًا؛ لِأَنَّ لِقَاءَ الْعَائِلَةِ نِعْمَةٌ مِنَ اللَّهِ.</p>
+      </div>
+    </div>
+
+    <div class="center mt-26">
+      <button class="btn btn-purple" onclick="startLevel(1)">Uji Pemahaman</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 4 : QUIZ ================= -->
+<section id="page-quiz" class="page page-quiz lv1">
+  <div class="quiz-wrap">
+    <div class="quiz-head">
+      <div class="level-title">
+        <span id="levelTitle">Level 1</span>
+        <span class="level-sub" id="levelSub">Mudah · 10 soal</span>
+      </div>
+      <div class="progress-info">
+        <span id="qCounter">Soal 1 / 10</span>
+        <span id="scoreInfo">Nilai: 0</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+    </div>
+    <div id="questionArea"></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 5 : FINAL ================= -->
+<section id="page-final" class="page page-final">
+  <div class="confetti-layer" id="confettiLayer2"></div>
+  <div class="final-card">
+    <span class="final-star">🏆</span>
+    <div class="final-title">SELAMAT ANDA BERHAK MENUJU KOSA KATA BERIKUTNYA</div>
+    <p class="final-sub">Masya Allah! Hafalan Anda luar biasa. Barakallahu fiik. 🎉</p>
+    <div class="mt-18">
+      <button class="btn btn-gold" onclick="go('page-home')">Lanjut &gt;&gt;</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* =====================================================================
+   DATA KOSA KATA (185)
+   ===================================================================== */
+const VOCAB = [
+  ["مَعَ","bersama / dengan"],
+  ["لُغَة","bahasa"],
+  ["عَرَبِيَّة","Arab"],
+  ["مَرْحَبًا","halo / selamat datang"],
+  ["اسْم","nama"],
+  ["أَنَا","saya / aku"],
+  ["مِنْ","dari"],
+  ["إِنْدُونِيسِيَا","Indonesia"],
+  ["أَعِيشُ","saya tinggal / hidup"],
+  ["عَائِلَة","keluarga"],
+  ["فِي","di / dalam"],
+  ["مَدِينَة","kota"],
+  ["كُلّ","setiap / seluruh"],
+  ["صَبَاح","pagi"],
+  ["أَذْهَبُ","saya pergi"],
+  ["إِلَى","ke / kepada"],
+  ["هُنَاكَ","di sana"],
+  ["أَتَعَلَّمُ","saya belajar"],
+  ["أُحِبُّ","saya suka / mencintai"],
+  ["لِ","untuk / bagi / karena"],
+  ["أَنَّ","bahwa"],
+  ["ي","aku (dhamir muttashil)"],
+  ["قُرْآن","Al-Qur'an"],
+  ["كَرِيم","mulia"],
+  ["يَوْم","hari"],
+  ["كَلِمَات","kata-kata"],
+  ["جَدِيدَة","baru"],
+  ["وَ","dan"],
+  ["مَسَاء","sore / petang"],
+  ["أُرَاجِعُ","saya mengulang / mereview"],
+  ["دُرُوس","pelajaran-pelajaran"],
+  ["شُكْر","terima kasih"],
+  ["كُمْ","kalian"],
+  ["أَتَمَنَّى","saya berharap"],
+  ["سَعِيد","bahagia"],
+  ["جَمِيل","indah"],
+  ["عِنْد","di / pada / dekat"],
+  ["سَلَام","salam / keselamatan"],
+  ["ثُمَّ","kemudian"],
+  ["كَيْف","bagaimana"],
+  ["حَال","keadaan"],
+  ["بِ","dengan / di"],
+  ["خَيْر","baik / kebaikan"],
+  ["حَمْد","pujian"],
+  ["اللَّه","Allah"],
+  ["بَعْد","setelah"],
+  ["ذَلِك","itu"],
+  ["نُور","cahaya"],
+  ["مَرَّة","kali"],
+  ["أُخْرَى","lain / lagi"],
+  ["بَاب","pintu"],
+  ["عِنْدَمَا","ketika"],
+  ["هُمَا","keduanya"],
+  ["أَنْ","bahwa / untuk"],
+  ["لِقَاء","pertemuan / perjumpaan"],
+  ["بَيْت","rumah"],
+  ["هُدُوء","ketenangan / tenang"],
+  ["كَان","adalah / dahulu"],
+  ["هَذَا","ini"],
+  ["هَذِهِ","ini (muannats)"],
+  ["غُرْفَة","kamar"],
+  ["نَوْم","tidur"],
+  ["خِزَانَة","lemari / almari"],
+  ["مَطْبَخ","dapur"],
+  ["كُوب","gelas / cangkir"],
+  ["مَاء","air"],
+  ["عَلَى","di atas / pada"],
+  ["طَاوِلَة","meja"],
+  ["جُلُوس","duduk"],
+  ["نَافِذَة","jendela"],
+  ["هَوَاء","udara"],
+  ["نَقِيّ","bersih / murni"],
+  ["جَاء","datang"],
+  ["كَثِير","banyak / sangat"],
+  ["فُطُور","sarapan"],
+  ["طَعَام","makanan"],
+  ["أَتَنَاوَل","saya menyantap / makan"],
+  ["خُبْز","roti"],
+  ["حَلِيب","susu"],
+  ["قِطْعَة","potong / bagian"],
+  ["غَدَاء","makan siang"],
+  ["أَرُزّ","nasi"],
+  ["تُفَّاحَة","apel"],
+  ["فَوَاكِه","buah-buahan"],
+  ["مُفِيدَة","bermanfaat"],
+  ["صِحَّة","kesehatan"],
+  ["أَيْضًا","juga"],
+  ["صِحِّيّ","sehat"],
+  ["يَجْعَلُنِي","menjadikan saya / membuatku"],
+  ["أَرْقَام","angka-angka"],
+  ["وَاحِد","satu"],
+  ["اِثْنَان","dua"],
+  ["ثَلَاثَة","tiga"],
+  ["أَرْبَعَة","empat"],
+  ["خَمْسَة","lima"],
+  ["سِتَّة","enam"],
+  ["سَبْعَة","tujuh"],
+  ["ثَمَانِيَة","delapan"],
+  ["تِسْعَة","sembilan"],
+  ["عَشَرَة","sepuluh"],
+  ["أَشْيَاء","benda-benda / hal-hal"],
+  ["مُهِمَّة","penting"],
+  ["حَيَاة","kehidupan"],
+  ["حَدِيقَة","taman / kebun"],
+  ["سَمَاء","langit"],
+  ["زَرْقَاء","biru (muannats)"],
+  ["عُشْب","rumput"],
+  ["أَخْضَر","hijau"],
+  ["شَمْس","matahari"],
+  ["صَفْرَاء","kuning (muannats)"],
+  ["لَيْل","malam"],
+  ["أَسْوَد","hitam"],
+  ["وَرَقَة","kertas"],
+  ["رَسْم","gambar / menggambar"],
+  ["بَيْضَاء","putih (muannats)"],
+  ["أَلْوَان","warna-warna"],
+  ["أَحْمَر","merah"],
+  ["أَزْرَق","biru"],
+  ["أَصْفَر","kuning"],
+  ["أَبْيَض","putih"],
+  ["جَمِيلَة","indah / cantik"],
+  ["عُطْلَة","hari libur"],
+  ["قَالَ","dia (lk) berkata"],
+  ["هُوَ","dia (lk)"],
+  ["يُشِيرُ","menunjuk"],
+  ["وَالِد","ayah"],
+  ["أَب","ayah"],
+  ["أَشَارَ","dia (lk) menunjuk"],
+  ["وَالِدَة","ibu"],
+  ["أُمّ","ibu"],
+  ["عَنْ","tentang / dari"],
+  ["أَخ","saudara laki-laki"],
+  ["يُحِبُّ","dia (lk) menyukai / mencintai"],
+  ["أُخْت","saudara perempuan"],
+  ["صَغِيرَة","kecil (fem)"],
+  ["نَظَرَ","melihat"],
+  ["جَدّ","kakek"],
+  ["ابْتَسَمَ","tersenyum"],
+  ["جَدَّة","nenek"],
+  ["طَيِّبَة","baik (fem)"],
+  ["نِهَايَة","akhir"],
+  ["ذَهَبَ","pergi"],
+  ["سُوق","pasar"],
+  ["كَبِير","besar"],
+  ["مَلِيء","penuh"],
+  ["نَاس","orang-orang"],
+  ["رَأَى","melihat"],
+  ["مَحَلَّات","toko-toko"],
+  ["كَثِيرَة","banyak (fem)"],
+  ["شَمَّ","mencium / menghirup"],
+  ["رَائِحَة","aroma / bau"],
+  ["فَ","lalu / maka"],
+  ["دَخَلَ","masuk"],
+  ["أَحَد","salah satu"],
+  ["أَرَادَ","ingin"],
+  ["يَشْتَرِيَ","membeli"],
+  ["اِخْتَارَ","memilih"],
+  ["اشْتَرَى","membeli"],
+  ["جَمَعَ","mengumpulkan"],
+  ["بَائِع","penjual"],
+  ["أَغْرَاض","barang-barang"],
+  ["وَضَعَ","meletakkan"],
+  ["كِيس","kantong / plastik"],
+  ["أَخْرَجَ","mengeluarkan"],
+  ["مَال","uang"],
+  ["دَفَعَ","membayar"],
+  ["حِسَاب","tagihan / perhitungan"],
+  ["أَخَذَ","mengambil"],
+  ["شَكَرَ","berterima kasih"],
+  ["خَرَجَ","keluar"],
+  ["مَا","apa / yang"],
+  ["عَادَ","kembali"],
+  ["رَنَّ","berbunyi"],
+  ["مُنَبِّه","alarm / bel"],
+  ["اِسْتَيْقَظَ","bangun (dari tidur)"],
+  ["سَاعَة","jam"],
+  ["اِنْتَظَرَ","menunggu"],
+  ["قَلِيل","sedikit / sebentar"],
+  ["أَسْتَيْقِظُ","saya bangun"],
+  ["ظُهْر","siang / tengah hari"],
+  ["أَنْظُرُ","saya melihat"],
+  ["أُحَافِظُ","saya menjaga / memelihara"],
+  ["وَقْت","waktu"],
+  ["مُبْتَسِم","sambil tersenyum"],
+  ["مُهِمّ","penting"]
+];
+
+/* =====================================================================
+   DATA SOAL
+   ===================================================================== */
+const LEVEL_1 = [
+  { q:"مَا اسْمُ الْوَلَدِ فِي الْقِصَّةِ؟", opts:["إِبْرَاهِيمُ","أَحْمَدُ","مُحَمَّدٌ","عَلِيٌّ"], ans:1 },
+  { q:"مَتَى اسْتَيْقَظَ أَحْمَدُ؟", opts:["فِي السَّاعَةِ الْخَامِسَةِ","فِي السَّاعَةِ السَّادِسَةِ","فِي السَّاعَةِ السَّابِعَةِ","فِي السَّاعَةِ الثَّامِنَةِ"], ans:1 },
+  { q:"أَيْنَ ذَهَبَ أَحْمَدُ بَعْدَ أَنْ اسْتَيْقَظَ؟", opts:["إِلَى الْمَطْبَخِ","إِلَى السُّوقِ","إِلَى الْمَدْرَسَةِ","إِلَى الْحَدِيقَةِ"], ans:0 },
+  { q:"مَاذَا أَحْضَرَ أَحْمَدُ مِنَ الْمَطْبَخِ؟", opts:["كِتَابًا","كُوبَ مَاءٍ","قَلَمًا","تُفَّاحَةً"], ans:1 },
+  { q:"مَا لَوْنُ السَّمَاءِ فِي الصَّبَاحِ؟", opts:["أَسْوَدُ","أَحْمَرُ","أَزْرَقُ","أَبْيَضُ"], ans:2 },
+  { q:"مَعَ مَنْ تَنَاوَلَ أَحْمَدُ الْفُطُورَ؟", opts:["مَعَ أَصْدِقَائِهِ","مَعَ مُعَلِّمِهِ","مَعَ عَائِلَتِهِ","وَحْدَهُ"], ans:2 },
+  { q:"إِلَى أَيْنَ ذَهَبَ أَحْمَدُ مَعَ عَائِلَتِهِ؟", opts:["إِلَى الْمَدْرَسَةِ","إِلَى السُّوقِ","إِلَى الْمَسْجِدِ","إِلَى الْمُسْتَشْفَى"], ans:1 },
+  { q:"مَنْ كَانَ عِنْدَ بَابِ الْبَيْتِ عِنْدَمَا عَادُوا؟", opts:["الْمُعَلِّمُ وَالطَّالِبُ","الْجَدُّ وَالْجَدَّةُ","الْبَائِعُ وَصَدِيقُهُ","الْأَبُ وَالْأُمُّ"], ans:1 },
+  { q:"مَاذَا أَخَذَ أَحْمَدُ لِلرَّسْمِ؟", opts:["وَرَقَةً بَيْضَاءَ","كُوبًا أَبْيَضَ","كِيسًا كَبِيرًا","كِتَابًا أَحْمَرَ"], ans:0 },
+  { q:"مَاذَا فَعَلَ أَحْمَدُ فِي الْمَسَاءِ؟", opts:["ذَهَبَ إِلَى السُّوقِ","لَعِبَ فِي الشَّارِعِ","رَاجَعَ دُرُوسَهُ وَرَسَمَ","ذَهَبَ إِلَى الْمَدْرَسَةِ"], ans:2 }
+];
+
+const LEVEL_2 = [
+  { q:"لِمَاذَا أَحَبَّ أَحْمَدُ أَنْ يَسْتَيْقِظَ مُبَكِّرًا؟", opts:["لِأَنَّهُ يُرِيدُ أَنْ يَذْهَبَ إِلَى السُّوقِ","لِأَنَّ الْوَقْتَ مُهِمٌّ فِي الْحَيَاةِ","لِأَنَّ أَبَاهُ أَمَرَهُ","لِأَنَّهُ يُرِيدُ أَنْ يَلْعَبَ"], ans:1 },
+  { q:"مَاذَا رَأَى أَحْمَدُ مِنَ النَّافِذَةِ؟", opts:["السُّوقَ وَالْمَحَلَّاتِ","الْمَدْرَسَةَ وَالْمَسْجِدَ","الْحَدِيقَةَ وَالْعُشْبَ الْأَخْضَرَ وَالسَّمَاءَ","الْبَائِعَ وَالنَّاسَ"], ans:2 },
+  { q:"أَيُّ الْأَطْعِمَةِ تَنَاوَلَ أَحْمَدُ فِي الْفُطُورِ؟", opts:["الْأَرُزَّ وَاللَّحْمَ","الْخُبْزَ وَالْحَلِيبَ وَالتُّفَّاحَةَ","السَّمَكَ وَالْخُبْزَ","الْأَرُزَّ وَالْفَوَاكِهَ فَقَطْ"], ans:1 },
+  { q:"مَاذَا قَالَتِ الْأُمُّ لِأَوْلَادِهَا بَعْدَ الْفُطُورِ؟", opts:["اِذْهَبُوا إِلَى السُّوقِ","نَامُوا مُبَكِّرًا","كُلُوا جَيِّدًا، وَأَحَافِظُوا عَلَى صِحَّتِكُمْ","اِفْتَحُوا النَّافِذَةَ"], ans:2 },
+  { q:"مَاذَا اشْتَرَى أَحْمَدُ مِنَ السُّوقِ؟", opts:["تُفَّاحَةً وَفَوَاكِهَ أُخْرَى","مَلَابِسَ جَدِيدَةً","كِتَابًا وَقَلَمًا","كُوبًا وَخِزَانَةً"], ans:0 },
+  { q:"مَاذَا فَعَلَ الْبَائِعُ بَعْدَ أَنْ اخْتَارَ الْأَبُ وَأَحْمَدُ الْأَغْرَاضَ؟", opts:["ذَهَبَ إِلَى بَيْتِهِ","جَمَعَ الْأَغْرَاضَ وَوَضَعَهَا فِي كِيسٍ","أَكَلَ الْفَوَاكِهَ","فَتَحَ الْبَابَ"], ans:1 },
+  { q:"مَاذَا فَعَلَ الْأَبُ بَعْدَ أَنْ أَخْرَجَ الْمَالَ؟", opts:["أَخَذَ الْكِتَابَ","جَلَسَ مَعَ الْبَائِعِ","دَفَعَ الْحِسَابَ","خَرَجَ مِنَ الْبَيْتِ"], ans:2 },
+  { q:"كَيْفَ اسْتَقْبَلَتِ الْجَدَّةُ أَحْمَدَ وَعَائِلَتَهُ؟", opts:["غَضِبَتْ مِنْهُمْ","ابْتَسَمَتْ وَقَالَتِ السَّلَامُ عَلَيْكُمْ","ذَهَبَتْ إِلَى السُّوقِ","لَمْ تَتَكَلَّمْ مَعَهُمْ"], ans:1 },
+  { q:"مَاذَا رَسَمَ أَحْمَدُ عَلَى الْوَرَقَةِ؟", opts:["أَشْيَاءَ مُخْتَلِفَةً بِأَلْوَانٍ مُتَعَدِّدَةٍ","صُورَةَ الْمَدْرَسَةِ فَقَطْ","صُورَةَ السُّوقِ فَقَطْ","صُورَةَ الْبَائِعِ"], ans:0 },
+  { q:"مَاذَا كَانَ أَحْمَدُ يَفْعَلُ فِي الْمَسَاءِ لِتَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ؟", opts:["يَلْعَبُ مَعَ أَصْدِقَائِهِ","يُرَاجِعُ دُرُوسَهُ وَيَحْفَظُ كَلِمَاتٍ جَدِيدَةً","يَذْهَبُ إِلَى السُّوقِ","يُشَاهِدُ التِّلْفَازَ"], ans:1 }
+];
+
+const LEVEL_3 = [
+  { q:"مَا الْفِكْرَةُ الرَّئِيسِيَّةُ مِنَ الْقِصَّةِ؟", opts:["رِحْلَةُ أَحْمَدَ إِلَى مَدِينَةٍ بَعِيدَةٍ","يَوْمٌ عَادِيٌّ جَمِيلٌ مَعَ الْعَائِلَةِ وَالتَّعَلُّمِ","حَيَاةُ الْبَائِعِ فِي السُّوقِ","رِحْلَةُ أَحْمَدَ إِلَى الْمَدْرَسَةِ"], ans:1 },
+  { q:"مَا السَّبَبُ الَّذِي جَعَلَ أَحْمَدَ سَعِيدًا فِي نِهَايَةِ الْيَوْمِ؟", opts:["لِأَنَّهُ اشْتَرَى أَشْيَاءَ كَثِيرَةً","لِأَنَّهُ لَعِبَ طُولَ الْيَوْمِ","لِأَنَّ لِقَاءَ الْعَائِلَةِ نِعْمَةٌ مِنَ اللَّهِ","لِأَنَّهُ نَامَ طَوِيلًا"], ans:2 },
+  { q:"مَاذَا نَفْهَمُ مِنْ قَوْلِ الْأُمِّ: «أَحَافِظُوا عَلَى صِحَّتِكُمْ»؟", opts:["أَنَّ الْأَكْلَ لَيْسَ مُهِمًّا","أَنَّ الْأُمَّ تَهْتَمُّ بِصِحَّةِ أَوْلَادِهَا","أَنَّ الْأُمَّ تُرِيدُ أَنْ تَذْهَبَ إِلَى السُّوقِ","أَنَّ الْأَوْلَادَ لَا يُحِبُّونَ الطَّعَامَ"], ans:1 },
+  { q:"أَيُّ الْأَحْدَاثِ وَقَعَ أَوَّلًا؟", opts:["لِقَاءُ الْجَدِّ وَالْجَدَّةِ","شِرَاءُ الْفَوَاكِهِ","اسْتِيقَاظُ أَحْمَدَ مِنَ النَّوْمِ","رَسْمُ الْأَشْيَاءِ عَلَى الْوَرَقَةِ"], ans:2 },
+  { q:"لِمَاذَا ذَهَبَ أَحْمَدُ وَعَائِلَتُهُ إِلَى السُّوقِ؟", opts:["لِشِرَاءِ بَعْضِ الْأَغْرَاضِ","لِلِّقَاءِ الْمُعَلِّمِ","لِلَّعِبِ مَعَ الْأَصْدِقَاءِ","لِزِيَارَةِ الْجَدَّةِ"], ans:0 },
+  { q:"أَيُّ الْجُمَلِ الْآتِيَةِ تُوَافِقُ أَحْدَاثَ الْقِصَّةِ؟", opts:["ذَهَبَ أَحْمَدُ إِلَى السُّوقِ قَبْلَ أَنْ يَسْتَيْقِظَ","اشْتَرَى الْأَبُ التُّفَّاحَةَ وَاشْتَرَى أَحْمَدُ الْأَرُزَّ","عَادَتِ الْعَائِلَةُ إِلَى الْبَيْتِ، فَوَجَدُوا الْجَدَّ وَالْجَدَّةَ","رَسَمَ أَحْمَدُ قَبْلَ أَنْ يَتَنَاوَلَ الْفُطُورَ"], ans:2 },
+  { q:"مَا الْأُمُورُ الَّتِي تُظْهِرُ أَنَّ أَحْمَدَ يُحِبُّ التَّعَلُّمَ؟", opts:["أَنَّهُ يَذْهَبُ إِلَى السُّوقِ كُلَّ يَوْمٍ","أَنَّهُ يَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ وَيَحْفَظُ كَلِمَاتٍ جَدِيدَةً وَيُرَاجِعُ دُرُوسَهُ","أَنَّهُ يَنَامُ فِي الْمَسَاءِ","أَنَّهُ يَأْكُلُ الْفَوَاكِهَ كَثِيرًا"], ans:1 },
+  { q:"مَا الْعَلَاقَةُ بَيْنَ الْفُطُورِ وَقَوْلِ الْأُمِّ عَنْ الصِّحَّةِ؟", opts:["الْفُطُورُ الصِّحِّيُّ جُزْءٌ مِنَ الْعِنَايَةِ بِالصِّحَّةِ","الْفُطُورُ لَا يُؤَثِّرُ فِي الصِّحَّةِ","الْأُمُّ لَا تُحِبُّ الْفُطُورَ","الْفُطُورُ سَبَبٌ لِلذَّهَابِ إِلَى السُّوقِ"], ans:0 },
+  { q:"لَوْ لَمْ يَذْهَبْ أَحْمَدُ إِلَى السُّوقِ، فَأَيُّ حَدَثٍ لَنْ يَقَعَ؟", opts:["اسْتَيْقَاظُهُ مِنَ النَّوْمِ","تَنَاوُلُهُ الْفُطُورَ","شِرَاءُ الْأَغْرَاضِ مِنَ الْبَائِعِ","رَسْمُهُ فِي الْمَسَاءِ"], ans:2 },
+  { q:"أَيُّ دَرْسٍ يُمْكِنُ أَنْ نَتَعَلَّمَهُ مِنْ هَذِهِ الْقِصَّةِ؟", opts:["يَجِبُ أَنْ نَهْتَمَّ بِالْمَالِ فَقَطْ","يَجِبُ أَنْ نَقْضِيَ الْوَقْتَ فِي السُّوقِ دَائِمًا","أَهَمِّيَّةُ الْوَقْتِ وَالصِّحَّةِ وَالْعَائِلَةِ وَطَلَبِ الْعِلْمِ","لَا نَحْتَاجُ إِلَى مُرَاجَعَةِ الدُّرُوسِ"], ans:2 }
+];
+
+const LEVELS = {
+  1: { title:"Level 1", sub:"Mudah · 10 soal", data: LEVEL_1, cls:"lv1" },
+  2: { title:"Level 2", sub:"Sedang · 10 soal", data: LEVEL_2, cls:"lv2" },
+  3: { title:"Level 3", sub:"Sulit · 10 soal", data: LEVEL_3, cls:"lv3" }
+};
+
+/* =====================================================================
+   NAVIGASI
+   ===================================================================== */
+function go(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+/* =====================================================================
+   RENDER TABEL KOSA KATA
+   ===================================================================== */
+(function renderVocab(){
+  const tbody = document.getElementById('vocabBody');
+  let html = '';
+  for (let i = 0; i < VOCAB.length; i++){
+    html += '<tr><td>' + (i+1) + '</td><td class="kata">' + VOCAB[i][0] + '</td><td>' + VOCAB[i][1] + '</td></tr>';
+  }
+  tbody.innerHTML = html;
+})();
+
+/* =====================================================================
+   CONFETTI
+   ===================================================================== */
+function makeConfetti(layerId){
+  const layer = document.getElementById(layerId);
+  if (!layer) return;
+  const emojis = ['🎉','⭐','✨','🎊','🌟','💫','🏆','🎈','🥇','💎'];
+  for (let i = 0; i < 20; i++){
+    const s = document.createElement('span');
+    s.textContent = emojis[i % emojis.length];
+    s.style.left = (Math.random() * 94) + '%';
+    s.style.top = (Math.random() * 92) + '%';
+    s.style.fontSize = (16 + Math.random() * 26) + 'px';
+    s.style.animationDelay = (Math.random() * 3.2).toFixed(2) + 's';
+    s.style.animationDuration = (2.6 + Math.random() * 2.6).toFixed(2) + 's';
+    layer.appendChild(s);
+  }
+}
+makeConfetti('confettiLayer');
+makeConfetti('confettiLayer2');
+
+/* =====================================================================
+   TOAST
+   ===================================================================== */
+let toastTimer = null;
+function showToast(msg, ok){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (ok ? 'ok' : 'err');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, ok ? 950 : 1900);
+}
+
+/* =====================================================================
+   QUIZ ENGINE
+   ===================================================================== */
+const state = {
+  level: 1,
+  qs: [],
+  idx: 0,
+  correctFirstTry: 0,
+  firstTry: true,
+  locked: false
+};
+
+function shuffle(arr){
+  for (let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startLevel(level){
+  state.level = level;
+  state.qs = shuffle(LEVELS[level].data.slice());
+  state.idx = 0;
+  state.correctFirstTry = 0;
+  state.firstTry = true;
+  state.locked = false;
+
+  const page = document.getElementById('page-quiz');
+  page.classList.remove('lv1','lv2','lv3');
+  page.classList.add(LEVELS[level].cls);
+
+  document.getElementById('levelTitle').textContent = LEVELS[level].title;
+  document.getElementById('levelSub').textContent = LEVELS[level].sub;
+  document.getElementById('scoreInfo').textContent = 'Nilai: 0';
+
+  go('page-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = state.qs[state.idx];
+  state.firstTry = true;
+  state.locked = false;
+
+  document.getElementById('qCounter').textContent = 'Soal ' + (state.idx + 1) + ' / ' + state.qs.length;
+  document.getElementById('progressFill').style.width = ((state.idx / state.qs.length) * 100) + '%';
+
+  const letters = ['أ','ب','ج','د'];
+  let optsHtml = '';
+  q.opts.forEach(function(o, i){
+    optsHtml += '<button class="opt" data-i="' + i + '">' +
+                  '<span class="opt-label">' + letters[i] + '</span>' +
+                  '<span class="opt-text">' + o + '</span>' +
+                '</button>';
+  });
+
+  const area = document.getElementById('questionArea');
+  area.innerHTML =
+    '<div class="q-card" dir="rtl">' +
+      '<div class="q-num">' + (state.idx + 1) + '</div>' +
+      '<div class="q-text">' + q.q + '</div>' +
+      '<div class="options">' + optsHtml + '</div>' +
+    '</div>';
+
+  area.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectOption(btn, parseInt(btn.dataset.i, 10));
+    });
+  });
+}
+
+function updateScoreDisplay(){
+  document.getElementById('scoreInfo').textContent = 'Nilai: ' + (state.correctFirstTry * 10);
+}
+
+function selectOption(btn, i){
+  if (state.locked) return;
+  const q = state.qs[state.idx];
+
+  if (i === q.ans){
+    /* ---- JAWABAN BENAR ---- */
+    btn.classList.add('correct');
+    state.locked = true;
+    if (state.firstTry) state.correctFirstTry++;
+    updateScoreDisplay();
+    document.getElementById('progressFill').style.width =
+      (((state.idx + 1) / state.qs.length) * 100) + '%';
+    showToast('Benar', true);
+
+    setTimeout(function(){
+      state.idx++;
+      if (state.idx < state.qs.length){
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }, 1000);
+
+  } else {
+    /* ---- JAWABAN SALAH ---- */
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    state.firstTry = false;
+    showToast('Jawaban Salah, Pilih jawaban lainnya!', false);
+  }
+}
+
+function showResult(){
+  const nilai = state.correctFirstTry * 10;
+  const lvl = state.level;
+  const area = document.getElementById('questionArea');
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('scoreInfo').textContent = 'Nilai: ' + nilai;
+  document.getElementById('qCounter').textContent = 'Selesai';
+
+  let btnHtml = '';
+  if (nilai === 100){
+    if (lvl === 1){
+      btnHtml = '<button class="btn btn-blue" onclick="startLevel(2)">Level 2 &gt;&gt;</button>';
+    } else if (lvl === 2){
+      btnHtml = '<button class="btn btn-purple" onclick="startLevel(3)">Level 3 &gt;&gt;</button>';
+    } else {
+      btnHtml = '<button class="btn btn-gold" onclick="go(\'page-final\')">Level 3 &gt;&gt;</button>';
+    }
+  } else {
+    btnHtml = '<button class="btn btn-warn" onclick="startLevel(' + lvl + ')">Ulangi !</button>';
+  }
+
+  const emoji = nilai === 100 ? '🎉' : '💪';
+  const msg = nilai === 100
+    ? 'Sempurna! Semua jawaban benar pada percobaan pertama.'
+    : 'Masih ada jawaban yang perlu diperbaiki. Yuk ulangi level ini!';
+
+  area.innerHTML =
+    '<div class="result-card">' +
+      '<div class="result-emoji">' + emoji + '</div>' +
+      '<div class="result-nilai">' + nilai + '</div>' +
+      '<div class="result-label">NILAI ANDA</div>' +
+      '<p class="result-msg">' + msg + '</p>' +
+      '<div class="mt-18">' + btnHtml + '</div>' +
+    '</div>';
+}
+</script>
+</body>
+</html>
