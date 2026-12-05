@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#9f1239">
-<title>Ringkasan - Pelajaran ke-1 | Belajar Bahasa Arab</title>
+<title>Belajar Bahasa Arab - Pelajaran ke-1 | Fi'il Lazim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,6 +27,7 @@
   --shadow:0 12px 32px rgba(159,18,57,.10);
   --shadow-sm:0 4px 14px rgba(159,18,57,.07);
   --bad:#b91c1c; --bad-soft:#fee2e2;
+  --good:#16a34a; --good-soft:#dcfce7;
 }
 [data-theme="dark"]{
   --body-bg: radial-gradient(1100px 600px at 8% -12%, #4c0519 0%, rgba(76,5,25,0) 60%),
@@ -45,6 +46,7 @@
   --shadow:0 12px 32px rgba(0,0,0,.45);
   --shadow-sm:0 4px 14px rgba(0,0,0,.3);
   --bad:#f87171; --bad-soft:#3a1414;
+  --good:#4ade80; --good-soft:#14532d;
 }
 
 /* ===================== DASAR ===================== */
@@ -62,9 +64,14 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .ar{font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl;unicode-bidi:isolate;line-height:2}
-.wrap{max-width:920px;margin:0 auto;padding:26px 18px 60px}
+.q-ar{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.35em;direction:rtl;unicode-bidi:isolate;font-weight:700;color:var(--primary);display:inline-block;line-height:1;vertical-align:middle;padding:0 4px}
+.wrap{max-width:920px;margin:0 auto;padding:72px 18px 60px}
 
-/* ===================== TOPBAR ===================== */
+/* ===================== VIEW ===================== */
+.view{display:none}
+.view.active{display:block}
+
+/* ===================== NAVIGASI ===================== */
 .topbar{position:fixed;top:14px;right:14px;z-index:60}
 .icon-btn{
   width:46px;height:46px;border-radius:15px;border:1px solid var(--border);
@@ -72,8 +79,16 @@ body{
   cursor:pointer;font-size:18px;display:grid;place-items:center;transition:.18s;
 }
 .icon-btn:hover{transform:translateY(-2px);border-color:var(--primary)}
+.back-btn{
+  position:fixed;top:14px;left:14px;z-index:60;
+  width:46px;height:46px;border-radius:15px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  box-shadow:var(--shadow-sm);cursor:pointer;font-size:20px;
+  display:grid;place-items:center;transition:.18s;text-decoration:none;
+}
+.back-btn:hover{transform:translateY(-2px);border-color:var(--primary);color:var(--primary)}
 
-/* ===================== HERO / JUDUL ATAS ===================== */
+/* ===================== HERO ===================== */
 .hero{text-align:center;padding:34px 8px 24px;position:relative;overflow:hidden}
 .hero::before{
   content:'';position:absolute;inset:-60px -30px auto;height:260px;
@@ -84,7 +99,7 @@ body{
 }
 .hero > *{position:relative;z-index:1}
 .hero h1{
-  font-size:clamp(1.85rem,5.5vw,2.75rem);line-height:1.15;margin:0 0 8px;
+  font-size:clamp(1.7rem,5.5vw,2.75rem);line-height:1.15;margin:0 0 8px;
   font-weight:800;letter-spacing:.04em;color:var(--primary);
 }
 .hero-sub{
@@ -96,11 +111,20 @@ body{
   color:var(--muted);font-size:.86rem;margin:14px auto 0;
 }
 
-/* ===================== KARTU & DIAGRAM INTERAKTIF ===================== */
+/* ===================== KARTU UMUM ===================== */
 .card{
   background:var(--surface);border:1px solid var(--border);border-radius:20px;
-  padding:22px;box-shadow:var(--shadow-sm);
+  padding:22px;box-shadow:var(--shadow-sm);margin-bottom:20px;
 }
+.card h2{
+  font-size:1.15rem;font-weight:800;color:var(--primary);
+  margin:0 0 12px;display:flex;align-items:center;gap:8px;
+}
+.card p{margin:0 0 10px;color:var(--text);font-size:.97rem;line-height:1.7}
+.card p:last-child{margin-bottom:0}
+.card .ar{display:inline-block;color:var(--accent);font-weight:700;font-size:1.15rem}
+
+/* ===================== DIAGRAM RINGKASAN ===================== */
 .diagram{
   border-radius:12px;overflow:hidden;
   border:1px solid rgba(0,0,0,.15);
@@ -128,17 +152,13 @@ body{
   transform:scale(1.015);
 }
 .diagram-btn:active{transform:scale(0.99)}
-
-/* Warna sel sesuai gambar tabelfi'il.png */
 .bg-maroon{background:#8B0000;}
 .bg-green{background:#2D572C;}
 .bg-olive{background:#806000;}
 
-/* ===================== TOMBOL LANJUT & FOOTER ===================== */
-.next-wrap{
-  text-align:center;
-  margin-top:32px;
-}
+/* ===================== TOMBOL NAVIGASI ===================== */
+.next-wrap{text-align:center;margin-top:32px}
+.next-wrap + .next-wrap{margin-top:14px}
 .btn-next{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:14px 32px;border-radius:14px;border:none;font-family:inherit;
@@ -150,16 +170,263 @@ body{
   transform:translateY(-2px);
   box-shadow:0 12px 28px rgba(159,18,57,.42);
 }
-footer{
-  text-align:center;
-  margin-top:36px;
-  padding-top:18px;
-  border-top:1px dashed var(--border);
-  font-size:.82rem;
-  color:var(--muted);
+.btn-next.btn-secondary{
+  background:linear-gradient(135deg,var(--accent),#22d3ee);
+  box-shadow:0 8px 22px rgba(8,145,178,.32);
+}
+.btn-next.btn-secondary:hover{
+  box-shadow:0 12px 28px rgba(8,145,178,.42);
 }
 
-/* ===================== MODAL NOTIFIKASI ===================== */
+/* ===================== TABEL ===================== */
+.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-top:14px}
+.data-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:680px}
+.data-table thead{
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);
+}
+.data-table th{
+  padding:12px 10px;font-weight:800;text-align:center;font-size:.85rem;
+  letter-spacing:.02em;border-right:1px solid rgba(255,255,255,.18);
+}
+.data-table th:last-child{border-right:none}
+.data-table td{
+  padding:11px 10px;border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);text-align:center;vertical-align:middle;
+}
+.data-table td:last-child{border-right:none}
+.data-table tbody tr:nth-child(even){background:var(--surface-2)}
+.data-table tbody tr:hover{background:var(--primary-soft)}
+.data-table tbody tr:last-child td{border-bottom:none}
+.data-table .td-ar{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.2rem;font-weight:700;color:var(--primary);direction:rtl;line-height:1.8}
+.data-table .td-id{font-weight:600}
+
+/* ===================== FLASH CARD ===================== */
+.flashcard-section{
+  background:linear-gradient(160deg,var(--surface),var(--surface-2));
+  border:1px solid var(--border);border-radius:20px;padding:24px 18px;
+  box-shadow:var(--shadow-sm);margin-bottom:20px;text-align:center;
+}
+.flashcard-section h2{
+  font-size:1.15rem;font-weight:800;color:var(--primary);
+  margin:0 0 6px;
+}
+.flashcard-section .sub{color:var(--muted);font-size:.85rem;margin:0 0 18px}
+.flashcard-wrap{perspective:1200px;max-width:460px;margin:0 auto 20px}
+.flashcard{
+  position:relative;width:100%;height:240px;cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+  border-radius:22px;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:22px;
+  border-radius:22px;border:2px solid var(--border);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:var(--shadow);
+}
+.flashcard-front{
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:var(--on-primary);border-color:transparent;
+}
+.flashcard-back{
+  background:var(--surface);transform:rotateY(180deg);
+  border-color:var(--primary);
+}
+.flashcard-ar{
+  font-family:'Amiri','Noto Naskh Arabic',serif;font-size:3.6rem;
+  font-weight:700;direction:rtl;line-height:1.3;margin-bottom:10px;
+}
+.flashcard-id{
+  font-size:2rem;font-weight:800;color:var(--primary);margin-bottom:8px;
+}
+.flashcard-hint{
+  font-size:.75rem;opacity:.85;letter-spacing:.08em;
+  text-transform:uppercase;font-weight:700;
+}
+.flashcard-front .flashcard-hint{color:rgba(255,255,255,.9)}
+.flashcard-back .flashcard-hint{color:var(--muted)}
+.flashcard-controls{
+  display:flex;justify-content:center;align-items:center;
+  gap:8px;flex-wrap:wrap;
+}
+.fc-btn{
+  padding:10px 16px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-family:inherit;
+  font-weight:700;font-size:.9rem;cursor:pointer;transition:.18s;
+}
+.fc-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.fc-btn:active{transform:translateY(0)}
+.fc-btn.primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:var(--on-primary);border:none;box-shadow:0 6px 16px rgba(159,18,57,.28);
+}
+.fc-btn.primary:hover{box-shadow:0 8px 20px rgba(159,18,57,.38);color:var(--on-primary)}
+.fc-progress{margin-top:14px;font-size:.85rem;color:var(--muted);font-weight:700}
+.fc-progress span{color:var(--primary)}
+
+/* ===================== QUIZ ===================== */
+.quiz-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:24px 22px;box-shadow:var(--shadow-sm);
+}
+.quiz-progress-bar{
+  height:8px;background:var(--primary-soft);border-radius:999px;
+  overflow:hidden;margin-bottom:14px;
+}
+.quiz-progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  width:0%;transition:width .45s cubic-bezier(.2,.8,.2,1);
+}
+.quiz-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.88rem;font-weight:700;color:var(--muted);
+  margin-bottom:18px;flex-wrap:wrap;gap:8px;
+}
+.quiz-meta strong{color:var(--primary)}
+.quiz-question-text{
+  font-size:1.12rem;font-weight:700;color:var(--text);
+  margin-bottom:20px;line-height:1.65;
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-option{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;border:2px solid var(--border);border-radius:14px;
+  background:var(--surface-2);color:var(--text);
+  font-family:inherit;font-size:1rem;font-weight:600;
+  cursor:pointer;transition:.18s;text-align:left;width:100%;
+}
+.quiz-option .opt-letter{
+  flex:0 0 28px;height:28px;border-radius:8px;
+  background:var(--primary-soft);color:var(--primary);
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+  transition:.18s;
+}
+.quiz-option .opt-text{flex:1}
+.quiz-option:hover:not(:disabled){
+  border-color:var(--primary);transform:translateX(3px);
+}
+.quiz-option:disabled{cursor:not-allowed}
+.quiz-option.correct{
+  background:var(--good-soft);border-color:var(--good);color:var(--good);
+}
+.quiz-option.correct .opt-letter{background:var(--good);color:#fff}
+.quiz-option.wrong{
+  background:var(--bad-soft);border-color:var(--bad);color:var(--bad);
+  opacity:.85;
+}
+.quiz-option.wrong .opt-letter{background:var(--bad);color:#fff}
+.quiz-option.dim{opacity:.5}
+
+.quiz-feedback{
+  margin-top:16px;padding:12px 16px;border-radius:12px;
+  font-weight:800;text-align:center;font-size:1rem;
+  display:none;animation:popIn .3s ease;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.benar{
+  background:var(--good-soft);color:var(--good);border:2px solid var(--good);
+}
+.quiz-feedback.salah{
+  background:var(--bad-soft);color:var(--bad);border:2px solid var(--bad);
+}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Hasil Quiz */
+.quiz-result{display:none}
+.quiz-result.show{display:block}
+.quiz-result-box{
+  text-align:center;padding:26px 16px 20px;
+}
+.result-emoji{font-size:4.5rem;line-height:1;margin-bottom:6px;display:block}
+.result-label{
+  font-size:1.45rem;font-weight:800;color:var(--primary);
+  margin-bottom:6px;
+}
+.result-score-big{
+  font-size:4.6rem;font-weight:800;line-height:1;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin:8px 0 4px;
+}
+.result-score-sub{
+  font-size:.95rem;font-weight:700;color:var(--muted);margin-bottom:14px;
+}
+.result-stats{
+  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+  margin:18px 0 20px;
+}
+.stat-pill{
+  padding:10px 18px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--border);
+  font-weight:700;font-size:.9rem;
+}
+.stat-pill.good{color:var(--good);border-color:var(--good)}
+.stat-pill.bad{color:var(--bad);border-color:var(--bad)}
+
+.result-actions{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;
+}
+.btn-primary, .btn-ghost{
+  padding:12px 26px;border-radius:12px;border:none;font-family:inherit;
+  font-weight:800;font-size:.95rem;cursor:pointer;transition:.2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:var(--on-primary);box-shadow:0 8px 22px rgba(159,18,57,.32);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(159,18,57,.42)}
+.btn-ghost{
+  background:var(--surface);color:var(--text);border:2px solid var(--border);
+}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Animasi Hasil */
+.anim-fade{animation:fadeInUp .5s ease}
+.anim-bounce{animation:bounceIn .65s cubic-bezier(.2,.8,.2,1)}
+.anim-shake{animation:shakeIn .6s ease}
+@keyframes fadeInUp{
+  from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}
+}
+@keyframes bounceIn{
+  0%{transform:scale(0);opacity:0}
+  60%{transform:scale(1.12);opacity:1}
+  100%{transform:scale(1)}
+}
+@keyframes shakeIn{
+  0%{transform:translateX(0)}
+  20%{transform:translateX(-10px)}
+  40%{transform:translateX(10px)}
+  60%{transform:translateX(-7px)}
+  80%{transform:translateX(7px)}
+  100%{transform:translateX(0)}
+}
+
+/* Confetti */
+#confettiContainer{
+  position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;top:-20px;width:10px;height:16px;
+  border-radius:2px;opacity:0;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{opacity:1;transform:translateY(0) rotate(0)}
+  100%{opacity:0;transform:translateY(100vh) rotate(720deg)}
+}
+
+/* ===================== FOOTER ===================== */
+footer{
+  text-align:center;margin-top:36px;padding-top:22px;
+  border-top:1px dashed var(--border);font-size:.82rem;color:var(--muted);
+}
+.footer-logo{display:block;margin:0 auto 12px;height:52px;width:auto;opacity:.95}
+
+/* ===================== MODAL ===================== */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(0,0,0,.58);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
@@ -215,10 +482,25 @@ footer{
   .diagram-btn{min-width:95px;padding:13px 8px;font-size:.88rem}
   .modal-example{flex-direction:column;align-items:flex-end;gap:4px}
   .modal-example .ex-id{text-align:left;align-self:flex-start}
+  .flashcard{height:220px}
+  .flashcard-ar{font-size:3rem}
+  .flashcard-id{font-size:1.7rem}
+  .card{padding:18px}
+  .data-table{font-size:.85rem}
+  .data-table th,.data-table td{padding:9px 6px}
+  .quiz-card{padding:20px 16px}
+  .quiz-question-text{font-size:1.05rem}
+  .quiz-option{padding:12px 14px;font-size:.95rem}
+  .result-score-big{font-size:3.6rem}
+  .result-emoji{font-size:3.6rem}
 }
 </style>
 </head>
 <body>
+
+<div id="confettiContainer"></div>
+
+<a class="back-btn" id="backBtn" href="#" onclick="handleBack(event)" aria-label="Kembali">←</a>
 
 <div class="topbar">
   <button class="icon-btn" id="themeBtn" aria-label="Ganti tema" onclick="toggleTheme()">🌙</button>
@@ -226,68 +508,212 @@ footer{
 
 <div class="wrap">
 
-  <!-- ================= JUDUL ATAS ================= -->
-  <header class="hero">
-    <h1>RINGKASAN</h1>
-    <p class="hero-sub">Pelajaran ke-1</p>
-    <p class="hero-hint">Klik pada setiap kotak bagian Fi'il di bawah ini untuk melihat penjelasan &amp; contohnya.</p>
-  </header>
+  <!-- ============================================================ -->
+  <!-- VIEW: RINGKASAN                                               -->
+  <!-- ============================================================ -->
+  <section id="view-ringkasan" class="view active">
 
-  <!-- ================= TABEL INTERAKTIF ================= -->
-  <main class="card">
-    
-    <!-- Tabel 1: Fi'il berdasarkan Waktu Kejadian -->
-    <div class="diagram">
-      <div class="diagram-header">Fi'il berdasarkan Waktu Kejadian</div>
-      <div class="diagram-row">
-        <button class="diagram-btn bg-maroon" onclick="openModal('madhi')">Fi'il Madhi</button>
-        <button class="diagram-btn bg-green" onclick="openModal('mudhari')">Fi'il Mudhari'</button>
-        <button class="diagram-btn bg-olive" onclick="openModal('amr')">Fi'il 'Amr</button>
+    <header class="hero">
+      <h1>RINGKASAN</h1>
+      <p class="hero-sub">Pelajaran ke-1</p>
+      <p class="hero-hint">Klik pada setiap kotak bagian Fi'il di bawah ini untuk melihat penjelasan &amp; contohnya.</p>
+    </header>
+
+    <main class="card">
+      <div class="diagram">
+        <div class="diagram-header">Fi'il berdasarkan Waktu Kejadian</div>
+        <div class="diagram-row">
+          <button class="diagram-btn bg-maroon" onclick="openModal('madhi')">Fi'il Madhi</button>
+          <button class="diagram-btn bg-green" onclick="openModal('mudhari')">Fi'il Mudhari'</button>
+          <button class="diagram-btn bg-olive" onclick="openModal('amr')">Fi'il 'Amr</button>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div class="diagram-header">Fi'il berdasarkan Obyek (Maf'ul biih)</div>
+        <div class="diagram-row">
+          <button class="diagram-btn bg-maroon" onclick="openModal('mutaaddi')">Fi'il Muta'addi</button>
+          <button class="diagram-btn bg-green" onclick="openModal('lazim')">Fi'il Lazim</button>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div class="diagram-header">Fi'il berdasarkan Aktif/Pasif</div>
+        <div class="diagram-row">
+          <button class="diagram-btn bg-maroon" onclick="openModal('malum')">Fi'il Ma'lum</button>
+          <button class="diagram-btn bg-green" onclick="openModal('majhul')">Fi'il Majhul</button>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div class="diagram-header">Fi'il berdasarkan Harokat Akhir</div>
+        <div class="diagram-row">
+          <button class="diagram-btn bg-maroon" onclick="openModal('mabni')">Fi'il Mabni</button>
+          <button class="diagram-btn bg-green" onclick="openModal('murob')">Fi'il Mu'rof</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="next-wrap">
+      <a class="btn-next" href="https://muin123-dr.github.io/Belajar/bhsArab/dasar/002b">Lanjut Pelajaran 2 &gt;&gt;</a>
+    </div>
+
+    <div class="next-wrap">
+      <a class="btn-next btn-secondary" href="#pengayaan" onclick="showView('pengayaan');return false;">📚 Pengayaan Materi</a>
+    </div>
+
+    <footer>
+      <img class="footer-logo" src="https://muin123-dr.github.io/Belajar/bhsArab/moe.png" alt="Logo">
+      <div>Belajar Bahasa Arab Dasar &bull; Ringkasan Pelajaran ke-1</div>
+    </footer>
+
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: PENGAYAAN                                               -->
+  <!-- ============================================================ -->
+  <section id="view-pengayaan" class="view">
+
+    <header class="hero">
+      <h1>15 FI'IL LAZIM</h1>
+      <p class="hero-sub">Pengayaan Materi</p>
+      <p class="hero-hint">Pelajari, hafalkan, lalu uji hafalanmu!</p>
+    </header>
+
+    <section class="card">
+      <h2>A. Pengertian Fi'il Lazim</h2>
+      <p><strong>Fi'il Lazim</strong> (<span class="ar">الْفِعْلُ اللَّازِمُ</span>) adalah fi'il (kata kerja) yang <strong>tidak membutuhkan Maf'ul Bih</strong> (<span class="ar">مَفْعُولٌ بِهِ</span>) atau objek untuk menyempurnakan maknanya.</p>
+      <p>Fi'il Lazim cukup memiliki <strong>Fi'il</strong> (<span class="ar">فِعْلٌ</span>) dan <strong>Fa'il</strong> (<span class="ar">فَاعِلٌ</span>).</p>
+    </section>
+
+    <section class="card">
+      <h2>B. 15 Fi'il Lazim beserta Contoh</h2>
+      <p>Berikut 15 Fi'il Lazim yang sering digunakan dalam kalimat sederhana. Contoh mengikuti pola pelajaran 1 dan 2: <strong>Fi'il + Fa'il</strong>, tanpa Maf'ul Bih.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Fi'il Madhi</th>
+              <th>Arti Fi'il</th>
+              <th>Contoh Jumlah Fi'liyah</th>
+              <th>Arti Kalimat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="td-ar">جَلَسَ</td><td class="td-id">Duduk</td><td class="td-ar">جَلَسَ الطَّالِبُ</td><td class="td-id">Siswa telah duduk.</td></tr>
+            <tr><td>2</td><td class="td-ar">خَرَجَ</td><td class="td-id">Keluar</td><td class="td-ar">خَرَجَ الطَّالِبُ</td><td class="td-id">Siswa telah keluar.</td></tr>
+            <tr><td>3</td><td class="td-ar">ذَهَبَ</td><td class="td-id">Pergi</td><td class="td-ar">ذَهَبَ أَحْمَدُ</td><td class="td-id">Ahmad telah pergi.</td></tr>
+            <tr><td>4</td><td class="td-ar">دَخَلَ</td><td class="td-id">Masuk</td><td class="td-ar">دَخَلَ الْمُعَلِّمُ</td><td class="td-id">Guru telah masuk.</td></tr>
+            <tr><td>5</td><td class="td-ar">نَامَ</td><td class="td-id">Tidur</td><td class="td-ar">نَامَ الطِّفْلُ</td><td class="td-id">Anak itu telah tidur.</td></tr>
+            <tr><td>6</td><td class="td-ar">قَامَ</td><td class="td-id">Berdiri</td><td class="td-ar">قَامَ الطَّالِبُ</td><td class="td-id">Siswa telah berdiri.</td></tr>
+            <tr><td>7</td><td class="td-ar">رَجَعَ</td><td class="td-id">Kembali</td><td class="td-ar">رَجَعَ أَحْمَدُ</td><td class="td-id">Ahmad telah kembali.</td></tr>
+            <tr><td>8</td><td class="td-ar">وَصَلَ</td><td class="td-id">Tiba</td><td class="td-ar">وَصَلَ الْمُسَافِرُ</td><td class="td-id">Musafir telah tiba.</td></tr>
+            <tr><td>9</td><td class="td-ar">سَافَرَ</td><td class="td-id">Bepergian</td><td class="td-ar">سَافَرَ الْأَبُ</td><td class="td-id">Ayah telah bepergian.</td></tr>
+            <tr><td>10</td><td class="td-ar">ضَحِكَ</td><td class="td-id">Tertawa</td><td class="td-ar">ضَحِكَ الطِّفْلُ</td><td class="td-id">Anak itu telah tertawa.</td></tr>
+            <tr><td>11</td><td class="td-ar">بَكَى</td><td class="td-id">Menangis</td><td class="td-ar">بَكَى الطِّفْلُ</td><td class="td-id">Anak itu telah menangis.</td></tr>
+            <tr><td>12</td><td class="td-ar">مَرِضَ</td><td class="td-id">Sakit</td><td class="td-ar">مَرِضَ الرَّجُلُ</td><td class="td-id">Laki-laki itu telah sakit.</td></tr>
+            <tr><td>13</td><td class="td-ar">فَرِحَ</td><td class="td-id">Gembira</td><td class="td-ar">فَرِحَ الطَّالِبُ</td><td class="td-id">Siswa telah gembira.</td></tr>
+            <tr><td>14</td><td class="td-ar">حَضَرَ</td><td class="td-id">Hadir</td><td class="td-ar">حَضَرَ الْمُعَلِّمُ</td><td class="td-id">Guru telah hadir.</td></tr>
+            <tr><td>15</td><td class="td-ar">سَجَدَ</td><td class="td-id">Bersujud</td><td class="td-ar">سَجَدَ الْمُسْلِمُ</td><td class="td-id">Muslim itu telah bersujud.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;font-size:.85rem;color:var(--muted)"><em>Catatan: Semua contoh di atas menggunakan Fi'il Madhi (الفِعْلُ الْمَاضِي), Fa'il berbentuk isim mufrod, dan tidak memiliki Maf'ul Bih.</em></p>
+    </section>
+
+    <section class="flashcard-section">
+      <h2>🎴 Flash Card Hafalan</h2>
+      <p class="sub">Klik kartu untuk melihat arti. Gunakan tombol navigasi untuk berpindah.</p>
+      <div class="flashcard-wrap">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-ar" id="cardArabic">جَلَسَ</div>
+            <div class="flashcard-hint">Klik untuk lihat arti</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="flashcard-id" id="cardIndo">Duduk</div>
+            <div class="flashcard-hint">Klik untuk kembali</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-controls">
+        <button class="fc-btn" onclick="prevCard()">← Sebelumnya</button>
+        <button class="fc-btn primary" onclick="shuffleCards()">🔀 Acak</button>
+        <button class="fc-btn" onclick="nextCard()">Berikutnya →</button>
+      </div>
+      <div class="fc-progress">Kartu <span id="cardCounter">1</span> / 15</div>
+    </section>
+
+    <div class="next-wrap">
+      <a class="btn-next" href="#ujian" onclick="showView('ujian');return false;">✏️ Uji Hafalan &gt;&gt;</a>
+    </div>
+
+    <div class="next-wrap">
+      <a class="btn-next" href="https://muin123-dr.github.io/Belajar/bhsArab/dasar/002b">Lanjut Pelajaran 2 &gt;&gt;</a>
+    </div>
+
+    <footer>
+      <img class="footer-logo" src="https://muin123-dr.github.io/Belajar/bhsArab/moe.png" alt="Logo">
+      <div>Belajar Bahasa Arab Dasar &bull; Pengayaan Materi</div>
+    </footer>
+
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW: UJIAN                                                   -->
+  <!-- ============================================================ -->
+  <section id="view-ujian" class="view">
+
+    <header class="hero">
+      <h1>UJI HAFALAN</h1>
+      <p class="hero-sub">15 Fi'il Lazim &bull; 30 Soal</p>
+    </header>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progressFill"></div>
+      </div>
+      <div class="quiz-meta">
+        <div>Soal <strong id="qCurrent">1</strong> / <span id="qTotal">30</span></div>
+        <div>Benar: <strong id="qCorrect">0</strong></div>
+      </div>
+      <div class="quiz-question-text" id="questionText"></div>
+      <div class="quiz-options" id="optionsWrap"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+    </div>
+
+    <div class="quiz-card quiz-result" id="resultCard">
+      <div class="quiz-result-box" id="resultBox">
+        <span class="result-emoji" id="resultEmoji">🎉</span>
+        <div class="result-label" id="resultLabel"></div>
+        <div class="result-score-big" id="resultScore">0</div>
+        <div class="result-score-sub" id="resultScoreSub">dari 30 soal</div>
+        <div class="result-stats">
+          <div class="stat-pill good">✓ Benar: <span id="statBenar">0</span></div>
+          <div class="stat-pill bad">✗ Salah: <span id="statSalah">0</span></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary" onclick="startQuiz()">🔄 Ulangi Ujian</button>
+          <a class="btn-ghost" href="#pengayaan" onclick="showView('pengayaan');return false;">← Kembali Belajar</a>
+        </div>
       </div>
     </div>
 
-    <!-- Tabel 2: Fi'il berdasarkan Obyek (Maf'ul biih) -->
-    <div class="diagram">
-      <div class="diagram-header">Fi'il berdasarkan Obyek (Maf'ul biih)</div>
-      <div class="diagram-row">
-        <button class="diagram-btn bg-maroon" onclick="openModal('mutaaddi')">Fi'il Muta'addi</button>
-        <button class="diagram-btn bg-green" onclick="openModal('lazim')">Fi'il Lazim</button>
-      </div>
+    <div class="next-wrap">
+      <a class="btn-next" href="https://muin123-dr.github.io/Belajar/bhsArab/dasar/002b">Lanjut Pelajaran 2 &gt;&gt;</a>
     </div>
 
-    <!-- Tabel 3: Fi'il berdasarkan Aktif/Pasif -->
-    <div class="diagram">
-      <div class="diagram-header">Fi'il berdasarkan Aktif/Pasif</div>
-      <div class="diagram-row">
-        <button class="diagram-btn bg-maroon" onclick="openModal('malum')">Fi'il Ma'lum</button>
-        <button class="diagram-btn bg-green" onclick="openModal('majhul')">Fi'il Majhul</button>
-      </div>
-    </div>
+    <footer>
+      <img class="footer-logo" src="https://muin123-dr.github.io/Belajar/bhsArab/moe.png" alt="Logo">
+      <div>Belajar Bahasa Arab Dasar &bull; Uji Hafalan Fi'il Lazim</div>
+    </footer>
 
-    <!-- Tabel 4: Fi'il berdasarkan Harokat Akhir -->
-    <div class="diagram">
-      <div class="diagram-header">Fi'il berdasarkan Harokat Akhir</div>
-      <div class="diagram-row">
-        <button class="diagram-btn bg-maroon" onclick="openModal('mabni')">Fi'il Mabni</button>
-        <button class="diagram-btn bg-green" onclick="openModal('murob')">Fi'il Mu'rof</button>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- ================= TOMBOL LANJUT ================= -->
-  <div class="next-wrap">
-    <a class="btn-next" href="https://muin123-dr.github.io/Belajar/bhsArab/dasar/002b">Lanjut &gt;&gt;</a>
-  </div>
-
-  <!-- ================= FOOTER ================= -->
-  <footer>
-    Belajar Bahasa Arab Dasar &bull; Ringkasan Pelajaran ke-1
-  </footer>
+  </section>
 
 </div>
 
-<!-- ================= MODAL PENJELASAN ================= -->
+<!-- ================= MODAL ================= -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal()" role="dialog" aria-modal="true">
   <div class="modal-box" onclick="event.stopPropagation()">
     <button class="modal-close" onclick="closeModal()" aria-label="Tutup">×</button>
@@ -297,96 +723,7 @@ footer{
 
 <script>
 /* ============================================================
-   DATA PENJELASAN & CONTOH KALIMAT
-   ============================================================ */
-const EXPLANATIONS = {
-  madhi: {
-    title: "Fi’il Madhi",
-    ar: "الْفِعْلُ الْمَاضِي",
-    desc: "kata kerja yang menunjukkan suatu pekerjaan yang telah terjadi atau telah selesai dilakukan.",
-    examples: [
-      { ar: "كَتَبَ الطَّالِبُ الدَّرْسَ", id: "Siswa itu telah menulis pelajaran" },
-      { ar: "ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ", id: "Zaid telah pergi ke masjid" }
-    ]
-  },
-  mudhari: {
-    title: "Fi’il Mudhari’",
-    ar: "الْفِعْلُ الْمُضَارِعُ",
-    desc: "kata kerja yang menunjukkan pekerjaan yang sedang berlangsung atau akan terjadi.",
-    examples: [
-      { ar: "يَقْرَأُ مُحَمَّدٌ الْقُرْآنَ", id: "Muhammad sedang membaca Al-Qur'an" },
-      { ar: "يَجْلِسُ الْأُسْتَاذُ عَلَى الْكُرْسِيِّ", id: "Ustadz sedang duduk di atas kursi" }
-    ]
-  },
-  amr: {
-    title: "Fi’il Amr",
-    ar: "فِعْلُ الْأَمْرِ",
-    desc: "kata kerja yang menunjukkan perintah untuk melakukan suatu pekerjaan .",
-    examples: [
-      { ar: "اُكْتُبِ الدَّرْسَ!", id: "Tulislah pelajaran itu!" },
-      { ar: "اِجْلِسْ هُنَا!", id: "Duduklah di sini!" },
-      { ar: "اِقْرَأْ كِتَابَكَ!", id: "Bacalah bukumu!" }
-    ]
-  },
-  mutaaddi: {
-    title: "Fi’il Muta’addi",
-    ar: "الْفِعْلُ الْمُتَعَدِّي",
-    desc: "kata kerja yang membutuhkan objek (<span class='ar'>مَفْعُولٌ بِهِ</span>) agar makna pekerjaannya menjadi jelas atau sempurna. Biasanya dapat diikuti pertanyaan apa atau siapa.",
-    examples: [
-      { ar: "فَتَحَ الْوَلَدُ الْبَابَ", id: "Anak itu telah membuka pintu" },
-      { ar: "يَشْرَبُ الطِّفْلُ اللَّبَنَ", id: "Anak kecil itu sedang minum susu" }
-    ]
-  },
-  lazim: {
-    title: "Fi’il Lazim",
-    ar: "الْفِعْلُ اللَّازِمُ",
-    desc: "kata kerja yang tidak membutuhkan objek (<span class='ar'>مَفْعُولٌ بِهِ</span>) untuk menyempurnakan maknanya. Pekerjaan tersebut cukup dipahami dengan adanya pelaku saja.",
-    examples: [
-      { ar: "نَامَ الطِّفْلُ", id: "Anak kecil itu telah tidur" },
-      { ar: "يَخْرُجُ الطَّالِبُ مِنَ الْفَصْلِ", id: "Siswa itu sedang keluar dari kelas" }
-    ]
-  },
-  malum: {
-    title: "Fi’il Ma’lum",
-    ar: "الْفِعْلُ الْمَعْلُومُ",
-    desc: "kata kerja yang pelakunya disebutkan atau diketahui dalam susunan kalimat (kalimat aktif).",
-    examples: [
-      { ar: "ضَرَبَ زَيْدٌ الْكَلْبَ", id: "Zaid telah memukul anjing itu" },
-      { ar: "يَكْتُبُ الْأُسْتَاذُ الدَّرْسَ", id: "Ustadz sedang menulis pelajaran" }
-    ]
-  },
-  majhul: {
-    title: "Fi’il Majhul",
-    ar: "الْفِعْلُ الْمَجْهُولُ",
-    desc: "kata kerja yang pelakunya tidak disebutkan dalam susunan kalimat (kalimat pasif).",
-    examples: [
-      { ar: "ضُرِبَ الْكَلْبُ", id: "Anjing itu telah dipukul" },
-      { ar: "يُكْتَبُ الدَّرْسُ", id: "Pelajaran itu sedang ditulis" }
-    ]
-  },
-  mabni: {
-    title: "Fi’il Mabni",
-    ar: "مَبْنِيٌّ",
-    desc: "Fi’il Madhi &amp; Fi’il ‘Amr adalah Mabni (tidak berubah harokat akhirnya)",
-    examples: [
-      { ar: "كَتَبَ زَيْدٌ الرِّسَالَةَ", id: "Zaid telah menulis surat (Madhi - tetap fathah)" },
-      { ar: "اِذْهَبْ إِلَى الْمَدْرَسَةِ!", id: "Pergilah ke sekolah! ('Amr - tetap sukun)" }
-    ]
-  },
-  murob: {
-    title: "Fi’il Mu’rab",
-    ar: "مُعْرَبٌ",
-    desc: "Fi’il Mudhori’ pada dasarnya adalah Mu’rof (berubah harokat akhirnya)",
-    examples: [
-      { ar: "يَذْهَبُ الطَّالِبُ", id: "Siswa itu sedang pergi (Marfu' - dhommah)" },
-      { ar: "لَنْ يَذْهَبَ الطَّالِبُ", id: "Siswa itu tidak akan pergi (Manshub - fathah)" },
-      { ar: "لَمْ يَذْهَبْ الطَّالِبُ", id: "Siswa itu belum pergi (Majzum - sukun)" }
-    ]
-  }
-};
-
-/* ============================================================
-   TEMA (LIGHT / DARK)
+   TEMA
    ============================================================ */
 function toggleTheme(){
   const html = document.documentElement;
@@ -405,8 +742,144 @@ function toggleTheme(){
 })();
 
 /* ============================================================
-   MODAL INTERAKTIF
+   NAVIGASI VIEW
    ============================================================ */
+let currentView = 'ringkasan';
+
+function showView(name){
+  if (currentView === 'ujian' && name !== 'ujian') {
+    clearTimeout(autoAdvanceTimer);
+  }
+  currentView = name;
+
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + name);
+  if (target) target.classList.add('active');
+
+  if (history.replaceState) {
+    history.replaceState(null, '', '#' + name);
+  } else {
+    location.hash = name;
+  }
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if (name === 'ujian') {
+    startQuiz();
+  }
+}
+
+function handleBack(e){
+  e.preventDefault();
+  if (currentView === 'ujian') {
+    showView('pengayaan');
+  } else if (currentView === 'pengayaan') {
+    showView('ringkasan');
+  } else {
+    if (history.length > 1) history.back();
+  }
+}
+
+/* Load dari hash */
+(function initView(){
+  const hash = location.hash.replace('#','');
+  const allowed = ['ringkasan','pengayaan','ujian'];
+  if (allowed.includes(hash)) {
+    showView(hash);
+  } else {
+    showView('ringkasan');
+  }
+})();
+
+/* ============================================================
+   MODAL RINGKASAN
+   ============================================================ */
+const EXPLANATIONS = {
+  madhi: {
+    title: "Fi’il Madhi",
+    ar: "الْفِعْلُ الْمَاضِي",
+    desc: "kata kerja yang menunjukkan suatu pekerjaan yang telah terjadi atau telah selesai dilakukan.",
+    examples: [
+      { ar: "كَتَبَ الطَّالِبُ الدَّرْسَ", id: "Siswa itu telah menulis pelajaran" },
+      { ar: "ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ", id: "Zaid telah pergi ke masjid" }
+    ]
+  },
+  mudhari: {
+    title: "Fi’il Mudhari’",
+    ar: "الْفِعْلُ الْمُضَارِعُ",
+    desc: "kata kerja yang menunjukkan pekerjaan yang sedang berlangsung atau akan terjadi.",
+    examples: [
+      { ar: "يَقْرَأُ مُحَمَّدٌ الْقُرْآنَ", id: "Muhammad sedang membaca Al-Qur'an" },
+      { ar: "يَجْلِسُ الْأُسْتَاذُ عَلَى الْكُرْسِيِّ", id: "Ustadz sedang duduk di atas kursi" }
+    ]
+  },
+  amr: {
+    title: "Fi’il Amr",
+    ar: "فِعْلُ الْأَمْرِ",
+    desc: "kata kerja yang menunjukkan perintah untuk melakukan suatu pekerjaan.",
+    examples: [
+      { ar: "اُكْتُبِ الدَّرْسَ!", id: "Tulislah pelajaran itu!" },
+      { ar: "اِجْلِسْ هُنَا!", id: "Duduklah di sini!" },
+      { ar: "اِقْرَأْ كِتَابَكَ!", id: "Bacalah bukumu!" }
+    ]
+  },
+  mutaaddi: {
+    title: "Fi’il Muta’addi",
+    ar: "الْفِعْلُ الْمُتَعَدِّي",
+    desc: "kata kerja yang membutuhkan objek (<span class='ar'>مَفْعُولٌ بِهِ</span>) agar makna pekerjaannya menjadi jelas atau sempurna. Biasanya dapat diikuti pertanyaan apa atau siapa.",
+    examples: [
+      { ar: "فَتَحَ الْوَلَدُ الْبَابَ", id: "Anak itu telah membuka pintu" },
+      { ar: "يَشْرَبُ الطِّفْلُ اللَّبَنَ", id: "Anak kecil itu sedang minum susu" }
+    ]
+  },
+  lazim: {
+    title: "Fi’il Lazim",
+    ar: "الْفِعْلُ اللَّازِمُ",
+    desc: "kata kerja yang tidak membutuhkan objek (<span class='ar'>مَفْعُولٌ بِهِ</span>) untuk menyempurnakan maknanya. Pekerjaan tersebut cukup dipahami dengan adanya pelaku saja.",
+    examples: [
+      { ar: "نَامَ الطِّفْلُ", id: "Anak kecil itu telah tidur" },
+      { ar: "يَخْرُجُ الطَّالِبُ مِنَ الْفَصْلِ", id: "Siswa itu sedang keluar dari kelas" }
+    ]
+  },
+  malum: {
+    title: "Fi’il Ma’lum",
+    ar: "الْفِعْلُ الْمَعْلُومُ",
+    desc: "kata kerja yang pelakunya disebutkan atau diketahui dalam susunan kalimat (kalimat aktif).",
+    examples: [
+      { ar: "ضَرَبَ زَيْدٌ الْكَلْبَ", id: "Zaid telah memukul anjing itu" },
+      { ar: "يَكْتُبُ الْأُسْتَاذُ الدَّرْسَ", id: "Ustadz sedang menulis pelajaran" }
+    ]
+  },
+  majhul: {
+    title: "Fi’il Majhul",
+    ar: "الْفِعْلُ الْمَجْهُولُ",
+    desc: "kata kerja yang pelakunya tidak disebutkan dalam susunan kalimat (kalimat pasif).",
+    examples: [
+      { ar: "ضُرِبَ الْكَلْبُ", id: "Anjing itu telah dipukul" },
+      { ar: "يُكْتَبُ الدَّرْسُ", id: "Pelajaran itu sedang ditulis" }
+    ]
+  },
+  mabni: {
+    title: "Fi’il Mabni",
+    ar: "مَبْنِيٌّ",
+    desc: "Fi’il Madhi &amp; Fi’il ‘Amr adalah Mabni (tidak berubah harokat akhirnya)",
+    examples: [
+      { ar: "كَتَبَ زَيْدٌ الرِّسَالَةَ", id: "Zaid telah menulis surat (Madhi - tetap fathah)" },
+      { ar: "اِذْهَبْ إِلَى الْمَدْرَسَةِ!", id: "Pergilah ke sekolah! ('Amr - tetap sukun)" }
+    ]
+  },
+  murob: {
+    title: "Fi’il Mu’rab",
+    ar: "مُعْرَبٌ",
+    desc: "Fi’il Mudhori’ pada dasarnya adalah Mu’rof (berubah harokat akhirnya)",
+    examples: [
+      { ar: "يَذْهَبُ الطَّالِبُ", id: "Siswa itu sedang pergi (Marfu' - dhommah)" },
+      { ar: "لَنْ يَذْهَبَ الطَّالِبُ", id: "Siswa itu tidak akan pergi (Manshub - fathah)" },
+      { ar: "لَمْ يَذْهَبْ الطَّالِبُ", id: "Siswa itu belum pergi (Majzum - sukun)" }
+    ]
+  }
+};
+
 function openModal(key){
   const data = EXPLANATIONS[key];
   if(!data) return;
@@ -434,6 +907,271 @@ function closeModal(){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeModal();
 });
+
+/* ============================================================
+   FLASH CARD
+   ============================================================ */
+const FLASHCARDS = [
+  { ar: 'جَلَسَ', id: 'Duduk' },
+  { ar: 'خَرَجَ', id: 'Keluar' },
+  { ar: 'ذَهَبَ', id: 'Pergi' },
+  { ar: 'دَخَلَ', id: 'Masuk' },
+  { ar: 'نَامَ', id: 'Tidur' },
+  { ar: 'قَامَ', id: 'Berdiri' },
+  { ar: 'رَجَعَ', id: 'Kembali' },
+  { ar: 'وَصَلَ', id: 'Tiba' },
+  { ar: 'سَافَرَ', id: 'Bepergian' },
+  { ar: 'ضَحِكَ', id: 'Tertawa' },
+  { ar: 'بَكَى', id: 'Menangis' },
+  { ar: 'مَرِضَ', id: 'Sakit' },
+  { ar: 'فَرِحَ', id: 'Gembira' },
+  { ar: 'حَضَرَ', id: 'Hadir' },
+  { ar: 'سَجَدَ', id: 'Bersujud' }
+];
+
+let cardIndex = 0;
+let cardDeck = FLASHCARDS.map((_, i) => i);
+
+const cardEl = document.getElementById('flashcard');
+const arEl = document.getElementById('cardArabic');
+const idEl = document.getElementById('cardIndo');
+const counterEl = document.getElementById('cardCounter');
+
+function renderCard(){
+  const item = FLASHCARDS[cardDeck[cardIndex]];
+  arEl.textContent = item.ar;
+  idEl.textContent = item.id;
+  counterEl.textContent = (cardIndex + 1);
+  cardEl.classList.remove('flipped');
+}
+
+function flipCard(){
+  cardEl.classList.toggle('flipped');
+}
+
+function nextCard(){
+  cardIndex = (cardIndex + 1) % cardDeck.length;
+  renderCard();
+}
+
+function prevCard(){
+  cardIndex = (cardIndex - 1 + cardDeck.length) % cardDeck.length;
+  renderCard();
+}
+
+function shuffleCards(){
+  for (let i = cardDeck.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+  }
+  cardIndex = 0;
+  renderCard();
+}
+
+renderCard();
+
+let touchStartX = 0;
+cardEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+cardEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0) nextCard(); else prevCard();
+  }
+}, {passive:true});
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+const QUESTIONS = [
+  { q: 'Apa arti fi\'il <span class="q-ar">جَلَسَ</span>?', opts: ['Berdiri', 'Duduk', 'Tidur', 'Keluar'], ans: 1 },
+  { q: 'Fi\'il <span class="q-ar">خَرَجَ</span> memiliki arti ....', opts: ['Masuk', 'Kembali', 'Keluar', 'Pergi'], ans: 2 },
+  { q: 'Apa arti <span class="q-ar">ذَهَبَ</span>?', opts: ['Pergi', 'Tiba', 'Hadir', 'Duduk'], ans: 0 },
+  { q: 'Fi\'il <span class="q-ar">دَخَلَ</span> berarti ....', opts: ['Keluar', 'Masuk', 'Bepergian', 'Bersujud'], ans: 1 },
+  { q: 'Apa arti <span class="q-ar">نَامَ</span>?', opts: ['Menangis', 'Tertawa', 'Tidur', 'Berdiri'], ans: 2 },
+  { q: 'Fi\'il <span class="q-ar">قَامَ</span> memiliki arti ....', opts: ['Berdiri', 'Duduk', 'Sakit', 'Kembali'], ans: 0 },
+  { q: 'Apa arti <span class="q-ar">رَجَعَ</span>?', opts: ['Tiba', 'Kembali', 'Hadir', 'Pergi'], ans: 1 },
+  { q: 'Fi\'il <span class="q-ar">وَصَلَ</span> berarti ....', opts: ['Masuk', 'Bepergian', 'Tiba', 'Keluar'], ans: 2 },
+  { q: 'Apa arti <span class="q-ar">سَافَرَ</span>?', opts: ['Bepergian', 'Bersujud', 'Tertawa', 'Menangis'], ans: 0 },
+  { q: 'Fi\'il <span class="q-ar">ضَحِكَ</span> memiliki arti ....', opts: ['Sakit', 'Gembira', 'Menangis', 'Tertawa'], ans: 3 },
+  { q: 'Apa arti <span class="q-ar">بَكَى</span>?', opts: ['Tertawa', 'Menangis', 'Tidur', 'Bersujud'], ans: 1 },
+  { q: 'Fi\'il <span class="q-ar">مَرِضَ</span> berarti ....', opts: ['Hadir', 'Gembira', 'Sakit', 'Tiba'], ans: 2 },
+  { q: 'Apa arti <span class="q-ar">فَرِحَ</span>?', opts: ['Gembira', 'Kembali', 'Keluar', 'Berdiri'], ans: 0 },
+  { q: 'Fi\'il <span class="q-ar">حَضَرَ</span> memiliki arti ....', opts: ['Pergi', 'Hadir', 'Masuk', 'Tidur'], ans: 1 },
+  { q: 'Apa arti <span class="q-ar">سَجَدَ</span>?', opts: ['Duduk', 'Berdiri', 'Bersujud', 'Menangis'], ans: 2 },
+  { q: 'Kalimat <span class="q-ar">جَلَسَ الطَّالِبُ</span> memiliki arti ....', opts: ['Siswa telah berdiri.', 'Siswa telah duduk.', 'Siswa telah keluar.', 'Siswa telah tidur.'], ans: 1 },
+  { q: 'Kalimat <span class="q-ar">ذَهَبَ أَحْمَدُ</span> berarti ....', opts: ['Ahmad telah kembali.', 'Ahmad telah hadir.', 'Ahmad telah pergi.', 'Ahmad telah tiba.'], ans: 2 },
+  { q: 'Apa arti kalimat <span class="q-ar">نَامَ الطِّفْلُ</span>?', opts: ['Anak itu telah tidur.', 'Anak itu telah menangis.', 'Anak itu telah tertawa.', 'Anak itu telah duduk.'], ans: 0 },
+  { q: 'Kalimat <span class="q-ar">وَصَلَ الْمُسَافِرُ</span> berarti ....', opts: ['Musafir telah bepergian.', 'Musafir telah tiba.', 'Musafir telah kembali.', 'Musafir telah keluar.'], ans: 1 },
+  { q: 'Apa arti kalimat <span class="q-ar">سَجَدَ الْمُسْلِمُ</span>?', opts: ['Muslim itu telah berdiri.', 'Muslim itu telah duduk.', 'Muslim itu telah bersujud.', 'Muslim itu telah pergi.'], ans: 2 },
+  { q: 'Manakah fi\'il yang berarti "telah kembali"?', opts: ['<span class="q-ar">وَصَلَ</span>', '<span class="q-ar">رَجَعَ</span>', '<span class="q-ar">دَخَلَ</span>', '<span class="q-ar">حَضَرَ</span>'], ans: 1 },
+  { q: 'Manakah fi\'il yang berarti "telah hadir"?', opts: ['<span class="q-ar">حَضَرَ</span>', '<span class="q-ar">سَافَرَ</span>', '<span class="q-ar">خَرَجَ</span>', '<span class="q-ar">بَكَى</span>'], ans: 0 },
+  { q: 'Pasangan fi\'il dan arti yang benar adalah ....', opts: ['<span class="q-ar">نَامَ</span> = Berdiri', '<span class="q-ar">ضَحِكَ</span> = Menangis', '<span class="q-ar">بَكَى</span> = Menangis', '<span class="q-ar">سَجَدَ</span> = Duduk'], ans: 2 },
+  { q: 'Pasangan fi\'il dan arti yang benar adalah ....', opts: ['<span class="q-ar">مَرِضَ</span> = Gembira', '<span class="q-ar">فَرِحَ</span> = Gembira', '<span class="q-ar">جَلَسَ</span> = Keluar', '<span class="q-ar">قَامَ</span> = Tidur'], ans: 1 },
+  { q: 'Manakah kalimat yang berarti "Guru telah masuk"?', opts: ['<span class="q-ar">خَرَجَ الْمُعَلِّمُ</span>', '<span class="q-ar">دَخَلَ الْمُعَلِّمُ</span>', '<span class="q-ar">حَضَرَ الْمُعَلِّمُ</span>', '<span class="q-ar">سَجَدَ الْمُعَلِّمُ</span>'], ans: 1 },
+  { q: 'Manakah kalimat yang berarti "Ayah telah bepergian"?', opts: ['<span class="q-ar">سَافَرَ الْأَبُ</span>', '<span class="q-ar">رَجَعَ الْأَبُ</span>', '<span class="q-ar">جَلَسَ الْأَبُ</span>', '<span class="q-ar">نَامَ الْأَبُ</span>'], ans: 0 },
+  { q: 'Manakah kalimat yang berarti "Anak itu telah tertawa"?', opts: ['<span class="q-ar">بَكَى الطِّفْلُ</span>', '<span class="q-ar">ضَحِكَ الطِّفْلُ</span>', '<span class="q-ar">نَامَ الطِّفْلُ</span>', '<span class="q-ar">مَرِضَ الطِّفْلُ</span>'], ans: 1 },
+  { q: 'Manakah kalimat yang berarti "Laki-laki itu telah sakit"?', opts: ['<span class="q-ar">فَرِحَ الرَّجُلُ</span>', '<span class="q-ar">مَرِضَ الرَّجُلُ</span>', '<span class="q-ar">حَضَرَ الرَّجُلُ</span>', '<span class="q-ar">وَصَلَ الرَّجُلُ</span>'], ans: 1 },
+  { q: 'Manakah kalimat yang berarti "Ahmad telah kembali"?', opts: ['<span class="q-ar">ذَهَبَ أَحْمَدُ</span>', '<span class="q-ar">رَجَعَ أَحْمَدُ</span>', '<span class="q-ar">سَافَرَ أَحْمَدُ</span>', '<span class="q-ar">جَلَسَ أَحْمَدُ</span>'], ans: 1 },
+  { q: 'Manakah kalimat yang berarti "Siswa telah berdiri"?', opts: ['<span class="q-ar">جَلَسَ الطَّالِبُ</span>', '<span class="q-ar">خَرَجَ الطَّالِبُ</span>', '<span class="q-ar">قَامَ الطَّالِبُ</span>', '<span class="q-ar">نَامَ الطَّالِبُ</span>'], ans: 2 }
+];
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+const TOTAL = QUESTIONS.length;
+
+let currentIndex = 0;
+let correctCount = 0;
+let wrongAnswersForCurrent = [];
+let locked = false;
+let autoAdvanceTimer = null;
+
+const progressFill = document.getElementById('progressFill');
+const qCurrentEl = document.getElementById('qCurrent');
+const qTotalEl = document.getElementById('qTotal');
+const qCorrectEl = document.getElementById('qCorrect');
+const questionTextEl = document.getElementById('questionText');
+const optionsWrapEl = document.getElementById('optionsWrap');
+const feedbackEl = document.getElementById('feedback');
+const quizCardEl = document.getElementById('quizCard');
+const resultCardEl = document.getElementById('resultCard');
+const resultBoxEl = document.getElementById('resultBox');
+
+function renderQuestion(){
+  if (currentIndex >= TOTAL){
+    showResult();
+    return;
+  }
+  const q = QUESTIONS[currentIndex];
+  locked = false;
+  wrongAnswersForCurrent = [];
+
+  qCurrentEl.textContent = currentIndex + 1;
+  qTotalEl.textContent = TOTAL;
+  qCorrectEl.textContent = correctCount;
+  progressFill.style.width = ((currentIndex / TOTAL) * 100) + '%';
+
+  questionTextEl.innerHTML = q.q;
+  optionsWrapEl.innerHTML = '';
+
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.dataset.index = i;
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span class="opt-text">${opt}</span>`;
+    btn.addEventListener('click', () => handleAnswer(i, btn));
+    optionsWrapEl.appendChild(btn);
+  });
+
+  feedbackEl.className = 'quiz-feedback';
+  feedbackEl.textContent = '';
+}
+
+function handleAnswer(chosen, btnEl){
+  if (locked) return;
+  if (wrongAnswersForCurrent.includes(chosen)) return;
+
+  const q = QUESTIONS[currentIndex];
+
+  if (chosen === q.ans){
+    locked = true;
+    btnEl.classList.add('correct');
+    feedbackEl.className = 'quiz-feedback benar show';
+    feedbackEl.textContent = '✓ BENAR! Jawaban tepat.';
+    correctCount++;
+    qCorrectEl.textContent = correctCount;
+
+    document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+
+    autoAdvanceTimer = setTimeout(() => {
+      currentIndex++;
+      renderQuestion();
+    }, 1000);
+  } else {
+    wrongAnswersForCurrent.push(chosen);
+    btnEl.classList.add('wrong');
+    btnEl.disabled = true;
+    feedbackEl.className = 'quiz-feedback salah show';
+    feedbackEl.textContent = '✗ SALAH! Silakan pilih jawaban lainnya.';
+  }
+}
+
+function showResult(){
+  quizCardEl.style.display = 'none';
+  resultCardEl.classList.add('show');
+
+  const totalSalah = TOTAL - correctCount;
+  const pct = Math.round((correctCount / TOTAL) * 100);
+
+  document.getElementById('statBenar').textContent = correctCount;
+  document.getElementById('statSalah').textContent = totalSalah;
+  document.getElementById('resultScoreSub').textContent = `dari ${TOTAL} soal (${pct}%)`;
+
+  animateScore(correctCount);
+
+  let emoji, label, animClass;
+  if (pct >= 90){
+    emoji = '🏆'; label = 'Luar Biasa!'; animClass = 'anim-bounce';
+    launchConfetti();
+  } else if (pct >= 70){
+    emoji = '👏'; label = 'Bagus Sekali!'; animClass = 'anim-bounce';
+  } else if (pct >= 50){
+    emoji = '👍'; label = 'Cukup Baik'; animClass = 'anim-fade';
+  } else {
+    emoji = '📚'; label = 'Perlu Belajar Lagi'; animClass = 'anim-shake';
+  }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultLabel').textContent = label;
+  resultBoxEl.classList.remove('anim-bounce','anim-fade','anim-shake');
+  void resultBoxEl.offsetWidth;
+  resultBoxEl.classList.add(animClass);
+}
+
+function animateScore(target){
+  const el = document.getElementById('resultScore');
+  let current = 0;
+  const step = Math.max(1, Math.ceil(target / 30));
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target){ current = target; clearInterval(timer); }
+    el.textContent = current;
+  }, 30);
+}
+
+function launchConfetti(){
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML = '';
+  const colors = ['#9f1239', '#e11d48', '#0891b2', '#22d3ee', '#fbbf24', '#16a34a', '#8b5cf6'];
+  for (let i = 0; i < 70; i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = (Math.random() * 0.7) + 's';
+    piece.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (10 + Math.random() * 10) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+function startQuiz(){
+  clearTimeout(autoAdvanceTimer);
+  currentIndex = 0;
+  correctCount = 0;
+  wrongAnswersForCurrent = [];
+  locked = false;
+  document.getElementById('confettiContainer').innerHTML = '';
+  resultCardEl.classList.remove('show');
+  quizCardEl.style.display = '';
+  progressFill.style.width = '0%';
+  qCorrectEl.textContent = '0';
+  renderQuestion();
+}
+
+/* Start */
+qTotalEl.textContent = TOTAL;
+renderQuestion();
 </script>
 </body>
 </html>
