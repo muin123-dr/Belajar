@@ -10,9 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   TEMA: "SAPPHIRE & GOLD"  (berbeda total dari 002a.html oranye)
+   TEMA: "SAPPHIRE & GOLD"
    ============================================================ */
 :root{
+  --fs:1;
   --bg:#F0F7FF;--bg-2:#DBEAFE;--bg-pattern:rgba(29,78,216,.05);
   --card:#FFFFFF;--text:#0F172A;--text-soft:#334155;--muted:#64748B;
   --accent:#1D4ED8;--accent-2:#1E3A8A;--accent-3:#3B82F6;--accent-soft:#DBEAFE;
@@ -24,12 +25,6 @@
   --shadow-lg:0 14px 48px rgba(29,78,216,.24);
   --ok:#059669;--ok-soft:#D1FAE5;--bad:#DC2626;--bad-soft:#FEE2E2;
   --radius:20px;
-
-  --diag-header:#1E3A8A;
-  --diag-btn-1:#1D4ED8;
-  --diag-btn-2:#0F766E;
-  --diag-btn-3:#B45309;
-  --diag-btn-4:#BE123C;
 }
 [data-theme="dark"]{
   --bg:#070E1F;--bg-2:#0F1A33;--bg-pattern:rgba(96,165,250,.06);
@@ -42,30 +37,25 @@
   --shadow:0 4px 10px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.45);
   --shadow-lg:0 14px 48px rgba(0,0,0,.65);
   --ok:#34D399;--ok-soft:#064E3B;--bad:#F87171;--bad-soft:#450A0A;
-
-  --diag-header:#172554;
-  --diag-btn-1:#1E40AF;
-  --diag-btn-2:#0F766E;
-  --diag-btn-3:#92400E;
-  --diag-btn-4:#9F1239;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:calc(16px * var(--fs,1))}
 body{
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans','Amiri',system-ui,-apple-system,"Segoe UI",sans-serif;
   background:var(--bg);
   background-image:
     radial-gradient(circle at 8% 4%, var(--bg-pattern) 0%, transparent 42%),
     radial-gradient(circle at 92% 96%, var(--bg-pattern) 0%, transparent 42%),
     radial-gradient(circle at 1px 1px, var(--bg-pattern) 1px, transparent 0);
   background-size:100% 100%,100% 100%,24px 24px;
-  color:var(--text);line-height:1.75;font-size:16px;
+  color:var(--text);line-height:1.75;font-size:1rem;
   -webkit-font-smoothing:antialiased;
   transition:background-color .35s ease,color .35s ease;
   overflow-x:hidden;
 }
-.ar{font-family:'Amiri','Traditional Arabic',serif;font-size:1.55em;line-height:1.85;
+/* === Semua teks Arab memakai Amiri === */
+.ar{font-family:'Amiri',serif;font-size:1.55em;line-height:1.85;
   unicode-bidi:isolate;direction:rtl;color:var(--ar-color);font-weight:700;white-space:nowrap;}
 .ar-block{font-family:'Amiri',serif;direction:rtl;unicode-bidi:isolate;
   font-size:2em;line-height:2;color:var(--ar-color);font-weight:700;
@@ -77,7 +67,7 @@ body{
 .feedback .ar-inline{font-size:1.3em}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px}
 
-/* ============ TOPBAR (NAVY + GOLD STRIPES) ============ */
+/* ============ TOPBAR ============ */
 .topbar{
   position:sticky;top:0;z-index:50;overflow:hidden;
   background-color:#0B1120;
@@ -126,6 +116,8 @@ body{
   color:#0F172A;font-size:.68rem;font-weight:800;
   letter-spacing:.7px;text-transform:uppercase;padding:4px 10px;border-radius:6px;
   margin-left:6px;box-shadow:0 3px 12px rgba(245,158,11,.55);}
+.topbar-actions{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.zoom-ctrl{display:flex;gap:5px}
 .theme-btn{flex-shrink:0;border:2px solid rgba(191,219,254,.55);
   background:rgba(7,14,31,.5);color:#fff;
   width:42px;height:42px;border-radius:11px;cursor:pointer;font-size:1.15rem;
@@ -133,6 +125,15 @@ body{
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
 .theme-btn:hover{background:rgba(255,255,255,.25);border-color:#fff;
   transform:rotate(18deg) scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,.35);}
+.zoom-btn{font-family:inherit;border:2px solid rgba(191,219,254,.55);
+  background:rgba(7,14,31,.5);color:#fff;height:28px;min-width:38px;padding:0 6px;
+  border-radius:8px;cursor:pointer;font-size:.72rem;font-weight:800;line-height:1;
+  display:grid;place-items:center;transition:.2s;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.zoom-btn:hover:not(:disabled){background:rgba(255,255,255,.25);border-color:#fff;
+  transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.zoom-btn:active:not(:disabled){transform:scale(.94)}
+.zoom-btn:disabled{opacity:.38;cursor:not-allowed}
 .topbar-strip{position:relative;z-index:1;height:6px;
   background:repeating-linear-gradient(90deg,#FDE047 0px,#FDE047 12px,#3B82F6 12px,#3B82F6 24px);
   border-top:1px solid rgba(255,255,255,.5);}
@@ -143,6 +144,7 @@ body{
   .brand-sub{font-size:.63rem;letter-spacing:1px}
   .brand-badge{display:none}
   .theme-btn{width:38px;height:38px}
+  .zoom-btn{height:26px;min-width:34px;font-size:.68rem}
 }
 
 /* ============ HERO ============ */
@@ -236,44 +238,48 @@ body{
   color:#0C1A3A;font-size:.92rem;}
 [data-theme="dark"] .callout-info{background:linear-gradient(135deg,#172554,#0F1A33);color:#BFDBFE}
 
-/* ============ STRUKTUR DIAGRAM (URUTAN: MAF'UL BIH — FA'IL — FI'IL) ============ */
-.struct-diagram{display:grid;grid-template-columns:repeat(3,1fr);
+/* ============ STRUKTUR DIAGRAM ============ */
+.struct-diagram{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));
   border:1.5px solid var(--border);border-radius:16px;overflow:hidden;
   margin:18px 0;box-shadow:var(--shadow-sm);background:var(--card);}
-.struct-col{display:flex;flex-direction:column;border-right:1px solid var(--border)}
+.struct-col{display:flex;flex-direction:column;border-right:1px solid var(--border);min-width: 0;}
 .struct-col:last-child{border-right:none}
-.struct-head{padding:12px 8px;text-align:center;font-weight:800;color:#fff;font-size:.9rem;
+.struct-head{padding:12px 6px;text-align:center;font-weight:800;color:#fff;font-size:clamp(0.75rem, 2.5vw, 0.9rem);
   background:linear-gradient(135deg,var(--accent),var(--accent-2));line-height:1.4}
 .struct-col.fa .struct-head{background:linear-gradient(135deg,#0F766E,#115E59)}
 .struct-col.ma .struct-head{background:linear-gradient(135deg,#B45309,#92400E)}
-.struct-body{padding:14px 10px;font-size:.8rem;color:var(--text-soft);
-  text-align:center;flex:1;line-height:1.5;display:flex;align-items:center;justify-content:center}
-.struct-foot{padding:10px;text-align:center;border-top:1px dashed var(--border);background:var(--bg-2)}
+.struct-body{padding:14px 8px;font-size:clamp(0.65rem, 2vw, 0.8rem);color:var(--text-soft);
+  text-align:center;flex:1;line-height:1.5;display:flex;align-items:center;justify-content:center;word-break: break-word;}
+.struct-foot{padding:10px 4px;text-align:center;border-top:1px dashed var(--border);background:var(--bg-2);overflow: hidden;}
 .struct-btn{background:var(--card);border:1.5px solid var(--accent-3);color:var(--accent-2);
-  font-weight:800;font-size:.84rem;padding:7px 15px;border-radius:999px;cursor:pointer;
-  font-family:inherit;transition:.18s;box-shadow:var(--shadow-sm)}
+  font-weight:800;font-size:clamp(0.7rem, 2vw, 0.84rem);padding:7px 10px;border-radius:999px;cursor:pointer;
+  font-family:inherit;transition:.18s;box-shadow:var(--shadow-sm);width: 100%;max-width: 100%;}
 .struct-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
-.struct-link{background:none;border:none;font-family:inherit;font-size:.8rem;font-weight:700;
+.struct-link{background:none;border:none;font-family:inherit;font-size:clamp(0.65rem, 2vw, 0.8rem);font-weight:700;
   color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;
-  padding:2px;line-height:1.5;transition:.15s}
+  padding:2px;line-height:1.5;transition:.15s;word-break: break-word;}
 .struct-link:hover{color:var(--accent-2);transform:scale(1.03)}
-@media(max-width:560px){
-  .struct-diagram{grid-template-columns:1fr}
-  .struct-col{border-right:none;border-bottom:1px solid var(--border)}
-  .struct-col:last-child{border-bottom:none}
-}
 
 /* ============ TABLE ============ */
 .tbl-wrap{overflow-x:auto;margin:16px 0;-webkit-overflow-scrolling:touch;
   border-radius:14px;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);}
-table.standard{width:100%;border-collapse:collapse;font-size:.89rem;min-width:340px;background:var(--card)}
-table.standard th,table.standard td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border)}
+table.standard{width:100%;border-collapse:collapse;font-size:.89rem;background:var(--card);
+  table-layout:auto; min-width: 600px;}
+table.standard th,table.standard td{padding:11px 12px;text-align:left;
+  border-bottom:1px solid var(--border);vertical-align:middle;}
 table.standard th{background:linear-gradient(135deg,var(--bg-2),color-mix(in srgb,var(--gold-soft) 55%,var(--card)));
   font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.6px;color:var(--accent-2);}
 table.standard tr:last-child td{border-bottom:none}
 table.standard tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
-td.ar-cell,.ar-cell{font-family:'Amiri',serif;font-size:1.35em;direction:rtl;unicode-bidi:isolate;
-  color:var(--ar-color);font-weight:700;white-space:nowrap}
+td.ar-cell,.ar-cell{font-family:'Amiri',serif;font-size:1.3em;
+  direction:rtl;unicode-bidi:isolate;color:var(--ar-color);font-weight:700;
+  white-space:normal;line-height:1.75;overflow-wrap:break-word;}
+@media(max-width:640px){
+  table.standard{font-size:.78rem}
+  table.standard th,table.standard td{padding:8px 6px}
+  table.standard th{font-size:.7rem;line-height:1.35}
+  td.ar-cell,.ar-cell{font-size:1.15em;line-height:1.6}
+}
 
 /* ============ MODAL ============ */
 .modal-overlay{position:fixed;inset:0;background:rgba(3,10,25,.62);
@@ -433,6 +439,14 @@ td.ar-cell,.ar-cell{font-family:'Amiri',serif;font-size:1.35em;direction:rtl;uni
 .gate-pass .gp-title{font-size:1.3rem;font-weight:800;color:var(--accent-2);margin-bottom:6px}
 .gate-pass .gp-sub{font-size:.9rem;color:var(--text-soft);margin-bottom:16px}
 
+/* Tombol Lanjut Pelajaran berikutnya */
+.btn-lanjut{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;margin-top:18px;padding:16px 22px;border-radius:14px;
+  background:linear-gradient(135deg,#F59E0B,#B45309);color:#fff;font-weight:800;
+  font-size:1rem;text-decoration:none;font-family:inherit;
+  box-shadow:0 6px 22px rgba(180,83,9,.42);transition:.22s;}
+.btn-lanjut:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(180,83,9,.55);color:#fff}
+
 /* ============ CONFETTI ============ */
 .confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
 .confetti{position:absolute;top:-20px;width:11px;height:16px;opacity:.95;
@@ -451,10 +465,12 @@ td.ar-cell,.ar-cell{font-family:'Amiri',serif;font-size:1.35em;direction:rtl;uni
 footer{text-align:center;padding:46px 18px 66px;color:var(--muted);font-size:.84rem}
 footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
   background:linear-gradient(90deg,transparent,#1D4ED8,transparent);}
+footer .footer-logo{max-width:120px;height:auto;display:block;margin:0 auto 18px;
+  border-radius:12px;box-shadow:var(--shadow-sm);}
 
 @media(max-width:560px){
   .card{padding:22px 17px;border-radius:16px}
-  body{font-size:15.5px}
+  body{font-size:.97rem}
   .tf-statement{padding:18px 15px;font-size:.98rem}
 }
 </style>
@@ -471,7 +487,13 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
         <span class="brand-sub">Nahwu Dasar · Susunan Kalimat Kerja</span>
       </span>
     </div>
-    <button class="theme-btn" id="themeBtn" aria-label="Ganti tema">🌙</button>
+    <div class="topbar-actions">
+      <button class="theme-btn" id="themeBtn" aria-label="Ganti tema">🌙</button>
+      <div class="zoom-ctrl" role="group" aria-label="Ukuran font">
+        <button class="zoom-btn" id="fontDec" type="button" aria-label="Perkecil font" title="Perkecil font">A−</button>
+        <button class="zoom-btn" id="fontInc" type="button" aria-label="Perbesar font" title="Perbesar font">A+</button>
+      </div>
+    </div>
   </div>
   <div class="topbar-strip"></div>
 </div>
@@ -496,7 +518,6 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
 
     <main>
       <section class="card" id="remCard">
-        <!-- ---- START ---- -->
         <div id="remStart" class="bs-start">
           <div class="bismillah-box">
             <span class="bismillah-ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
@@ -511,31 +532,20 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
           </div>
         </div>
 
-        <!-- ---- PLAY ---- -->
         <div id="remPlay" hidden>
           <div class="quiz-head-bar">
-            <div>
-              <span class="quiz-meta" id="remCounter">Soal 1 / 10</span>
-            </div>
+            <div><span class="quiz-meta" id="remCounter">Soal 1 / 10</span></div>
             <span class="quiz-meta">Jawaban Benar: <b id="remScore">0</b> / 10</span>
           </div>
           <div class="progress"><div class="bs-bar" id="remBar"></div></div>
-
           <div class="tf-statement" id="remStatement"></div>
-
           <div class="tf-opts">
-            <button class="tf-btn benar" id="remBenar" type="button">
-              <span class="tf-ico">✔</span> BENAR
-            </button>
-            <button class="tf-btn salah" id="remSalah" type="button">
-              <span class="tf-ico">✘</span> SALAH
-            </button>
+            <button class="tf-btn benar" id="remBenar" type="button"><span class="tf-ico">✔</span> BENAR</button>
+            <button class="tf-btn salah" id="remSalah" type="button"><span class="tf-ico">✘</span> SALAH</button>
           </div>
-
           <div class="feedback" id="remFeedback" hidden></div>
         </div>
 
-        <!-- ---- RESULT ---- -->
         <div id="remResult" hidden></div>
       </section>
     </main>
@@ -561,7 +571,6 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
     </header>
 
     <main>
-
     <!-- ============ PENDAHULUAN ============ -->
     <section class="card">
       <h2><span class="num">0</span> Pendahuluan</h2>
@@ -585,28 +594,27 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <h3>1. Susunan Jumlah Fi’liyah Secara Umum</h3>
       <p>Perhatikan bagan susunan dasar berikut (dibaca dari kanan: Fi’il → Fa’il → Maf’ul Bih). Klik bagian yang bergaris bawah untuk melihat penjelasannya.</p>
 
-      <!-- URUTAN TAMPILAN: MAF'UL BIH — FA'IL — FI'IL -->
       <div class="struct-diagram">
         <div class="struct-col ma">
           <div class="struct-head">Maf’ul Bih</div>
           <div class="struct-body">
             <button class="struct-link" onclick="openInfo('mafulFlex')">Bisa mufrod, mutsanna maupun jama’<br>(Tidak harus sama dengan fi’il dan fa’il)</button>
           </div>
-          <div class="struct-foot"><span class="ar" style="font-size:1.25em">مَفْعُولٌ بِهِ</span></div>
+          <div class="struct-foot"><span class="ar" style="font-size:clamp(1rem, 3vw, 1.25em)">مَفْعُولٌ بِهِ</span></div>
         </div>
         <div class="struct-col fa">
           <div class="struct-head">Fa’il</div>
           <div class="struct-body">
             <button class="struct-link" onclick="openInfo('failFlex')">Bisa mufrod, mutsanna maupun jama’<br>(Tidak harus sama dengan fi’il)</button>
           </div>
-          <div class="struct-foot"><span class="ar" style="font-size:1.25em">فَاعِلٌ</span></div>
+          <div class="struct-foot"><span class="ar" style="font-size:clamp(1rem, 3vw, 1.25em)">فَاعِلٌ</span></div>
         </div>
         <div class="struct-col fi">
           <div class="struct-head">Fi’il</div>
           <div class="struct-body">
             <button class="struct-link" onclick="openInfo('mufrodFiil')">Bentuk mufrod (tunggal)</button>
           </div>
-          <div class="struct-foot"><span class="ar" style="font-size:1.25em">فِعْلٌ</span></div>
+          <div class="struct-foot"><span class="ar" style="font-size:clamp(1rem, 3vw, 1.25em)">فِعْلٌ</span></div>
         </div>
       </div>
     </section>
@@ -614,9 +622,7 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
     <!-- ============ B. FI'IL MADHI ============ -->
     <section class="card">
       <h2><span class="num">B</span> Susunan Jumlah Fi’liyah pada Fi’il Madhi (<span class="ar" style="font-size:1.1em">الْفِعْلُ الْمَاضِي</span>)</h2>
-
       <h3>1. Mengenal Susunannya</h3>
-      <!-- URUTAN TAMPILAN: MAF'UL BIH — FA'IL — FI'IL MADHI -->
       <div class="struct-diagram">
         <div class="struct-col ma">
           <div class="struct-head">Maf’ul Bih</div>
@@ -638,26 +644,10 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <h3>2. Contoh Fi’il Madhi dengan Fa’il Mufrod</h3>
       <p><strong>Fa’il Mufrod</strong> berarti pelakunya hanya satu orang atau satu benda.</p>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">خَرَجَ الطَّالِبُ</span>
-          <div class="ex-tr">Kharaja ath-thaalibu.</div>
-          <div class="ex-id">Seorang pelajar telah keluar.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبُ الدَّرْسَ</span>
-          <div class="ex-tr">Kataba ath-thaalibu ad-darsa.</div>
-          <div class="ex-id">Seorang pelajar telah menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبُ الدَّرْسَيْنِ</span>
-          <div class="ex-tr">Kataba ath-thaalibu ad-darsaini.</div>
-          <div class="ex-id">Seorang pelajar telah menulis dua pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبُ الدُّرُوسَ</span>
-          <div class="ex-tr">Kataba ath-thaalibu ad-duruusa.</div>
-          <div class="ex-id">Seorang pelajar telah menulis pelajaran-pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">خَرَجَ الطَّالِبُ</span><div class="ex-tr">Kharaja ath-thaalibu.</div><div class="ex-id">Seorang pelajar telah keluar.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبُ الدَّرْسَ</span><div class="ex-tr">Kataba ath-thaalibu ad-darsa.</div><div class="ex-id">Seorang pelajar telah menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبُ الدَّرْسَيْنِ</span><div class="ex-tr">Kataba ath-thaalibu ad-darsaini.</div><div class="ex-id">Seorang pelajar telah menulis dua pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبُ الدُّرُوسَ</span><div class="ex-tr">Kataba ath-thaalibu ad-duruusa.</div><div class="ex-id">Seorang pelajar telah menulis pelajaran-pelajaran.</div></div>
       </div>
       <div class="ex-note">
         <b>Keterangan:</b> <span class="ar">كَتَبَ</span> = Fi’il Madhi · <span class="ar">الطَّالِبُ</span> = Fa’il Mufrod · <span class="ar">الدَّرْسَ</span> / <span class="ar">الدَّرْسَيْنِ</span> / <span class="ar">الدُّرُوسَ</span> = Maf’ul Bih (Mufrod / Mutsanna / Jama’).
@@ -666,64 +656,26 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <h3>3. Contoh Fi’il Madhi dengan Fa’il Mutsanna</h3>
       <p><strong>Fa’il Mutsanna</strong> berarti pelakunya berjumlah dua orang atau dua benda.</p>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">خَرَجَ الطَّالِبَانِ</span>
-          <div class="ex-tr">Kharaja ath-thaalibaani.</div>
-          <div class="ex-id">Dua pelajar telah keluar.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَ</span>
-          <div class="ex-tr">Kataba ath-thaalibaani ad-darsa.</div>
-          <div class="ex-id">Dua pelajar telah menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَيْنِ</span>
-          <div class="ex-tr">Kataba ath-thaalibaani ad-darsaini.</div>
-          <div class="ex-id">Dua pelajar telah menulis dua pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبَانِ الدُّرُوسَ</span>
-          <div class="ex-tr">Kataba ath-thaalibaani ad-duruusa.</div>
-          <div class="ex-id">Dua pelajar telah menulis pelajaran-pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">خَرَجَ الطَّالِبَانِ</span><div class="ex-tr">Kharaja ath-thaalibaani.</div><div class="ex-id">Dua pelajar telah keluar.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَ</span><div class="ex-tr">Kataba ath-thaalibaani ad-darsa.</div><div class="ex-id">Dua pelajar telah menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَيْنِ</span><div class="ex-tr">Kataba ath-thaalibaani ad-darsaini.</div><div class="ex-id">Dua pelajar telah menulis dua pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبَانِ الدُّرُوسَ</span><div class="ex-tr">Kataba ath-thaalibaani ad-duruusa.</div><div class="ex-id">Dua pelajar telah menulis pelajaran-pelajaran.</div></div>
       </div>
 
       <h3>4. Contoh Fi’il Madhi dengan Fa’il Jama’</h3>
       <p><strong>Fa’il Jama’</strong> berarti pelakunya berjumlah lebih dari dua.</p>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">خَرَجَ الطُّلَّابُ</span>
-          <div class="ex-tr">Kharaja ath-thullaabu.</div>
-          <div class="ex-id">Para pelajar telah keluar.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطُّلَّابُ الدَّرْسَ</span>
-          <div class="ex-tr">Kataba ath-thullaabu ad-darsa.</div>
-          <div class="ex-id">Para pelajar telah menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطُّلَّابُ الدَّرْسَيْنِ</span>
-          <div class="ex-tr">Kataba ath-thullaabu ad-darsaini.</div>
-          <div class="ex-id">Para pelajar telah menulis dua pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطُّلَّابُ الدُّرُوسَ</span>
-          <div class="ex-tr">Kataba ath-thullaabu ad-duruusa.</div>
-          <div class="ex-id">Para pelajar telah menulis pelajaran-pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">خَرَجَ الطُّلَّابُ</span><div class="ex-tr">Kharaja ath-thullaabu.</div><div class="ex-id">Para pelajar telah keluar.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطُّلَّابُ الدَّرْسَ</span><div class="ex-tr">Kataba ath-thullaabu ad-darsa.</div><div class="ex-id">Para pelajar telah menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطُّلَّابُ الدَّرْسَيْنِ</span><div class="ex-tr">Kataba ath-thullaabu ad-darsaini.</div><div class="ex-id">Para pelajar telah menulis dua pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطُّلَّابُ الدُّرُوسَ</span><div class="ex-tr">Kataba ath-thullaabu ad-duruusa.</div><div class="ex-id">Para pelajar telah menulis pelajaran-pelajaran.</div></div>
       </div>
 
       <h3>5. Tabel Ringkasan Contoh Fi’il Madhi</h3>
       <div class="tbl-wrap">
         <table class="standard">
           <thead>
-            <tr>
-              <th>Fa’il</th>
-              <th>Tanpa Maf’ul</th>
-              <th>Maf’ul Mufrod</th>
-              <th>Maf’ul Mutsanna</th>
-              <th>Maf’ul Jama’</th>
-            </tr>
+            <tr><th>Fa’il</th><th>Tanpa Maf’ul Bih</th><th>Maf’ul Bih Mufrod</th><th>Maf’ul Bih Mutsanna</th><th>Maf’ul Bih Jama’</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -765,10 +717,8 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
     <!-- ============ C. FI'IL MUDHARI' ============ -->
     <section class="card">
       <h2><span class="num">C</span> Susunan Jumlah Fi’liyah pada Fi’il Mudhari’ (<span class="ar" style="font-size:1.1em">الْفِعْلُ الْمُضَارِعُ</span>)</h2>
-
       <h3>1. Mengenal Susunannya</h3>
       <p>Susunan Jumlah Fi’liyah pada Fi’il Mudhari’ (dibaca dari kanan: Fi’il Mudhari’ → Fa’il → Maf’ul Bih):</p>
-      <!-- URUTAN TAMPILAN: MAF'UL BIH — FA'IL — FI'IL MUDHARI' -->
       <div class="struct-diagram">
         <div class="struct-col ma">
           <div class="struct-head">Maf’ul Bih</div>
@@ -789,87 +739,33 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
 
       <h3>2. Contoh Fi’il Mudhari’ dengan Fa’il Mufrod</h3>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">يَخْرُجُ الطَّالِبُ</span>
-          <div class="ex-tr">Yakhruju ath-thaalibu.</div>
-          <div class="ex-id">Seorang pelajar sedang/akan keluar.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطَّالِبُ الدَّرْسَ</span>
-          <div class="ex-tr">Yaktubu ath-thaalibu ad-darsa.</div>
-          <div class="ex-id">Seorang pelajar sedang/akan menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطَّالِبُ الدَّرْسَيْنِ</span>
-          <div class="ex-tr">Yaktubu ath-thaalibu ad-darsaini.</div>
-          <div class="ex-id">Seorang pelajar sedang/akan menulis dua pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطَّالِبُ الدُّرُوسَ</span>
-          <div class="ex-tr">Yaktubu ath-thaalibu ad-duruusa.</div>
-          <div class="ex-id">Seorang pelajar sedang/akan menulis pelajaran-pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">يَخْرُجُ الطَّالِبُ</span><div class="ex-tr">Yakhruju ath-thaalibu.</div><div class="ex-id">Seorang pelajar sedang/akan keluar.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطَّالِبُ الدَّرْسَ</span><div class="ex-tr">Yaktubu ath-thaalibu ad-darsa.</div><div class="ex-id">Seorang pelajar sedang/akan menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطَّالِبُ الدَّرْسَيْنِ</span><div class="ex-tr">Yaktubu ath-thaalibu ad-darsaini.</div><div class="ex-id">Seorang pelajar sedang/akan menulis dua pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطَّالِبُ الدُّرُوسَ</span><div class="ex-tr">Yaktubu ath-thaalibu ad-duruusa.</div><div class="ex-id">Seorang pelajar sedang/akan menulis pelajaran-pelajaran.</div></div>
       </div>
 
       <h3>3. Contoh Fi’il Mudhari’ dengan Fa’il Mutsanna</h3>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">يَخْرُجُ الطَّالِبَانِ</span>
-          <div class="ex-tr">Yakhruju ath-thaalibaani.</div>
-          <div class="ex-id">Dua pelajar sedang/akan keluar.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطَّالِبَانِ الدَّرْسَ</span>
-          <div class="ex-tr">Yaktubu ath-thaalibaani ad-darsa.</div>
-          <div class="ex-id">Dua pelajar sedang/akan menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطَّالِبَانِ الدَّرْسَيْنِ</span>
-          <div class="ex-tr">Yaktubu ath-thaalibaani ad-darsaini.</div>
-          <div class="ex-id">Dua pelajar sedang/akan menulis dua pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطَّالِبَانِ الدُّرُوسَ</span>
-          <div class="ex-tr">Yaktubu ath-thaalibaani ad-duruusa.</div>
-          <div class="ex-id">Dua pelajar sedang/akan menulis pelajaran-pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">يَخْرُجُ الطَّالِبَانِ</span><div class="ex-tr">Yakhruju ath-thaalibaani.</div><div class="ex-id">Dua pelajar sedang/akan keluar.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطَّالِبَانِ الدَّرْسَ</span><div class="ex-tr">Yaktubu ath-thaalibaani ad-darsa.</div><div class="ex-id">Dua pelajar sedang/akan menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطَّالِبَانِ الدَّرْسَيْنِ</span><div class="ex-tr">Yaktubu ath-thaalibaani ad-darsaini.</div><div class="ex-id">Dua pelajar sedang/akan menulis dua pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطَّالِبَانِ الدُّرُوسَ</span><div class="ex-tr">Yaktubu ath-thaalibaani ad-duruusa.</div><div class="ex-id">Dua pelajar sedang/akan menulis pelajaran-pelajaran.</div></div>
       </div>
 
       <h3>4. Contoh Fi’il Mudhari’ dengan Fa’il Jama’</h3>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">يَخْرُجُ الطُّلَّابُ</span>
-          <div class="ex-tr">Yakhruju ath-thullaabu.</div>
-          <div class="ex-id">Para pelajar sedang/akan keluar.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطُّلَّابُ الدَّرْسَ</span>
-          <div class="ex-tr">Yaktubu ath-thullaabu ad-darsa.</div>
-          <div class="ex-id">Para pelajar sedang/akan menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطُّلَّابُ الدَّرْسَيْنِ</span>
-          <div class="ex-tr">Yaktubu ath-thullaabu ad-darsaini.</div>
-          <div class="ex-id">Para pelajar sedang/akan menulis dua pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">يَكْتُبُ الطُّلَّابُ الدُّرُوسَ</span>
-          <div class="ex-tr">Yaktubu ath-thullaabu ad-duruusa.</div>
-          <div class="ex-id">Para pelajar sedang/akan menulis pelajaran-pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">يَخْرُجُ الطُّلَّابُ</span><div class="ex-tr">Yakhruju ath-thullaabu.</div><div class="ex-id">Para pelajar sedang/akan keluar.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطُّلَّابُ الدَّرْسَ</span><div class="ex-tr">Yaktubu ath-thullaabu ad-darsa.</div><div class="ex-id">Para pelajar sedang/akan menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطُّلَّابُ الدَّرْسَيْنِ</span><div class="ex-tr">Yaktubu ath-thullaabu ad-darsaini.</div><div class="ex-id">Para pelajar sedang/akan menulis dua pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">يَكْتُبُ الطُّلَّابُ الدُّرُوسَ</span><div class="ex-tr">Yaktubu ath-thullaabu ad-duruusa.</div><div class="ex-id">Para pelajar sedang/akan menulis pelajaran-pelajaran.</div></div>
       </div>
 
       <h3>5. Tabel Ringkasan Contoh Fi’il Mudhari’</h3>
       <div class="tbl-wrap">
         <table class="standard">
           <thead>
-            <tr>
-              <th>Fa’il</th>
-              <th>Tanpa Maf’ul</th>
-              <th>Maf’ul Mufrod</th>
-              <th>Maf’ul Mutsanna</th>
-              <th>Maf’ul Jama’</th>
-            </tr>
+            <tr><th>Fa’il</th><th>Tanpa Maf’ul Bih</th><th>Maf’ul Bih Mufrod</th><th>Maf’ul Bih Mutsanna</th><th>Maf’ul Bih Jama’</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -914,12 +810,7 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <div class="tbl-wrap">
         <table class="standard">
           <thead>
-            <tr>
-              <th>Fi’il Madhi</th>
-              <th>Arti</th>
-              <th>Fi’il Mudhari’</th>
-              <th>Arti</th>
-            </tr>
+            <tr><th>Fi’il Madhi</th><th>Arti</th><th>Fi’il Mudhari’</th><th>Arti</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -958,22 +849,18 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <h2><span class="num">E</span> Catatan Penting untuk Pemula</h2>
       <p>Ada satu hal yang perlu diperhatikan agar tidak salah memahami susunan Jumlah Fi’liyah.</p>
       <p>Ketika Fa’il berbentuk Mutsanna atau Jama’, Fi’il yang terletak di awal kalimat pada contoh-contoh di atas tetap berbentuk <strong>Mufrod</strong>.</p>
-
       <div class="ex-box">
         <span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَ</span>
         <div class="ex-tr">Kataba ath-thaalibaani ad-darsa.</div>
         <div class="ex-id">Artinya: Dua pelajar telah menulis pelajaran.</div>
       </div>
-
       <p><strong>Bukan:</strong></p>
       <div class="ex-box">
         <span class="ex-ar">كَتَبَا الطَّالِبَانِ الدَّرْسَ</span>
       </div>
-
       <div class="callout-info">
         Bentuk <span class="ar">كَتَبَا</span> juga benar dalam bahasa Arab, tetapi memiliki susunan yang berbeda. Pada bentuk tersebut, alif yang berada di akhir Fi’il merupakan <strong>Dhamir (<span class="ar">ضَمِيرٌ</span>)</strong> yang menunjukkan pelaku dua orang.
       </div>
-
       <p>Untuk pelajaran ini, kita fokus pada pola:</p>
       <div class="ex-box">
         <span class="ex-ar" style="font-size:1.5em">فِعْلٌ مُفْرَدٌ + فَاعِلٌ + مَفْعُولٌ بِهِ</span>
@@ -986,7 +873,6 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
     <section class="card">
       <h2><span class="num">★</span> Rangkuman Pelajaran 2</h2>
       <p>Setelah mempelajari materi ini, kita dapat menyimpulkan beberapa hal penting.</p>
-
       <h3>1. Susunan dasar Jumlah Fi’liyah</h3>
       <div class="ex-box">
         <span class="ex-ar" style="font-size:1.5em">فِعْلٌ + فَاعِلٌ</span>
@@ -997,14 +883,12 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
         <span class="ex-ar" style="font-size:1.5em">فِعْلٌ + فَاعِلٌ + مَفْعُولٌ بِهِ</span>
         <div class="ex-id">Fi’il + Fa’il + Maf’ul Bih.</div>
       </div>
-
       <h3>2. Fa’il dapat berbentuk</h3>
       <ul>
         <li><strong>Mufrod (<span class="ar">مُفْرَدٌ</span>)</strong> = Tunggal.</li>
         <li><strong>Mutsanna (<span class="ar">مُثَنَّى</span>)</strong> = Dua.</li>
         <li><strong>Jama’ (<span class="ar">جَمْعٌ</span>)</strong> = Lebih dari dua.</li>
       </ul>
-
       <h3>3. Maf’ul Bih dapat berbentuk</h3>
       <ul>
         <li>Mufrod.</li>
@@ -1012,13 +896,10 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
         <li>Jama’.</li>
         <li>Maf’ul Bih juga bisa tidak ada apabila Fi’il tersebut termasuk <strong>Fi’il Lazim</strong>.</li>
       </ul>
-
       <h3>4. Ketentuan I’rab</h3>
       <div class="tbl-wrap">
         <table class="standard">
-          <thead>
-            <tr><th>Unsur</th><th>Ketentuan</th></tr>
-          </thead>
+          <thead><tr><th>Unsur</th><th>Ketentuan</th></tr></thead>
           <tbody>
             <tr><td><strong>Fi’il Madhi</strong></td><td>Mabni</td></tr>
             <tr><td><strong>Fi’il Mudhari’ pada contoh dasar</strong></td><td>Marfu’</td></tr>
@@ -1027,24 +908,11 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
           </tbody>
         </table>
       </div>
-
       <h3>5. Pola yang perlu diingat</h3>
       <div class="ex-grid">
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبُ الدَّرْسَ</span>
-          <div class="ex-tr">Kataba ath-thaalibu ad-darsa.</div>
-          <div class="ex-id">Pelajar telah menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَ</span>
-          <div class="ex-tr">Kataba ath-thaalibaani ad-darsa.</div>
-          <div class="ex-id">Dua pelajar telah menulis pelajaran.</div>
-        </div>
-        <div class="ex-card">
-          <span class="ex-ar">كَتَبَ الطُّلَّابُ الدَّرْسَ</span>
-          <div class="ex-tr">Kataba ath-thullaabu ad-darsa.</div>
-          <div class="ex-id">Para pelajar telah menulis pelajaran.</div>
-        </div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبُ الدَّرْسَ</span><div class="ex-tr">Kataba ath-thaalibu ad-darsa.</div><div class="ex-id">Pelajar telah menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطَّالِبَانِ الدَّرْسَ</span><div class="ex-tr">Kataba ath-thaalibaani ad-darsa.</div><div class="ex-id">Dua pelajar telah menulis pelajaran.</div></div>
+        <div class="ex-card"><span class="ex-ar">كَتَبَ الطُّلَّابُ الدَّرْسَ</span><div class="ex-tr">Kataba ath-thullaabu ad-darsa.</div><div class="ex-id">Para pelajar telah menulis pelajaran.</div></div>
       </div>
     </section>
 
@@ -1111,7 +979,6 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <div id="l2Result" hidden></div>
     </section>
 
-
     <!-- ============ EVALUASI ============ -->
     <section class="card" id="panduanEvaluasi">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -1124,9 +991,7 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
       <div id="evalCollapsible" hidden style="margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--border)">
         <div class="tbl-wrap">
           <table class="standard">
-            <thead>
-              <tr><th>Jumlah Benar</th><th>Nilai</th><th>Keterangan</th></tr>
-            </thead>
+            <thead><tr><th>Jumlah Benar</th><th>Nilai</th><th>Keterangan</th></tr></thead>
             <tbody>
               <tr><td><strong>27–30</strong></td><td>90–100</td><td>Sangat baik</td></tr>
               <tr><td><strong>24–26</strong></td><td>80–89</td><td>Baik</td></tr>
@@ -1175,6 +1040,7 @@ footer .fdiv{width:70px;height:4px;margin:0 auto 18px;border-radius:99px;
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="fdiv"></div>
+  <img src="https://muin123-dr.github.io/Belajar/bhsArab/moe.png" alt="Logo Moe" class="footer-logo">
   <p><strong>Belajar Bahasa Arab dari Nol</strong> · Nahwu Dasar</p>
   <p style="margin-top:6px">Tes Remender Pelajaran 1 &amp; Pelajaran 2 — Susunan Jumlah Fi’liyah (<span class="ar" style="font-size:1.2em">الْجُمْلَةُ الْفِعْلِيَّةُ</span>)</p>
 </footer>
@@ -1207,6 +1073,26 @@ themeBtn.addEventListener('click', () => {
   localStorage.setItem('nahwu2-theme', now);
   themeBtn.textContent = now === 'dark' ? '☀️' : '🌙';
 });
+
+/* ============================================================
+   1b. UKURAN FONT
+   ============================================================ */
+const FONT_MIN = 0.85, FONT_MAX = 1.3, FONT_STEP = 0.075;
+let fontScale = parseFloat(localStorage.getItem('nahwu2-fs'));
+if(isNaN(fontScale)) fontScale = 1;
+const fontDecBtn = document.getElementById('fontDec');
+const fontIncBtn = document.getElementById('fontInc');
+
+function applyFontScale(){
+  fontScale = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(fontScale * 1000) / 1000));
+  rootEl.style.setProperty('--fs', fontScale);
+  localStorage.setItem('nahwu2-fs', fontScale);
+  fontDecBtn.disabled = fontScale <= FONT_MIN + 0.001;
+  fontIncBtn.disabled = fontScale >= FONT_MAX - 0.001;
+}
+fontDecBtn.addEventListener('click', () => { fontScale -= FONT_STEP; applyFontScale(); });
+fontIncBtn.addEventListener('click', () => { fontScale += FONT_STEP; applyFontScale(); });
+applyFontScale();
 
 /* ============================================================
    2. MODAL INFO
@@ -1322,12 +1208,12 @@ function fireConfetti(){
    5. TES REMENDER (10 SOAL BENAR/SALAH)
    ============================================================ */
 const REM = [
-  { t:`Jumlah Fi’liyah (<span class="ar-inline">الْجُمْلَةُ الْفِعْلِيَّةُ</span>) adalah kalimat dalam bahasa Arab yang diawali dengan fi’il (<span class="ar-inline">فِعْلٌ</span>), yaitu kata kerja, kemudian biasanya diikuti oleh fa’il (<span class="ar-inline">فَاعِلٌ</span>), yaitu pelaku pekerjaan.`, a:true },
+  { t:`Jumlah Fi’liyah (الْجُمْلَةُ الْفِعْلِيَّةُ) adalah kalimat dalam bahasa Arab yang diawali dengan fi’il (فِعْلٌ), yaitu kata kerja, kemudian biasanya diikuti oleh fa’il (فَاعِلٌ), yaitu pelaku pekerjaan.`, a:true },
   { t:`Fi’il Madhi adalah kata kerja yang menunjukkan suatu pekerjaan yang telah terjadi atau telah selesai dilakukan.`, a:true },
   { t:`Fi’il Mudhari’ adalah kata kerja yang menunjukkan pekerjaan yang sedang berlangsung atau akan terjadi.`, a:true },
   { t:`Fi’il Amr adalah kata kerja yang menunjukkan perintah untuk melakukan suatu pekerjaan.`, a:true },
-  { t:`Fi’il Muta’addi adalah kata kerja yang membutuhkan objek (<span class="ar-inline">مَفْعُولٌ بِهِ</span>) agar makna pekerjaannya menjadi jelas atau sempurna.`, a:true },
-  { t:`Fi’il Lazim adalah kata kerja yang tidak membutuhkan objek (<span class="ar-inline">مَفْعُولٌ بِهِ</span>) untuk menyempurnakan maknanya.`, a:true },
+  { t:`Fi’il Muta’addi adalah kata kerja yang membutuhkan objek (مَفْعُولٌ بِهِ) agar makna pekerjaannya menjadi jelas atau sempurna.`, a:true },
+  { t:`Fi’il Lazim adalah kata kerja yang tidak membutuhkan objek (مَفْعُولٌ بِهِ) untuk menyempurnakan maknanya.`, a:true },
   { t:`Fi’il Ma’lum adalah kata kerja yang pelakunya disebutkan atau diketahui dalam susunan kalimat.`, a:true },
   { t:`Fi’il Majhul adalah kata kerja yang pelakunya tidak disebutkan dalam susunan kalimat.`, a:true },
   { t:`Fi’il Madhi dan fi’il ‘Amr selalu Mabni, artinya harakat akhir atau bentuk akhirnya tidak berubah karena perubahan kedudukan dalam kalimat.`, a:true },
@@ -1369,7 +1255,6 @@ function renderReminder(){
   remFeedback.hidden = true;
   remFeedback.className = 'feedback';
   remFeedback.innerHTML = '';
-
   remBenarBtn.className = 'tf-btn benar';
   remSalahBtn.className = 'tf-btn salah';
   remBenarBtn.disabled = false;
@@ -1382,14 +1267,11 @@ remSalahBtn.addEventListener('click', () => answerReminder(false));
 function answerReminder(val){
   if(remLocked) return;
   remLocked = true;
-
   const q = REM[remIdx];
   const correct = (val === q.a);
   if(correct) remScore++;
-
   remBenarBtn.disabled = true;
   remSalahBtn.disabled = true;
-
   if(q.a === true){
     remBenarBtn.classList.add('correct');
     if(!correct) remSalahBtn.classList.add('wrong');
@@ -1397,35 +1279,25 @@ function answerReminder(val){
     remSalahBtn.classList.add('correct');
     if(!correct) remBenarBtn.classList.add('wrong');
   }
-
   remScoreEl.textContent = remScore;
   remBar.style.width = ((remIdx + 1) / REM.length * 100) + '%';
-
   remFeedback.hidden = false;
   remFeedback.className = 'feedback ' + (correct ? 'ok' : 'no');
   remFeedback.innerHTML = correct
     ? `<span class="fb-title">✓ Benar!</span>Jawaban kamu tepat. Pernyataan ini <strong>BENAR</strong>.`
     : `<span class="fb-title">✗ Salah!</span>Jawaban yang benar adalah <strong>BENAR</strong>. Baca kembali materi Pelajaran 1 ya.`;
-
   showToast(correct ? '✓ Benar! Jawaban tepat.' : '✗ Salah! Jawaban yang benar: BENAR', correct);
-
   setTimeout(() => {
     remIdx++;
-    if(remIdx >= REM.length){
-      finishReminder();
-    } else {
-      renderReminder();
-    }
+    if(remIdx >= REM.length){ finishReminder(); } else { renderReminder(); }
   }, 1500);
 }
 
 function finishReminder(){
   remPlayEl.hidden = true;
   remResultEl.hidden = false;
-
   const total = REM.length;
   const pct = Math.round(remScore / total * 100);
-
   if(remScore === total){
     remResultEl.innerHTML = `
       <div class="result">
@@ -1445,20 +1317,14 @@ function finishReminder(){
       </div>
     `;
     fireConfetti();
-
     document.getElementById('openLessonBtn').addEventListener('click', openLesson);
-
     let c = 3;
     const autoCount = document.getElementById('autoCount');
     const tick = setInterval(() => {
       c--;
       if(autoCount) autoCount.textContent = c;
-      if(c <= 0){
-        clearInterval(tick);
-        openLesson();
-      }
+      if(c <= 0){ clearInterval(tick); openLesson(); }
     }, 1000);
-
   } else {
     remResultEl.innerHTML = `
       <div class="result">
@@ -1611,30 +1477,25 @@ const L2Q = [
 
 {q:`Perhatikan dua kalimat berikut!<br><span class="ar-inline" style="font-size:1.5em;display:block;margin:8px 0">كَتَبَ الطَّالِبَانِ الدَّرْسَ</span><span class="ar-inline" style="font-size:1.5em;display:block;margin:8px 0">يَكْتُبُ الطَّالِبَانِ الدَّرْسَ</span>Perbedaan kedua kalimat tersebut adalah ....`,
  o:[`Kalimat pertama menunjukkan pekerjaan yang sedang terjadi, kalimat kedua menunjukkan pekerjaan lampau.`,`Kalimat pertama menggunakan Fi’il Madhi, sedangkan kalimat kedua menggunakan Fi’il Mudhari’.`,`Kalimat pertama memiliki Fa’il Mufrod, sedangkan kalimat kedua memiliki Fa’il Jama’.`,`Kalimat pertama tidak memiliki Maf’ul Bih, sedangkan kalimat kedua memiliki Maf’ul Bih.`],a:1,
- e:`Kalimat pertama <span class="ar-inline">كَتَبَ</span> menggunakan Fi’il Madhi (telah menulis).<br>Kalimat kedua <span class="ar-inline">يَكْتُبُ</span> menggunakan Fi’il Mudhari’ (sedang/akan menulis).<br>Fa’il dan Maf’ul Bih pada kedua kalimat tetap sama.`},
-
-{q:`Perhatikan kalimat berikut!<br><span class="ar-inline" style="font-size:1.7em;display:block;margin:10px 0">يَكْتُبُ الطُّلَّابُ الدَّرْسَيْنِ</span>Manakah analisis yang paling lengkap dan benar?`,
- o:[`Fi’il Mudhari’ Mufrod Marfu’, Fa’il Jama’ Marfu’, Maf’ul Bih Mutsanna Manshub.`,`Fi’il Madhi Mufrod Mabni, Fa’il Jama’ Marfu’, Maf’ul Bih Mutsanna Marfu’.`,`Fi’il Mudhari’ Jama’ Marfu’, Fa’il Mufrod Marfu’, Maf’ul Bih Mutsanna Majrur.`,`Fi’il Amr Mabni, Fa’il Jama’ Manshub, Maf’ul Bih Mufrod Manshub.`],a:0,
- e:`<span class="ar-inline">يَكْتُبُ</span> = Fi’il Mudhari’ Mufrod Marfu’, tanda Marfu’-nya dhammah.<br><span class="ar-inline">الطُّلَّابُ</span> = Fa’il Jama’ Marfu’, tanda Marfu’-nya dhammah.<br><span class="ar-inline">الدَّرْسَيْنِ</span> = Maf’ul Bih Mutsanna Manshub, tanda Nashab-nya ya’.<br>Soal ini menguji pemahaman bentuk kata sekaligus kedudukan I’rab-nya.`}
+ e:`Kalimat pertama <span class="ar-inline">كَتَبَ</span> menggunakan Fi’il Madhi (telah menulis).<br>Kalimat kedua <span class="ar-inline">يَكْتُبُ</span> menggunakan Fi’il Mudhari’ (sedang/akan menulis).<br>Fa’il kedua kalimat sama-sama Mutsanna (<span class="ar-inline">الطَّالِبَانِ</span>), dan keduanya memiliki Maf’ul Bih yang sama (<span class="ar-inline">الدَّرْسَ</span>).`}
 ];
 
 /* ============================================================
-   8. LATIHAN 30 SOAL — LOGIKA
+   8. LOGIKA LATIHAN 30 SOAL
    ============================================================ */
 let l2Idx = 0, l2Score = 0, l2Locked = false;
-
-const l2StartEl = document.getElementById('l2Start');
-const l2PlayEl  = document.getElementById('l2Play');
-const l2ResultEl= document.getElementById('l2Result');
-const l2Text    = document.getElementById('l2Text');
-const l2Opts    = document.getElementById('l2Opts');
-const l2Feedback= document.getElementById('l2Feedback');
-const l2Counter = document.getElementById('l2Counter');
-const l2ScoreEl = document.getElementById('l2Score');
-const l2Bar     = document.getElementById('l2Bar');
-const l2Diff    = document.getElementById('l2Diff');
-const l2NextRow = document.getElementById('l2NextRow');
-const l2NextBtn = document.getElementById('l2NextBtn');
+const l2StartEl   = document.getElementById('l2Start');
+const l2PlayEl    = document.getElementById('l2Play');
+const l2ResultEl  = document.getElementById('l2Result');
+const l2CounterEl = document.getElementById('l2Counter');
+const l2DiffEl    = document.getElementById('l2Diff');
+const l2ScoreEl   = document.getElementById('l2Score');
+const l2BarEl     = document.getElementById('l2Bar');
+const l2TextEl    = document.getElementById('l2Text');
+const l2OptsEl    = document.getElementById('l2Opts');
+const l2FeedbackEl= document.getElementById('l2Feedback');
+const l2NextRow   = document.getElementById('l2NextRow');
+const l2NextBtn   = document.getElementById('l2NextBtn');
 
 document.getElementById('l2StartBtn').addEventListener('click', startL2);
 
@@ -1650,73 +1511,69 @@ function startL2(){
 
 function renderL2(){
   l2Locked = false;
-  const item = L2Q[l2Idx];
-
-  l2Counter.textContent = `Soal ${l2Idx + 1} / ${L2Q.length}`;
+  const q = L2Q[l2Idx];
+  l2CounterEl.textContent = `Soal ${l2Idx + 1} / ${L2Q.length}`;
   l2ScoreEl.textContent = l2Score;
-  l2Bar.style.width = (l2Idx / L2Q.length * 100) + '%';
+  l2BarEl.style.width = (l2Idx / L2Q.length * 100) + '%';
 
-  if(l2Idx < 10){ l2Diff.textContent = 'Mudah'; l2Diff.className = 'difficulty-badge diff-easy'; }
-  else if(l2Idx < 20){ l2Diff.textContent = 'Sedang'; l2Diff.className = 'difficulty-badge diff-med'; }
-  else { l2Diff.textContent = 'Sulit'; l2Diff.className = 'difficulty-badge diff-hard'; }
+  let diff, diffClass;
+  if(l2Idx < 10){ diff = 'Mudah'; diffClass = 'diff-easy'; }
+  else if(l2Idx < 20){ diff = 'Sedang'; diffClass = 'diff-med'; }
+  else { diff = 'Sulit'; diffClass = 'diff-hard'; }
+  l2DiffEl.textContent = diff;
+  l2DiffEl.className = 'difficulty-badge ' + diffClass;
 
-  l2Text.innerHTML = item.q;
-  l2Opts.innerHTML = '';
-  item.o.forEach((opt, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'mc-btn';
-    b.innerHTML = `<span class="mc-letter">${'ABCD'[i]}</span><span class="mc-opt-text">${opt}</span>`;
-    b.addEventListener('click', () => answerL2(i, b));
-    l2Opts.appendChild(b);
-  });
-
-  l2Feedback.hidden = true;
-  l2Feedback.className = 'feedback';
-  l2Feedback.innerHTML = '';
+  l2TextEl.innerHTML = q.q;
+  l2FeedbackEl.hidden = true;
+  l2FeedbackEl.className = 'feedback';
+  l2FeedbackEl.innerHTML = '';
   l2NextRow.style.display = 'none';
-  l2NextBtn.textContent = (l2Idx === L2Q.length - 1) ? 'Lihat Hasil 🏁' : 'Soal Berikutnya ➜';
+
+  l2OptsEl.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mc-btn';
+    btn.innerHTML = `<span class="mc-letter">${letters[i]}</span><span class="mc-opt-text">${opt}</span>`;
+    btn.addEventListener('click', () => answerL2(i));
+    l2OptsEl.appendChild(btn);
+  });
 }
 
-function answerL2(idx, btn){
+function answerL2(choice){
   if(l2Locked) return;
   l2Locked = true;
-
-  const item = L2Q[l2Idx];
-  const correct = (idx === item.a);
+  const q = L2Q[l2Idx];
+  const correct = choice === q.a;
   if(correct) l2Score++;
 
-  const allBtns = l2Opts.querySelectorAll('.mc-btn');
-  allBtns.forEach((b, i) => {
-    b.disabled = true;
-    if(i === item.a) b.classList.add('correct');
-    else if(i === idx) b.classList.add('wrong');
-    else b.classList.add('dim');
+  const btns = l2OptsEl.querySelectorAll('.mc-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if(i === q.a) btn.classList.add('correct');
+    else if(i === choice) btn.classList.add('wrong');
+    else btn.classList.add('dim');
   });
 
   l2ScoreEl.textContent = l2Score;
-  l2Bar.style.width = ((l2Idx + 1) / L2Q.length * 100) + '%';
+  l2BarEl.style.width = ((l2Idx + 1) / L2Q.length * 100) + '%';
 
-  l2Feedback.hidden = false;
-  l2Feedback.className = 'feedback ' + (correct ? 'ok' : 'no');
-  l2Feedback.innerHTML = `
-    <span class="fb-title">${correct ? '✓ Benar!' : '✗ Salah!'}</span>
-    ${correct
-      ? `Jawaban kamu tepat.`
-      : `Jawaban yang benar adalah <strong>${'ABCD'[item.a]}</strong>.`}
-    <div style="margin-top:8px"><strong>Pembahasan:</strong> ${item.e}</div>
-  `;
+  l2FeedbackEl.hidden = false;
+  l2FeedbackEl.className = 'feedback ' + (correct ? 'ok' : 'no');
+  l2FeedbackEl.innerHTML = correct
+    ? `<span class="fb-title">✓ Benar!</span>${q.e}`
+    : `<span class="fb-title">✗ Salah!</span>Jawaban yang benar: <strong>${q.o[q.a]}</strong>.<br>${q.e}`;
+
+  showToast(correct ? '✓ Benar!' : '✗ Salah!', correct);
 
   l2NextRow.style.display = 'flex';
+  l2NextBtn.textContent = (l2Idx === L2Q.length - 1) ? 'Lihat Hasil 🏁' : 'Soal Berikutnya ➜';
 }
 
 l2NextBtn.addEventListener('click', () => {
   l2Idx++;
-  if(l2Idx >= L2Q.length){
-    finishL2();
-  } else {
-    renderL2();
-  }
+  if(l2Idx >= L2Q.length){ finishL2(); } else { renderL2(); }
 });
 
 function finishL2(){
@@ -1724,98 +1581,60 @@ function finishL2(){
   l2ResultEl.hidden = false;
 
   const total = L2Q.length;
-  const nilai = Math.round(l2Score / total * 100);
+  const pct = Math.round(l2Score / total * 100);
 
-  let ket = 'Perlu mengulang materi';
-  if(l2Score >= 27) ket = 'Sangat baik';
-  else if(l2Score >= 24) ket = 'Baik';
-  else if(l2Score >= 21) ket = 'Cukup baik';
-  else if(l2Score >= 18) ket = 'Perlu penguatan';
+  let icon, title, titleColor, subMsg;
+  if(pct >= 90){ icon='🏆'; title='Luar Biasa!'; titleColor='var(--ok)'; subMsg='Kamu telah menguasai materi Pelajaran 2 dengan sangat baik.'; fireConfetti(); }
+  else if(pct >= 80){ icon='🎉'; title='Bagus!'; titleColor='var(--accent)'; subMsg='Kamu sudah memahami materi dengan baik. Terus berlatih!'; }
+  else if(pct >= 70){ icon='👍'; title='Cukup Baik'; titleColor='var(--gold)'; subMsg='Pemahamanmu sudah cukup, namun masih perlu ditingkatkan.'; }
+  else if(pct >= 60){ icon='📖'; title='Perlu Penguatan'; titleColor='var(--gold)'; subMsg='Pelajari kembali materi dan coba lagi.'; }
+  else { icon='📚'; title='Perlu Mengulang'; titleColor='var(--bad)'; subMsg='Jangan menyerah, pelajari kembali materinya ya.'; }
 
-  let emoji = '💪';
-  if(l2Score >= 27) emoji = '🏆';
-  else if(l2Score >= 24) emoji = '🌟';
-  else if(l2Score >= 21) emoji = '👍';
+  const lanjutBtn = pct > 90
+    ? `<a href="https://muin123-dr.github.io/Belajar/bhsArab/dasar/002br" class="btn-lanjut">Lanjut Pelajaran berikutnya ➜</a>`
+    : '';
 
   l2ResultEl.innerHTML = `
     <div class="result">
-      <span class="result-icon">${emoji}</span>
-      <h3>Latihan Selesai!</h3>
+      <span class="result-icon">${icon}</span>
+      <h3 style="color:${titleColor}">${title}</h3>
       <div class="score-big">${l2Score}<small> / ${total}</small></div>
-      <p style="font-weight:800;font-size:1.05rem;color:var(--accent-2)">Nilai: ${nilai} — ${ket}</p>
-      <p style="color:var(--text-soft);font-size:.9rem;margin-top:8px">
-        ${l2Score >= 27
-          ? 'Masya Allah, pemahamanmu sangat baik. Lanjutkan ke Pelajaran 3!'
-          : 'Terus berlatih! Ulangi latihan ini sampai kamu benar-benar menguasai pola-pola Jumlah Fi’liyah.'}
-      </p>
-      <div class="btn-row btn-center">
-        <button class="btn primary" id="l2RetryBtn" type="button">Ulangi Latihan 🔄</button>
+      <p style="font-size:1.1rem;font-weight:800;color:var(--accent-2)">Nilai: ${pct}</p>
+      <p style="color:var(--text-soft);font-weight:600">${subMsg}</p>
+      ${lanjutBtn}
+      <div class="btn-row btn-center" style="margin-top:20px">
+        <button class="btn primary" id="retryL2Btn" type="button">Ulangi Latihan 🔄</button>
       </div>
     </div>
   `;
-
-  if(l2Score >= 27) fireConfetti();
-
-  document.getElementById('l2RetryBtn').addEventListener('click', startL2);
+  document.getElementById('retryL2Btn').addEventListener('click', startL2);
 }
 
 /* ============================================================
-   9. KUNCI JAWABAN
-   ============================================================ */
-let keyBuilt = false;
-const toggleKeyBtn = document.getElementById('toggleKeyBtn');
-const keyCollapsible = document.getElementById('keyCollapsible');
-
-toggleKeyBtn.addEventListener('click', () => {
-  if(!keyBuilt){ buildKey(); keyBuilt = true; }
-  const open = !keyCollapsible.hidden;
-  keyCollapsible.hidden = open;
-  toggleKeyBtn.textContent = open ? 'Tampilkan Kunci Jawaban ▼' : 'Sembunyikan Kunci Jawaban ▲';
-  toggleKeyBtn.setAttribute('aria-expanded', String(!open));
-});
-
-function buildKey(){
-  const wrap = document.getElementById('keyContent');
-  let html = '';
-  L2Q.forEach((item, i) => {
-    let level = 'Mudah';
-    if(i >= 20) level = 'Sulit';
-    else if(i >= 10) level = 'Sedang';
-    html += `
-      <div class="key-item" style="border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--card)">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-          <span style="background:var(--accent);color:#fff;font-weight:800;font-size:.8rem;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0">${i+1}</span>
-          <span class="difficulty-badge ${level === 'Mudah' ? 'diff-easy' : level === 'Sedang' ? 'diff-med' : 'diff-hard'}">${level}</span>
-          <span style="font-weight:800;color:var(--ok)">Jawaban: ${'ABCD'[item.a]}</span>
-        </div>
-        <div style="font-weight:700;font-size:.92rem;line-height:1.7;margin-bottom:6px">${item.q}</div>
-        <div style="font-size:.87rem;color:var(--text-soft);line-height:1.75">${item.e}</div>
-      </div>
-    `;
-  });
-  wrap.innerHTML = html;
-}
-
-/* ============================================================
-   10. EVALUASI TOGGLE
+   9. TOGGLE EVALUASI
    ============================================================ */
 const toggleEvalBtn = document.getElementById('toggleEvalBtn');
 const evalCollapsible = document.getElementById('evalCollapsible');
-toggleEvalBtn.addEventListener('click', () => {
-  const open = !evalCollapsible.hidden;
-  evalCollapsible.hidden = open;
-  toggleEvalBtn.textContent = open ? 'Tampilkan Panduan Evaluasi ▼' : 'Sembunyikan Panduan Evaluasi ▲';
-  toggleEvalBtn.setAttribute('aria-expanded', String(!open));
-});
+if(toggleEvalBtn && evalCollapsible){
+  toggleEvalBtn.addEventListener('click', () => {
+    const isHidden = evalCollapsible.hidden;
+    evalCollapsible.hidden = !isHidden;
+    toggleEvalBtn.textContent = isHidden ? 'Sembunyikan Panduan Evaluasi ▲' : 'Tampilkan Panduan Evaluasi ▼';
+    toggleEvalBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+}
 
 /* ============================================================
-   11. TO TOP
+   10. TOMBOL KE ATAS
    ============================================================ */
-const toTop = document.getElementById('toTop');
+const toTopBtn = document.getElementById('toTop');
 window.addEventListener('scroll', () => {
-  toTop.classList.toggle('show', window.scrollY > 420);
+  if(window.scrollY > 400){ toTopBtn.classList.add('show'); }
+  else { toTopBtn.classList.remove('show'); }
 });
-toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+toTopBtn.addEventListener('click', () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
 </script>
 </body>
 </html>
