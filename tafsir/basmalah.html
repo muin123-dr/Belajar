@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basmalah — Kajian Tafsir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Lateef&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ THEME VARIABLES ============ */
+:root{
+  --bg:#fdf8ef;
+  --bg-soft:#f6efe0;
+  --card:#ffffff;
+  --text:#2b2b2b;
+  --text-muted:#6b6355;
+  --accent:#8b6f3f;
+  --accent-2:#b08d52;
+  --border:#e5dbc4;
+  --header-bg:linear-gradient(135deg,#2f2a22 0%,#3d3529 100%);
+  --header-text:#f5efe2;
+  --shadow:0 10px 30px rgba(80,60,20,.10);
+  --arabic-font:'Amiri', serif;
+}
+
+body[data-theme="paper"]{
+  --bg:#fdf8ef; --bg-soft:#f6efe0; --card:#ffffff; --text:#2b2b2b;
+  --text-muted:#6b6355; --accent:#8b6f3f; --border:#e5dbc4;
+  --header-bg:linear-gradient(135deg,#2f2a22 0%,#3d3529 100%); --header-text:#f5efe2;
+  --shadow:0 10px 30px rgba(80,60,20,.10);
+}
+
+body[data-theme="classic"]{
+  --bg:#efe3c8; --bg-soft:#e7d9b8; --card:#f8f1de; --text:#3a2f1c;
+  --text-muted:#7a6642; --accent:#7a5a28; --border:#d6c49a;
+  --header-bg:linear-gradient(135deg,#3a2d16 0%,#5a4520 100%); --header-text:#f6ecd6;
+  --shadow:0 10px 30px rgba(90,70,30,.18);
+}
+
+body[data-theme="blue"]{
+  --bg:#eaf2fb; --bg-soft:#dde9f7; --card:#ffffff; --text:#1e2b3a;
+  --text-muted:#5a6b80; --accent:#2f6fa8; --border:#cfe0f2;
+  --header-bg:linear-gradient(135deg,#17334d 0%,#24506f 100%); --header-text:#eaf3fb;
+  --shadow:0 10px 30px rgba(30,80,130,.12);
+}
+
+body[data-theme="dark"]{
+  --bg:#14171c; --bg-soft:#1a1f26; --card:#1c2129; --text:#e6e2d8;
+  --text-muted:#9aa3b0; --accent:#d0a75a; --border:#2c333d;
+  --header-bg:linear-gradient(135deg,#0b0e12 0%,#161b22 100%); --header-text:#e8e3d7;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  transition:background .35s ease,color .35s ease;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ STICKY HEADER ============ */
+header.topbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:9px 16px;
+  background:var(--header-bg);
+  color:var(--header-text);
+  box-shadow:0 3px 18px rgba(0,0,0,.18);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+header.topbar .logo{
+  width:auto;
+  height:36px;
+  object-fit:contain;
+  border-radius:6px;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));
+}
+header.topbar .brand{
+  display:flex;
+  flex-direction:column;
+  line-height:1.15;
+}
+header.topbar .brand .title{
+  font-size:1.02rem;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:var(--header-text);
+}
+header.topbar .brand .sub{
+  font-size:.68rem;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  opacity:.62;
+  font-weight:500;
+}
+header.topbar .spacer{flex:1;}
+
+.gear-btn{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  color:var(--header-text);
+  width:40px;height:40px;
+  border-radius:11px;
+  display:grid;place-items:center;
+  cursor:pointer;
+  font-size:1.15rem;
+  transition:.2s;
+}
+.gear-btn:hover{background:rgba(255,255,255,.18);transform:rotate(35deg);}
+.gear-btn:active{transform:scale(.94) rotate(35deg);}
+
+/* ============ SETTINGS PANEL ============ */
+.settings-panel{
+  position:fixed;
+  top:62px;
+  right:12px;
+  width:310px;
+  max-height:calc(100vh - 80px);
+  overflow-y:auto;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 18px 45px rgba(0,0,0,.28);
+  z-index:1001;
+  opacity:0;
+  transform:translateY(-12px) scale(.97);
+  pointer-events:none;
+  transition:all .22s cubic-bezier(.4,0,.2,1);
+}
+.settings-panel.open{opacity:1;transform:none;pointer-events:auto;}
+
+.settings-panel h4{
+  margin:0 0 10px;
+  font-size:.74rem;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  font-weight:700;
+}
+.settings-group{margin-bottom:18px;}
+.settings-group:last-child{margin-bottom:0;}
+
+.theme-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.theme-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1.5px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  font-size:.82rem;
+  font-weight:500;
+  font-family:inherit;
+  transition:.18s;
+  text-align:left;
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px);}
+.theme-btn.active{border-color:var(--accent);background:var(--bg-soft);box-shadow:0 0 0 2px rgba(139,111,63,.15);}
+.swatch{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex-shrink:0;}
+
+.font-btn{
+  width:100%;
+  padding:9px 12px;
+  margin-bottom:7px;
+  border-radius:10px;
+  border:1.5px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  font-size:.85rem;
+  font-family:inherit;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:.18s;
+}
+.font-btn:hover{border-color:var(--accent);}
+.font-btn.active{border-color:var(--accent);background:var(--bg-soft);}
+.font-btn .sample{font-size:1.35rem;line-height:1;}
+
+.size-row{
+  display:flex;align-items:center;gap:10px;
+}
+.size-btn{
+  width:40px;height:40px;
+  border-radius:10px;
+  border:1.5px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  font-size:1.15rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.18s;
+  font-family:inherit;
+}
+.size-btn:hover{border-color:var(--accent);background:var(--bg-soft);}
+.size-btn:active{transform:scale(.93);}
+.size-value{
+  flex:1;
+  text-align:center;
+  font-weight:700;
+  font-size:.95rem;
+  padding:8px;
+  border-radius:10px;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+}
+
+/* ============ ARTICLE ============ */
+main{
+  max-width:840px;
+  margin:0 auto;
+  padding:26px 18px 80px;
+}
+
+.hero{
+  text-align:center;
+  padding:34px 20px 30px;
+  margin-bottom:30px;
+  border-radius:20px;
+  background:linear-gradient(160deg,var(--bg-soft),var(--card));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.hero .basmalah{
+  font-family:var(--arabic-font);
+  font-size:2.5rem;
+  line-height:1.9;
+  color:var(--accent);
+  direction:rtl;
+  margin:0 0 8px;
+}
+.hero .translit{
+  font-style:italic;
+  color:var(--text-muted);
+  font-size:.95rem;
+  letter-spacing:.3px;
+}
+.hero h1{
+  font-size:1.55rem;
+  margin:16px 0 6px;
+  letter-spacing:-.3px;
+}
+.hero p{
+  margin:0;
+  color:var(--text-muted);
+  font-size:.9rem;
+}
+
+section.sec{
+  margin-bottom:34px;
+  scroll-margin-top:70px;
+}
+section.sec h2{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:1.2rem;
+  margin:0 0 14px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+  color:var(--text);
+}
+section.sec h2 .num{
+  display:grid;place-items:center;
+  min-width:30px;height:30px;
+  padding:0 8px;
+  border-radius:9px;
+  background:var(--accent);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  flex-shrink:0;
+}
+section.sec h3{
+  font-size:1rem;
+  margin:20px 0 8px;
+  color:var(--accent);
+  font-weight:700;
+}
+section.sec p{margin:0 0 12px;}
+section.sec ul,section.sec ol{margin:0 0 14px;padding-left:22px;}
+section.sec li{margin-bottom:6px;}
+
+.ar{
+  font-family:var(--arabic-font);
+  direction:rtl;
+  unicode-bidi:isolate;
+  font-size:1.5em;
+  line-height:2;
+  display:inline-block;
+}
+.ar-block{
+  font-family:var(--arabic-font);
+  direction:rtl;
+  text-align:center;
+  font-size:1.75rem;
+  line-height:2.1;
+  color:var(--accent);
+  margin:14px 0;
+}
+
+.quote{
+  background:var(--bg-soft);
+  border-left:4px solid var(--accent);
+  border-radius:0 12px 12px 0;
+  padding:14px 18px;
+  margin:14px 0;
+  font-size:.95rem;
+}
+
+.note{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 18px;
+  margin:14px 0;
+  font-size:.93rem;
+}
+
+/* tables */
+.table-wrap{
+  overflow-x:auto;
+  margin:14px 0 18px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+  min-width:520px;
+}
+thead th{
+  background:var(--bg-soft);
+  color:var(--text);
+  font-weight:700;
+  text-align:left;
+  padding:11px 14px;
+  border-bottom:2px solid var(--border);
+  font-size:.85rem;
+  letter-spacing:.3px;
+}
+tbody td{
+  padding:11px 14px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--bg-soft);}
+
+/* ============ QUIZ ============ */
+.quiz-wrap{
+  margin-top:50px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px 22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.quiz-head{
+  text-align:center;
+  margin-bottom:22px;
+}
+.quiz-head h2{
+  margin:0 0 6px;
+  font-size:1.35rem;
+  color:var(--accent);
+}
+.quiz-head p{margin:0;color:var(--text-muted);font-size:.88rem;}
+
+.progress-bar{
+  height:8px;
+  background:var(--bg-soft);
+  border-radius:99px;
+  overflow:hidden;
+  margin:16px 0 20px;
+  border:1px solid var(--border);
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent));
+  border-radius:99px;
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+
+.q-counter{
+  display:flex;justify-content:space-between;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--text-muted);
+  margin-bottom:10px;
+}
+
+.question-text{
+  font-size:1.05rem;
+  font-weight:600;
+  line-height:1.6;
+  margin-bottom:18px;
+  padding:16px 18px;
+  background:var(--bg-soft);
+  border-radius:14px;
+  border-left:4px solid var(--accent);
+}
+
+.options{display:flex;flex-direction:column;gap:10px;}
+.option{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:13px 16px;
+  border-radius:12px;
+  border:1.5px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.95rem;
+  text-align:left;
+  line-height:1.5;
+  transition:.18s;
+}
+.option:hover:not(:disabled){
+  border-color:var(--accent);
+  background:var(--bg-soft);
+  transform:translateX(3px);
+}
+.option:disabled{cursor:not-allowed;}
+.option .letter{
+  flex-shrink:0;
+  width:26px;height:26px;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  font-weight:700;
+  font-size:.78rem;
+  color:var(--accent);
+}
+.option.correct{
+  border-color:#1f8a4c;
+  background:rgba(31,138,76,.10);
+}
+.option.correct .letter{background:#1f8a4c;color:#fff;border-color:#1f8a4c;}
+.option.wrong{
+  border-color:#c0392b;
+  background:rgba(192,57,43,.08);
+  opacity:.75;
+}
+.option.wrong .letter{background:#c0392b;color:#fff;border-color:#c0392b;}
+
+.explanation{
+  margin-top:16px;
+  padding:14px 18px;
+  border-radius:12px;
+  background:rgba(31,138,76,.08);
+  border:1px solid rgba(31,138,76,.3);
+  font-size:.9rem;
+  line-height:1.6;
+  animation:fadeUp .3s ease;
+}
+.explanation strong{color:#1f8a4c;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* result */
+.result-box{
+  text-align:center;
+  padding:24px 12px;
+  animation:fadeUp .4s ease;
+}
+.result-score{
+  font-size:3.2rem;
+  font-weight:700;
+  color:var(--accent);
+  line-height:1;
+  margin-bottom:6px;
+}
+.result-score small{font-size:1.2rem;color:var(--text-muted);font-weight:500;}
+.result-percent{
+  font-size:.95rem;
+  color:var(--text-muted);
+  margin-bottom:18px;
+  font-weight:600;
+}
+.result-title{
+  font-size:1.25rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.result-msg{
+  font-size:.95rem;
+  color:var(--text-muted);
+  max-width:520px;
+  margin:0 auto 22px;
+  line-height:1.7;
+}
+.result-emoji{font-size:2.6rem;display:block;margin-bottom:10px;}
+
+.btn{
+  padding:12px 26px;
+  border-radius:12px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  font-family:inherit;
+  font-size:.93rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+  letter-spacing:.3px;
+}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+.btn:active{transform:translateY(0);}
+.btn.ghost{
+  background:transparent;
+  color:var(--accent);
+  border:1.5px solid var(--accent);
+}
+.btn.ghost:hover{background:var(--bg-soft);}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;
+  top:70px;
+  left:50%;
+  transform:translateX(-50%) translateY(-14px);
+  padding:13px 26px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:.92rem;
+  color:#fff;
+  z-index:2000;
+  opacity:0;
+  pointer-events:none;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.ok{background:linear-gradient(135deg,#1f8a4c,#27a35c);}
+.toast.err{background:linear-gradient(135deg,#c0392b,#e04a36);}
+
+/* ============ FOOTER ============ */
+footer{
+  text-align:center;
+  padding:26px 18px 40px;
+  color:var(--text-muted);
+  font-size:.8rem;
+  border-top:1px solid var(--border);
+  margin-top:40px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:600px){
+  .hero .basmalah{font-size:1.9rem;}
+  .hero h1{font-size:1.28rem;}
+  .settings-panel{width:calc(100vw - 24px);right:12px;}
+  .quiz-wrap{padding:20px 15px;}
+  .question-text{font-size:.98rem;padding:14px;}
+  section.sec h2{font-size:1.06rem;}
+  .ar-block{font-size:1.4rem;}
+  table{font-size:.84rem;}
+}
+</style>
+</head>
+
+<body data-theme="paper">
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <img class="logo" src="https://muin123-dr.github.io/Belajar/bhsArab/moe.png" alt="Logo">
+  <div class="brand">
+    <span class="title">Kajian Tafsir</span>
+    <span class="sub">Basmalah</span>
+  </div>
+  <div class="spacer"></div>
+  <button class="gear-btn" id="gearBtn" title="Pengaturan" aria-label="Pengaturan">⚙</button>
+</header>
+
+<!-- ============ SETTINGS PANEL ============ -->
+<div class="settings-panel" id="settingsPanel">
+
+  <div class="settings-group">
+    <h4>🎨 Warna Latar</h4>
+    <div class="theme-grid">
+      <button class="theme-btn active" data-theme="paper">
+        <span class="swatch" style="background:#fdf8ef"></span> Kertas
+      </button>
+      <button class="theme-btn" data-theme="classic">
+        <span class="swatch" style="background:#efe3c8"></span> Kitab Kuno
+      </button>
+      <button class="theme-btn" data-theme="blue">
+        <span class="swatch" style="background:#eaf2fb"></span> Biru Lembut
+      </button>
+      <button class="theme-btn" data-theme="dark">
+        <span class="swatch" style="background:#14171c"></span> Mode Gelap
+      </button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <h4>✒️ Font Arab</h4>
+    <button class="font-btn active" data-font="'Amiri', serif">
+      Amiri <span class="sample" style="font-family:'Amiri',serif">بِسْمِ الله</span>
+    </button>
+    <button class="font-btn" data-font="'Scheherazade New', serif">
+      Scheherazade <span class="sample" style="font-family:'Scheherazade New',serif">بِسْمِ الله</span>
+    </button>
+    <button class="font-btn" data-font="'Noto Naskh Arabic', serif">
+      Noto Naskh <span class="sample" style="font-family:'Noto Naskh Arabic',serif">بِسْمِ الله</span>
+    </button>
+    <button class="font-btn" data-font="'Lateef', serif">
+      Lateef <span class="sample" style="font-family:'Lateef',serif">بِسْمِ الله</span>
+    </button>
+  </div>
+
+  <div class="settings-group">
+    <h4>🔠 Ukuran Font</h4>
+    <div class="size-row">
+      <button class="size-btn" id="sizeDown">−</button>
+      <div class="size-value" id="sizeValue">16 px</div>
+      <button class="size-btn" id="sizeUp">+</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ MAIN ============ -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="basmalah">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <div class="translit">Bismillāhir-Raḥmānir-Raḥīm</div>
+    <h1>Basmalah</h1>
+    <p>Kedudukan, Makna, Kandungan Tauhid, dan Hikmahnya</p>
+  </div>
+
+  <!-- 0. PENDAHULUAN -->
+  <section class="sec">
+    <h2><span class="num">۰</span> Pendahuluan</h2>
+    <p>Kalimat <span class="ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</span> merupakan salah satu kalimat yang paling agung dan paling sering diucapkan oleh seorang Muslim. Kalimat ini dikenal dengan istilah <span class="ar">البسملة</span> (Basmalah).</p>
+    <p>Basmalah bukan sekadar ucapan pembuka yang dibaca secara rutin. Di dalamnya terkandung makna yang sangat luas, seperti pengagungan kepada Allah, permohonan pertolongan, harapan terhadap rahmat-Nya, pencarian keberkahan, tawakal, serta penegasan tauhid.</p>
+    <p>Karena itulah para ulama sering memulai kitab-kitab mereka dengan Basmalah. Demikian pula Al-Qur'an dibuka dengannya, dan Rasulullah ﷺ juga mengawali surat-surat resmi beliau dengan menyebut nama Allah.</p>
+    <div class="note">Kajian tentang Basmalah mencakup berbagai bidang ilmu, seperti tafsir, bahasa Arab, nahwu, sharaf, balaghah, aqidah, dan tauhid. Semakin dalam seseorang memahami kalimat ini, semakin ia menyadari bahwa setiap bagian darinya mengandung makna yang besar.</div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec">
+    <h2><span class="num">١</span> Apa Itu Basmalah dan Tasmiyah?</h2>
+    <p>Sebelum membahas makna Basmalah secara lebih mendalam, penting untuk membedakan antara istilah Basmalah dan Tasmiyah.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Istilah</th><th>Bentuk</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Basmalah</strong></td>
+            <td><span class="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span></td>
+            <td>Bentuk lengkap; menyebut nama Allah dengan dua nama rahmat-Nya</td>
+          </tr>
+          <tr>
+            <td><strong>Tasmiyah</strong></td>
+            <td><span class="ar">بِسْمِ اللَّهِ</span></td>
+            <td>Bentuk singkat; cukup menyebut nama Allah</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A. Basmalah</h3>
+    <p>Yang dimaksud dengan Basmalah (<span class="ar">البسملة</span>) adalah ucapan lengkap:</p>
+    <p class="ar-block">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <p>Artinya secara umum: <em>"Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."</em></p>
+    <p>Basmalah merupakan bentuk lengkap penyebutan nama Allah yang disertai dua nama-Nya yang agung, yaitu <span class="ar">الرَّحْمَن</span> dan <span class="ar">الرَّحِيم</span>.</p>
+
+    <h3>B. Tasmiyah</h3>
+    <p>Adapun Tasmiyah (<span class="ar">التسمية</span>) adalah bentuk yang lebih singkat:</p>
+    <p class="ar-block">بِسْمِ اللهِ</p>
+    <p>Artinya: <em>"Dengan nama Allah."</em></p>
+    <p>Dalam hadis, Rasulullah ﷺ pernah memerintahkan seorang anak ketika makan:</p>
+    <p class="ar-block">يَا غُلَامُ، سَمِّ اللهَ</p>
+    <p><em>"Wahai anak, sebutlah nama Allah."</em></p>
+    <p>Dari sini para ulama membahas apakah dalam beberapa keadaan cukup membaca <span class="ar">بِسْمِ اللهِ</span>, atau lebih sempurna membaca <span class="ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</span>.</p>
+    <p>Pada dasarnya, keduanya dikenal dalam pembahasan para ulama. Perbedaan tersebut tidak perlu menjadi bahan perselisihan yang berlebihan. Membaca <span class="ar">بِسْمِ اللهِ</span> adalah bentuk tasmiyah, sedangkan membaca bentuk lengkap merupakan Basmalah.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec">
+    <h2><span class="num">٢</span> Kedudukan Basmalah dalam Al-Qur'an</h2>
+    <p>Basmalah memiliki kedudukan yang istimewa dalam Al-Qur'an.</p>
+
+    <h3>A. Basmalah di Awal Surah</h3>
+    <p>Basmalah terdapat pada awal surah-surah Al-Qur'an, kecuali Surah At-Taubah.</p>
+    <p>Para ulama berbeda pendapat tentang rincian status Basmalah sebagai ayat pada beberapa surah. Namun, perbedaan tersebut merupakan masalah ijtihadi yang telah lama dikenal dalam khazanah keilmuan Islam.</p>
+    <p>Basmalah juga secara khusus terdapat di dalam Surah An-Naml, dalam kisah surat Nabi Sulaiman عليه السلام:</p>
+    <p class="ar-block">إِنَّهُ مِنْ سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+
+    <h3>B. Basmalah dalam Surah Al-Fatihah</h3>
+    <p>Para ulama juga berbeda pendapat mengenai apakah Basmalah merupakan ayat pertama dari Surah Al-Fatihah atau merupakan pembuka surah.</p>
+    <p>Perbedaan ini hendaknya dipahami sebagai bagian dari perbedaan ijtihad para ulama. Yang terpenting, seorang Muslim memahami kemuliaan Basmalah dan tidak menjadikan masalah tersebut sebagai sebab perselisihan dan perpecahan.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec">
+    <h2><span class="num">٣</span> Mengapa Memulai Perbuatan dengan Basmalah?</h2>
+    <p>Memulai amal dan pekerjaan yang baik dengan menyebut nama Allah memiliki landasan dan hikmah yang besar.</p>
+
+    <h3>A. Meneladani Al-Qur'an</h3>
+    <p>Kitab Allah yang agung dibuka dengan:</p>
+    <p class="ar-block">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <p>Hal ini menunjukkan kedudukan yang mulia dari kalimat tersebut. Para ulama juga meneladani Al-Qur'an dengan memulai kitab dan karya ilmiah mereka menggunakan Basmalah.</p>
+
+    <h3>B. Meneladani Rasulullah ﷺ</h3>
+    <p>Rasulullah ﷺ juga memulai surat-surat resmi beliau dengan menyebut nama Allah. Hal ini menunjukkan bahwa Basmalah bukan sekadar ucapan ritual, tetapi juga merupakan bagian dari adab seorang Muslim dalam memulai suatu urusan yang baik.</p>
+
+    <h3>C. Mengandung Zikir dan Pengagungan kepada Allah</h3>
+    <p>Basmalah merupakan kalimat yang menggabungkan beberapa makna besar sekaligus:</p>
+    <ul>
+      <li>menyebut nama Allah,</li>
+      <li>mengagungkan-Nya,</li>
+      <li>memohon pertolongan kepada-Nya,</li>
+      <li>mengharapkan keberkahan,</li>
+      <li>dan berharap kepada rahmat-Nya.</li>
+    </ul>
+    <p>Oleh karena itu, seorang Muslim tidak seharusnya mengucapkan Basmalah hanya dengan lisan tanpa menghadirkan maknanya dalam hati.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec">
+    <h2><span class="num">٤</span> Mengapa Al-Qur'an Dibuka dengan Basmalah?</h2>
+    <p>Salah satu pelajaran besar dari pembukaan Al-Qur'an dengan Basmalah adalah bahwa syariat Allah dibangun di atas rahmat-Nya.</p>
+    <p>Perintah dan larangan Allah bukanlah bentuk kezaliman atau kebencian kepada hamba. Allah memerintahkan sesuatu karena terdapat kebaikan bagi manusia, dan melarang sesuatu karena terdapat bahaya atau keburukan yang hendak dijauhkan dari mereka.</p>
+    <p>Allah memerintahkan shalat bukan untuk menyulitkan manusia. Allah menurunkan Al-Qur'an sebagai petunjuk bukan untuk membebani manusia. Semua itu merupakan bagian dari rahmat Allah.</p>
+    <p>Demikian pula larangan-larangan Allah. Ketika Allah melarang sesuatu yang merusak manusia, maka larangan tersebut merupakan bentuk penjagaan dan kasih sayang.</p>
+    <div class="quote">
+      <strong>Perintah Allah adalah rahmat. Larangan Allah juga merupakan rahmat.</strong><br>
+      Ketika seorang hamba memahami hal ini, ketaatan kepada Allah akan menjadi lebih mudah. Ia tidak lagi melihat agama sebagai beban, tetapi sebagai jalan menuju kebaikan di dunia dan akhirat.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec">
+    <h2><span class="num">٥</span> Analisis Bahasa: Huruf « بِـ » dalam Basmalah</h2>
+    <p>Kalimat Basmalah dimulai dengan huruf:</p>
+    <p class="ar-block">بِـ</p>
+    <p>Huruf باء ini memiliki keterkaitan dengan kata kerja yang tidak disebutkan secara langsung.</p>
+    <p>Secara makna, seakan-akan seseorang berkata:</p>
+    <p class="ar-block">بِسْمِ اللهِ أَفْعَلُ</p>
+    <p><em>"Dengan nama Allah aku melakukan."</em></p>
+    <p>Namun, kata kerja tersebut disesuaikan dengan aktivitas yang sedang dilakukan. Misalnya:</p>
+    <ul>
+      <li>Ketika makan: <span class="ar">بِسْمِ اللهِ آكُلُ</span> — "Dengan nama Allah aku makan."</li>
+      <li>Ketika menulis: <span class="ar">بِسْمِ اللهِ أَكْتُبُ</span> — "Dengan nama Allah aku menulis."</li>
+      <li>Ketika menyusun kitab: <span class="ar">بِسْمِ اللهِ أُؤَلِّفُ</span> — "Dengan nama Allah aku menyusun."</li>
+    </ul>
+    <p>Dengan demikian, Basmalah tidak terlepas dari aktivitas yang sedang dilakukan oleh seseorang.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec">
+    <h2><span class="num">٦</span> Mengapa Kata Kerja dalam Basmalah Tidak Disebutkan?</h2>
+    <p>Para ulama menjelaskan beberapa hikmah dari tidak disebutkannya kata kerja secara langsung.</p>
+
+    <h3>A. Agar Basmalah Berlaku Umum</h3>
+    <p>Karena kata kerja tidak disebutkan secara spesifik, maka Basmalah dapat digunakan dalam berbagai keadaan, seperti: makan, minum, menulis, belajar, bepergian, memulai pekerjaan, dan berbagai aktivitas lainnya yang baik. Jika satu kata kerja tertentu disebutkan, maka maknanya akan lebih terbatas pada aktivitas tersebut.</p>
+
+    <h3>B. Mendahulukan Nama Allah</h3>
+    <p>Dalam susunan Basmalah, nama Allah didahulukan sebelum aktivitas manusia. Hal ini menunjukkan pengagungan kepada Allah سبحانه وتعالى. Seakan-akan seorang hamba mengatakan: <em>"Sebelum aku melakukan apa pun, aku mendahulukan nama Allah."</em> Ini mengajarkan adab yang sangat besar: Allah lebih utama daripada perbuatan kita.</p>
+
+    <h3>C. Menunjukkan Pengkhususan</h3>
+    <p>Penempatan nama Allah di awal juga memberikan makna pengkhususan. Seakan-akan seorang hamba berkata: <em>"Dengan nama Allah semata aku melakukan perbuatan ini."</em> Dengan demikian, seorang Muslim memulai amalnya dengan menghubungkan perbuatan tersebut kepada Allah, bukan kepada kekuatan dirinya sendiri.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec">
+    <h2><span class="num">٧</span> Makna dan Nilai-Nilai yang Terkandung dalam Basmalah</h2>
+    <p>Basmalah bukan sekadar kalimat pembuka. Di dalamnya terkandung beberapa nilai penting yang seharusnya memengaruhi sikap seorang Muslim dalam menjalani kehidupannya.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Unsur</th><th>Makna</th><th>Konsekuensi Praktis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Isti'anah</strong></td><td>Memohon pertolongan kepada Allah</td><td>Kita memulai dengan menyadari bahwa pertolongan Allah-lah yang membuat amal menjadi mudah</td></tr>
+          <tr><td><strong>Tabarruk</strong></td><td>Memohon berkah</td><td>Kita memohon keberkahan dari Allah سبحانه وتعالى</td></tr>
+          <tr><td><strong>Tawakal</strong></td><td>Berserah kepada Allah</td><td>Setelah berusaha, kita berserah kepada Allah</td></tr>
+          <tr><td><strong>Raja'</strong></td><td>Berharap rahmat</td><td>Kita berharap rahmat, ampunan, dan kemurahan Allah</td></tr>
+          <tr><td><strong>Akhdzul asbab</strong></td><td>Menempuh sebab</td><td>Tidak cukup hanya membaca Basmalah tanpa bekerja; kita berbuat, meniatkan, dan berazam, lalu memohon pertolongan Allah</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Kelima nilai tersebut saling berkaitan.</p>
+
+    <h3>A. Isti'anah — Memohon Pertolongan</h3>
+    <p>Ketika seseorang mengucapkan <span class="ar">بِسْمِ اللهِ</span>, ia mengakui bahwa dirinya membutuhkan pertolongan Allah. Ia mungkin memiliki kemampuan, ilmu, pengalaman, dan kekuatan. Namun, semua itu tidak menjadikannya mampu berdiri sendiri tanpa pertolongan Allah.</p>
+
+    <h3>B. Tabarruk — Mengharap Keberkahan</h3>
+    <p>Seorang Muslim tidak hanya ingin pekerjaannya selesai. Ia juga ingin agar pekerjaannya baik, bermanfaat, membawa kebaikan, dan mendapatkan keberkahan. Karena itu, Basmalah mengajarkan seorang Muslim untuk tidak hanya mengejar hasil, tetapi juga keberkahan.</p>
+
+    <h3>C. Tawakal — Berserah kepada Allah</h3>
+    <p>Seorang Muslim berusaha semaksimal mungkin, tetapi hasil akhirnya berada di tangan Allah. Karena itu, setelah berusaha, ia menyerahkan hasilnya kepada Allah dengan penuh kepercayaan.</p>
+
+    <h3>D. Raja' — Mengharap Rahmat Allah</h3>
+    <p>Basmalah ditutup dengan dua nama Allah yang berkaitan dengan rahmat: <span class="ar">الرَّحْمَنِ الرَّحِيمِ</span>. Hal ini mengajarkan seorang Muslim untuk selalu memiliki harapan kepada Allah: berharap pertolongan-Nya, ampunan-Nya, kemurahan-Nya, dan rahmat-Nya.</p>
+
+    <h3>E. Akhdzul Asbab — Menempuh Sebab</h3>
+    <p>Basmalah bukan pengganti usaha. Seorang pelajar harus belajar. Seorang pekerja harus bekerja. Seorang pedagang harus menjalankan usahanya. Setelah itu, ia memohon pertolongan kepada Allah dan bertawakal kepada-Nya.</p>
+    <div class="quote">Inilah keseimbangan seorang Muslim: <strong>berusaha dengan sungguh-sungguh, tetapi tidak mengandalkan dirinya sendiri.</strong></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec">
+    <h2><span class="num">٨</span> Makna Lafaz « اسم »</h2>
+    <p>Lafaz <span class="ar">اسم</span> memiliki pembahasan dalam ilmu bahasa Arab. Para ulama bahasa menyebutkan beberapa pendapat mengenai asal katanya.</p>
+
+    <h3>A. Berasal dari السُّمُوّ</h3>
+    <p>Pendapat ini menghubungkan kata <span class="ar">اسم</span> dengan makna:</p>
+    <p class="ar-block">العلو — ketinggian</p>
+    <p>Nama memiliki fungsi mengangkat sesuatu dari keadaan yang tidak dikenal menjadi dikenal.</p>
+
+    <h3>B. Berasal dari الوَسْم</h3>
+    <p>Pendapat lain menghubungkannya dengan makna:</p>
+    <p class="ar-block">العَلامة — tanda atau penanda</p>
+    <p>Nama menjadi tanda yang membedakan sesuatu dari yang lain.</p>
+    <p>Dalam kaitannya dengan nama-nama Allah, Allah memperkenalkan diri-Nya kepada hamba melalui nama-nama-Nya yang mulia. Dengan mengenal nama-nama Allah, seorang hamba dapat mengenal Rabb-nya, berdoa kepada-Nya, mengagungkan-Nya, mencintai-Nya, serta berharap kepada-Nya.</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec">
+    <h2><span class="num">٩</span> Lafzul Jalalah « الله »</h2>
+    <p>Kata <span class="ar">الله</span> dikenal sebagai <strong>Lafzul Jalalah</strong>, yaitu nama Allah yang memiliki kedudukan sangat agung. Nama ini menunjukkan Dzat yang memiliki seluruh sifat kesempurnaan.</p>
+    <p>Nama-nama Allah yang lain dapat datang sebagai penjelas sifat-sifat kesempurnaan-Nya. Contohnya:</p>
+    <p class="ar-block">إِنَّ اللهَ سَمِيعٌ عَلِيمٌ</p>
+    <p><em>"Allah Maha Mendengar lagi Maha Mengetahui."</em></p>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec">
+    <h2><span class="num">١٠</span> Asal Kata « الله » dan Makna Uluhiyah</h2>
+    <p>Para ulama berbeda pendapat dalam pembahasan asal-usul lafadz <span class="ar">الله</span>. Banyak ulama menjelaskan bahwa lafaz tersebut berkaitan dengan kata:</p>
+    <p class="ar-block">الإله</p>
+    <p>yang bermakna:</p>
+    <p class="ar-block">المعبود — yang disembah</p>
+    <p>Dari sini terdapat hubungan yang sangat kuat antara nama <span class="ar">الله</span> dengan makna:</p>
+    <p class="ar-block">الألوهية — hak untuk diibadahi</p>
+    <p>Allah adalah Dzat yang satu-satunya berhak disembah. Inilah makna yang sangat penting dalam kalimat tauhid:</p>
+    <p class="ar-block">لَا إِلَهَ إِلَّا اللهُ</p>
+    <p><em>"Tidak ada sesembahan yang berhak disembah selain Allah."</em></p>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec">
+    <h2><span class="num">١١</span> Basmalah dan Tauhid</h2>
+    <p>Ketika seorang Muslim mengucapkan <span class="ar">بِسْمِ اللهِ</span>, sebenarnya ia sedang menegaskan salah satu dasar terbesar dalam aqidah, yaitu tauhid.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Jenis Tauhid</th><th>Makna</th><th>Pengakuan Musyrikin</th><th>Titik Kesyirikan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tauhid Rububiyah</strong></td>
+            <td>Mengakui Allah sebagai pencipta, pemberi rezeki, pengatur alam</td>
+            <td>Umumnya diakui, bahkan Iblis mengakui Allah sebagai penciptanya</td>
+            <td>Ada yang jatuh pada syirik rububiyah, tetapi umumnya bukan di sini</td>
+          </tr>
+          <tr>
+            <td><strong>Tauhid Uluhiyah</strong></td>
+            <td>Mengesakan Allah sebagai satu-satunya yang berhak disembah</td>
+            <td>Mereka menyembah Allah, tetapi juga menyembah selain Allah</td>
+            <td>Inilah kesyirikan utama mereka</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A. Tauhid Rububiyah</h3>
+    <p>Tauhid Rububiyah berkaitan dengan keyakinan bahwa Allah adalah Pencipta, Pemberi rezeki, Pengatur alam, dan Penguasa seluruh makhluk. Pengakuan bahwa Allah adalah Pencipta pada dasarnya juga telah diketahui oleh orang-orang musyrik pada masa dahulu. Bahkan Iblis mengakui Allah sebagai Rabb dan Penciptanya.</p>
+
+    <h3>B. Tauhid Uluhiyah</h3>
+    <p>Tauhid Uluhiyah berarti mengesakan Allah dalam ibadah. Artinya: hanya beribadah kepada Allah, hanya menjadikan Allah sebagai sesembahan, dan tidak mempersekutukan-Nya dalam ibadah.</p>
+    <p>Di sinilah letak perbedaan antara sekadar mengakui bahwa Allah adalah Pencipta dengan benar-benar mentauhidkan Allah dalam ibadah. Karena itu, makna <span class="ar">لَا إِلَهَ إِلَّا اللهُ</span> lebih dari sekadar: <em>"Tidak ada pencipta selain Allah."</em> Makna utamanya adalah: <strong>"Tidak ada sesembahan yang berhak disembah selain Allah."</strong></p>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec">
+    <h2><span class="num">١٢</span> Keagungan Nama Allah</h2>
+    <p>Nama Allah menunjukkan seluruh kesempurnaan yang dimiliki oleh-Nya. Allah memiliki kesempurnaan, keagungan, keindahan, kekuasaan, kemuliaan, dan sifat-sifat yang sempurna.</p>
+    <p>Oleh karena itu, seorang Muslim tidak menyebut nama Allah dengan sembarangan. Ketika ia mengucapkan <span class="ar">بِسْمِ اللهِ</span>, ia sedang menghubungkan dirinya dengan nama Dzat Yang Maha Agung.</p>
+    <div class="quote">Hal ini seharusnya melahirkan dua sikap:<br>
+      <strong>Pertama:</strong> Rasa takut dan pengagungan kepada Allah.<br>
+      <strong>Kedua:</strong> Harapan dan ketergantungan kepada Allah.
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="sec">
+    <h2><span class="num">١٣</span> Makna « الرَّحْمَنِ » dan « الرَّحِيمِ »</h2>
+    <p>Dua nama Allah dalam Basmalah, <span class="ar">الرَّحْمَنِ الرَّحِيمِ</span>, sama-sama berasal dari akar kata:</p>
+    <p class="ar-block">الرَّحْمَة — kasih sayang atau rahmat</p>
+    <p>Namun, para ulama menjelaskan adanya perbedaan dalam cakupan makna keduanya.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Nama</th><th>Makna yang Disebutkan Ulama</th><th>Cakupan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>الرَّحْمَنِ</strong></td><td>Rahmat Allah yang umum</td><td>Untuk orang kafir, orang mukmin, bahkan binatang</td></tr>
+          <tr><td><strong>الرَّحِيمِ</strong></td><td>Rahmat Allah yang khusus</td><td>Khusus untuk orang beriman</td></tr>
+          <tr><td><em>Pendapat lain</em></td><td>الرَّحْمَنِ: rahmat Allah di dunia;<br>الرَّحِيمِ: rahmat Allah di akhirat</td><td>Khusus untuk orang beriman juga</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A. Ar-Rahman</h3>
+    <p>Nama <span class="ar">الرَّحْمَن</span> menunjukkan luasnya rahmat Allah. Rahmat Allah meliputi seluruh makhluk di dunia. Manusia mendapatkan rezeki. Orang beriman mendapatkan berbagai nikmat. Bahkan orang yang tidak beriman tetap mendapatkan berbagai nikmat dunia. Hewan pun hidup dalam rahmat Allah. Oleh karena itu, rahmat Allah sangat luas dan meliputi seluruh makhluk.</p>
+
+    <h3>B. Ar-Rahim</h3>
+    <p>Nama <span class="ar">الرَّحِيم</span> menunjukkan rahmat Allah yang khusus bagi hamba-hamba-Nya yang beriman. Di antara bentuk rahmat yang paling besar adalah: iman, hidayah, kemampuan untuk beribadah, ampunan, serta keselamatan di akhirat.</p>
+    <div class="note">Nikmat iman adalah salah satu nikmat terbesar yang tidak dapat dibeli dengan harta apa pun.</div>
+  </section>
+
+  <!-- 14 -->
+  <section class="sec">
+    <h2><span class="num">١٤</span> Mengapa Basmalah Menggunakan Ar-Rahman dan Ar-Rahim?</h2>
+    <p>Ketika seorang hamba memulai pekerjaannya, ia membutuhkan: pertolongan, keberkahan, ampunan, kemurahan, dan rahmat Allah.</p>
+    <p>Karena itulah penyebutan dua nama <span class="ar">الرَّحْمَنِ الرَّحِيمِ</span> sangat sesuai dengan konteks Basmalah. Seakan-akan seorang hamba berkata:</p>
+    <div class="quote"><em>"Aku memulai pekerjaan ini dengan nama Allah, sambil memohon pertolongan, keberkahan, dan rahmat dari-Nya."</em></div>
+  </section>
+
+  <!-- 15 -->
+  <section class="sec">
+    <h2><span class="num">١٥</span> Hubungan antara Uluhiyah dan Rahmat</h2>
+    <p>Susunan <span class="ar">اللهِ الرَّحْمَنِ الرَّحِيمِ</span> menggabungkan makna yang sangat besar.</p>
+    <p>Nama <span class="ar">الله</span> mengingatkan kita kepada penghambaan dan tauhid. Sedangkan <span class="ar">الرَّحْمَن الرَّحِيم</span> mengingatkan kita kepada rahmat dan kasih sayang Allah.</p>
+    <p>Hal ini mengajarkan bahwa seorang hamba dapat beribadah kepada Allah karena rahmat dan hidayah dari-Nya. Demikian pula, penghambaan yang benar kepada Allah akan mengantarkan seorang hamba kepada rahmat-Nya.</p>
+    <div class="quote">Kita mampu beribadah karena rahmat Allah, dan kita berharap mendapatkan rahmat Allah melalui ibadah kepada-Nya.</div>
+  </section>
+
+  <!-- 16 -->
+  <section class="sec">
+    <h2><span class="num">١٦</span> Nama Allah Bukan Sekadar Nama</h2>
+    <p>Nama manusia sering kali hanya berfungsi sebagai tanda untuk membedakan seseorang dari orang lain. Namun, nama-nama Allah berbeda.</p>
+    <p><span class="ar">الأسماء الحسنى</span> bukan sekadar penanda, tetapi setiap nama Allah mengandung sifat kesempurnaan.</p>
+    <ul>
+      <li>Ketika kita mengatakan <span class="ar">الرَّحْمَن</span>, kita menetapkan sifat rahmat Allah.</li>
+      <li>Ketika kita mengatakan <span class="ar">السَّمِيع</span>, kita menetapkan bahwa Allah Maha Mendengar.</li>
+      <li>Ketika kita mengatakan <span class="ar">العَلِيم</span>, kita menetapkan bahwa Allah Maha Mengetahui.</li>
+    </ul>
+    <p>Oleh karena itu, mempelajari nama-nama Allah bukan hanya mempelajari nama, tetapi juga mempelajari sifat-sifat kesempurnaan-Nya.</p>
+  </section>
+
+  <!-- 17 -->
+  <section class="sec">
+    <h2><span class="num">١٧</span> Peringatan terhadap Penafsiran yang Tidak Berdasarkan Dalil</h2>
+    <p>Dalam memahami Basmalah, seorang Muslim harus berhati-hati terhadap penafsiran yang tidak memiliki dasar yang jelas.</p>
+    <p>Di antara klaim yang terkadang disebutkan adalah bahwa seluruh makna Al-Fatihah tersimpul dalam Basmalah, kemudian seluruh makna Basmalah tersimpul dalam huruf باء. Klaim semacam ini tidak boleh diterima hanya karena terdengar indah atau mendalam.</p>
+    <p>Dalam masalah tafsir dan makna Al-Qur'an, seorang Muslim harus kembali kepada: dalil, penjelasan yang benar, kaidah bahasa, serta pemahaman ulama yang memiliki dasar ilmu.</p>
+    <div class="note">
+      <strong>Sikap yang benar:</strong><br>
+      Jangan mencocok-cocokkan sesuatu dengan Al-Qur'an tanpa dalil yang sahih. Keindahan suatu ucapan tidak cukup untuk menjadikannya sebagai penafsiran yang benar.
+    </div>
+  </section>
+
+  <!-- 18 -->
+  <section class="sec">
+    <h2><span class="num">١٨</span> Adab dalam Berbicara dan Menulis</h2>
+    <p>Islam mengajarkan adab dalam berbicara dan berkomunikasi. Dalam pembahasan Basmalah, terdapat pula pembahasan mengenai penggunaan Basmalah dan salam dalam komunikasi.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Situasi</th><th>Anjuran</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Berbicara</td><td>Mulai dengan <span class="ar">السَّلَامُ عَلَيْكُمْ</span></td><td>Karena berbicara adalah ucapan</td></tr>
+          <tr><td>Menulis pesan/SMS</td><td>Mulai dengan <span class="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span></td><td>Karena menulis dipandang sebagai risalah</td></tr>
+          <tr><td>Boleh keduanya</td><td>Basmalah lalu <span class="ar">السَّلَامُ عَلَيْكُمْ</span></td><td>Tidak perlu dipolemikkan</td></tr>
+          <tr><td>Menjawab pesan</td><td>Tetap menjaga adab dan tidak berprasangka buruk</td><td>Jangan suudzon kepada teman yang menulis Basmalah atau salam</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Hal terpenting adalah menjaga adab dalam komunikasi dan tidak mudah menjadikan perbedaan kecil sebagai sebab perselisihan. Seseorang yang memulai pesannya dengan Basmalah tidak perlu dicurigai, dan seseorang yang memulai dengan salam juga tidak perlu dipermasalahkan.</p>
+  </section>
+
+  <!-- 19 -->
+  <section class="sec">
+    <h2><span class="num">١٩</span> Kapan Basmalah Dianjurkan Dibaca?</h2>
+    <p>Basmalah dianjurkan dalam berbagai keadaan dalam kehidupan seorang Muslim.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>No.</th><th>Keadaan</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Melepas atau meletakkan pakaian</td><td>Termasuk adab sebelum berpakaian atau melepas pakaian</td></tr>
+          <tr><td>2</td><td>Mau makan dan minum</td><td>Termasuk tasmiyah sebelum makan</td></tr>
+          <tr><td>3</td><td>Akan berhubungan suami istri</td><td>Islam mengatur sampai detail tata cara dan doanya</td></tr>
+          <tr><td>4</td><td>Kendaraan terserempet, tergelincir, atau kita terjatuh</td><td>Ucapkan <span class="ar">بِسْمِ اللَّهِ</span>; jangan melaknat kendaraan</td></tr>
+          <tr><td>5</td><td>Mau naik kendaraan</td><td><span class="ar">بِسْمِ اللهِ مَجْرَاهَا</span></td></tr>
+          <tr><td>6</td><td>Keluar rumah</td><td><span class="ar">بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ</span></td></tr>
+          <tr><td>7</td><td>Masuk masjid</td><td><span class="ar">بِسْمِ اللهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللهِ، بِسْمِ اللهِ الْكَرِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ</span></td></tr>
+          <tr><td>8</td><td>Momen doa lainnya</td><td>Banyak sekali; perlu dikumpulkan hadis-hadisnya</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Pembahasan tentang kapan saja seorang Muslim dianjurkan menyebut nama Allah sebenarnya sangat luas. Karena itu, pelajaran pentingnya bukan sekadar mengetahui keutamaan Basmalah, tetapi juga menghafal dan mengamalkan doa-doa yang telah diajarkan.</p>
+    <div class="note">Ilmu yang hanya diketahui tanpa diamalkan akan kehilangan banyak manfaatnya.</div>
+  </section>
+
+  <!-- 20 -->
+  <section class="sec">
+    <h2><span class="num">٢٠</span> Basmalah dalam Kehidupan Sehari-hari</h2>
+    <p>Basmalah dapat mengubah cara seorang Muslim memandang aktivitasnya.</p>
+    <p>Ketika seseorang mengucapkan <span class="ar">بِسْمِ اللهِ</span> sebelum belajar, ia diingatkan bahwa ilmu adalah karunia dari Allah. Ketika seseorang mengucapkannya sebelum bekerja, ia diingatkan bahwa rezeki berada di tangan Allah. Ketika seseorang mengucapkannya sebelum melakukan suatu pekerjaan, ia diingatkan bahwa dirinya membutuhkan pertolongan Allah.</p>
+    <p>Dengan demikian, Basmalah mendidik seorang Muslim agar tidak sombong. Seseorang boleh memiliki kecerdasan, kekuatan, pengalaman, harta, jabatan, atau kemampuan. Namun semua itu tidak menjadikannya tidak membutuhkan Allah.</p>
+    <div class="quote">Semakin besar kemampuan seseorang, seharusnya semakin besar pula kesadarannya bahwa semua kemampuan tersebut adalah pemberian Allah.</div>
+  </section>
+
+  <!-- 21 -->
+  <section class="sec">
+    <h2><span class="num">٢١</span> Pelajaran Besar yang Terkandung dalam Basmalah</h2>
+    <ol>
+      <li><strong>Basmalah Mengajarkan Tauhid</strong> — Kita memulai dengan nama Allah, bukan dengan menggantungkan diri kepada selain-Nya.</li>
+      <li><strong>Basmalah Mengajarkan Ketergantungan kepada Allah</strong> — Kita memiliki kemampuan, tetapi tetap membutuhkan pertolongan Allah.</li>
+      <li><strong>Basmalah Mengajarkan Usaha</strong> — Memohon pertolongan Allah tidak berarti meninggalkan sebab dan usaha.</li>
+      <li><strong>Basmalah Mengajarkan Tawakal</strong> — Setelah berusaha, seorang Muslim menyerahkan hasilnya kepada Allah.</li>
+      <li><strong>Basmalah Mengajarkan Harapan</strong> — Penyebutan <span class="ar">الرَّحْمَن الرَّحِيم</span> membuat seorang hamba selalu berharap kepada rahmat Allah.</li>
+      <li><strong>Basmalah Mengajarkan Pengagungan</strong> — Nama Allah didahulukan sebelum aktivitas manusia.</li>
+      <li><strong>Basmalah Menghubungkan Kehidupan dengan Ibadah</strong> — Aktivitas sehari-hari seorang Muslim tidak harus terlepas dari Allah.</li>
+    </ol>
+  </section>
+
+  <!-- PENUTUP -->
+  <section class="sec">
+    <h2><span class="num">✓</span> Penutup</h2>
+    <p>Kalimat <span class="ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</span> bukanlah sekadar kalimat pembuka yang diucapkan tanpa pemahaman.</p>
+    <p>Di dalamnya terkandung: tauhid, pengagungan kepada Allah, permohonan pertolongan, harapan terhadap rahmat, pencarian keberkahan, tawakal, dan penghambaan kepada Allah سبحانه وتعالى.</p>
+    <ul>
+      <li>Huruf <strong>باء</strong> mengingatkan kita bahwa kita membutuhkan pertolongan Allah.</li>
+      <li>Lafaz <strong>اسم</strong> mengingatkan kita kepada pentingnya mengenal nama-nama Allah.</li>
+      <li>Nama <strong>الله</strong> menegaskan bahwa hanya Dia yang berhak diibadahi.</li>
+      <li>Nama <strong>الرَّحْمَن</strong> menunjukkan luasnya rahmat Allah.</li>
+      <li>Sedangkan <strong>الرَّحِيم</strong> mengingatkan kita kepada rahmat-Nya yang khusus bagi hamba-hamba yang beriman.</li>
+    </ul>
+    <div class="quote">
+      <em>"Aku memulai pekerjaan ini dengan nama Allah. Aku membutuhkan pertolongan-Nya. Aku mengharap keberkahan dan rahmat-Nya. Aku akan berusaha menempuh sebab yang benar, lalu aku bertawakal kepada-Nya."</em>
+    </div>
+    <p>Apabila Basmalah dipahami dan diamalkan dengan benar, maka ia tidak lagi menjadi sekadar ucapan pembuka, tetapi menjadi cara seorang Muslim menjalani kehidupannya: selalu memulai dengan Allah, bergantung kepada Allah, berusaha karena Allah, dan berharap kepada Allah سبحانه وتعالى.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <div class="quiz-wrap" id="quizSection">
+    <div class="quiz-head">
+      <h2>📝 Uji Pemahaman</h2>
+      <p>20 soal pilihan ganda tentang Basmalah</p>
+    </div>
+
+    <div id="quizBody">
+      <div class="q-counter">
+        <span id="qNumber">Soal 1 dari 20</span>
+        <span id="qScore">Skor: 0</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div id="explanationBox"></div>
+    </div>
+
+    <div id="resultBox" style="display:none;"></div>
+  </div>
+
+</main>
+
+<footer>
+  Kajian Tafsir — Basmalah · Materi pembelajaran interaktif
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= SETTINGS ================= */
+const body = document.body;
+const gearBtn = document.getElementById('gearBtn');
+const settingsPanel = document.getElementById('settingsPanel');
+
+gearBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  settingsPanel.classList.toggle('open');
+});
+
+document.addEventListener('click', (e) => {
+  if (!settingsPanel.contains(e.target) && e.target !== gearBtn) {
+    settingsPanel.classList.remove('open');
+  }
+});
+
+/* --- Theme --- */
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    body.setAttribute('data-theme', btn.dataset.theme);
+  });
+});
+
+/* --- Arabic Font --- */
+document.querySelectorAll('.font-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.documentElement.style.setProperty('--arabic-font', btn.dataset.font);
+  });
+});
+
+/* --- Font Size --- */
+let currentSize = 16;
+const sizeValue = document.getElementById('sizeValue');
+const sizeUp = document.getElementById('sizeUp');
+const sizeDown = document.getElementById('sizeDown');
+
+function applySize() {
+  document.documentElement.style.fontSize = currentSize + 'px';
+  sizeValue.textContent = currentSize + ' px';
+}
+sizeUp.addEventListener('click', () => {
+  if (currentSize < 24) { currentSize += 1; applySize(); }
+});
+sizeDown.addEventListener('click', () => {
+  if (currentSize > 13) { currentSize -= 1; applySize(); }
+});
+applySize();
+
+/* ================= QUIZ DATA ================= */
+const quizData = [
+  {
+    q: "Istilah untuk ucapan lengkap بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ adalah ...",
+    options: ["Tasmiyah", "Basmalah", "Hamdalah", "Tahlil"],
+    answer: 1,
+    explain: "Basmalah (البسملة) adalah bentuk lengkap penyebutan nama Allah yang disertai dua nama-Nya, yaitu الرَّحْمَن dan الرَّحِيم."
+  },
+  {
+    q: "Bentuk singkat yang cukup menyebut nama Allah (بِسْمِ اللهِ) disebut ...",
+    options: ["Basmalah", "Tasmiyah", "Talbiyah", "Tasbih"],
+    answer: 1,
+    explain: "Tasmiyah (التسمية) adalah bentuk singkat, yaitu بِسْمِ اللهِ."
+  },
+  {
+    q: "Surah dalam Al-Qur'an yang tidak diawali dengan Basmalah adalah ...",
+    options: ["Al-Fatihah", "An-Naml", "At-Taubah", "Al-Baqarah"],
+    answer: 2,
+    explain: "Basmalah terdapat pada awal surah-surah Al-Qur'an, kecuali Surah At-Taubah."
+  },
+  {
+    q: "Basmalah secara khusus terdapat dalam Surah An-Naml, yaitu dalam kisah ...",
+    options: ["Nabi Musa عليه السلام", "Nabi Sulaiman عليه السلام", "Nabi Nuh عليه السلام", "Nabi Ibrahim عليه السلام"],
+    answer: 1,
+    explain: "Basmalah terdapat dalam surat Nabi Sulaiman عليه السلام: إِنَّهُ مِنْ سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ."
+  },
+  {
+    q: "Huruf « بِـ » dalam Basmalah berkaitan dengan ...",
+    options: ["Kata benda yang jelas", "Kata kerja yang tidak disebutkan secara langsung", "Huruf jar tanpa makna", "Kata tanya"],
+    answer: 1,
+    explain: "Huruf باء berkaitan dengan kata kerja yang tidak disebutkan, seakan-akan berkata: بِسْمِ اللهِ أَفْعَلُ."
+  },
+  {
+    q: "Hikmah tidak disebutkannya kata kerja dalam Basmalah adalah ...",
+    options: ["Agar Basmalah berlaku umum untuk berbagai aktivitas", "Agar Basmalah lebih pendek", "Agar mudah dihafal anak-anak", "Agar tidak perlu dipahami maknanya"],
+    answer: 0,
+    explain: "Karena kata kerja tidak disebutkan secara spesifik, Basmalah dapat digunakan dalam berbagai keadaan: makan, menulis, belajar, bepergian, dan lainnya."
+  },
+  {
+    q: "Menurut salah satu pendapat, kata « اسم » berasal dari kata السُّمُوّ yang bermakna ...",
+    options: ["العَلامة (tanda)", "العلو (ketinggian)", "العِلم (ilmu)", "العَمل (amal)"],
+    answer: 1,
+    explain: "Pendapat ini menghubungkan kata اسم dengan makna العلو (ketinggian), karena nama mengangkat sesuatu dari ketidakterkenalan menjadi dikenal."
+  },
+  {
+    q: "Pendapat lain tentang asal kata « اسم » menghubungkannya dengan الوَسْم yang bermakna ...",
+    options: ["العَلامة (tanda atau penanda)", "العلو (ketinggian)", "الرحمة (kasih sayang)", "العبادة (ibadah)"],
+    answer: 0,
+    explain: "Pendapat ini menghubungkan اسم dengan makna العَلامة, karena nama menjadi tanda yang membedakan sesuatu dari yang lain."
+  },
+  {
+    q: "Nama « الله » dikenal dengan istilah ...",
+    options: ["Lafzul Jalalah", "Lafzul Ghurrah", "Lafzul Amr", "Lafzul Kalam"],
+    answer: 0,
+    explain: "Kata الله dikenal sebagai Lafzul Jalalah, yaitu nama Allah yang memiliki kedudukan sangat agung."
+  },
+  {
+    q: "Kata الإله yang berkaitan dengan asal kata « الله » bermakna ...",
+    options: ["المعبود (yang disembah)", "الخالق (yang menciptakan)", "الرازق (yang memberi rezeki)", "الغفور (yang mengampuni)"],
+    answer: 0,
+    explain: "الإله bermakna المعبود (yang disembah). Dari sini terdapat hubungan kuat antara nama الله dengan makna الألوهية (hak untuk diibadahi)."
+  },
+  {
+    q: "Mengakui Allah sebagai pencipta, pemberi rezeki, dan pengatur alam disebut tauhid ...",
+    options: ["Tauhid Uluhiyah", "Tauhid Rububiyah", "Tauhid Asma' wa Sifat", "Tauhid Nubuwwah"],
+    answer: 1,
+    explain: "Tauhid Rububiyah berkaitan dengan keyakinan bahwa Allah adalah Pencipta, Pemberi rezeki, Pengatur alam, dan Penguasa seluruh makhluk."
+  },
+  {
+    q: "Mengesakan Allah sebagai satu-satunya yang berhak disembah disebut tauhid ...",
+    options: ["Tauhid Rububiyah", "Tauhid Uluhiyah", "Tauhid Asma' wa Sifat", "Tauhid Risalah"],
+    answer: 1,
+    explain: "Tauhid Uluhiyah berarti mengesakan Allah dalam ibadah, hanya beribadah kepada Allah dan tidak mempersekutukan-Nya."
+  },
+  {
+    q: "Makna utama kalimat لَا إِلَهَ إِلَّا اللهُ adalah ...",
+    options: ["Tidak ada pencipta selain Allah", "Tidak ada sesembahan yang berhak disembah selain Allah", "Allah adalah pengatur alam", "Allah adalah Maha Pengasih"],
+    answer: 1,
+    explain: "Makna utamanya bukan sekadar 'tidak ada pencipta selain Allah', tetapi 'tidak ada sesembahan yang berhak disembah selain Allah'."
+  },
+  {
+    q: "Nama الرَّحْمَن menunjukkan rahmat Allah yang ...",
+    options: ["Khusus bagi orang beriman", "Umum, meliputi seluruh makhluk", "Hanya di akhirat", "Hanya bagi binatang"],
+    answer: 1,
+    explain: "الرَّحْمَن menunjukkan luasnya rahmat Allah yang meliputi seluruh makhluk di dunia, baik mukmin maupun kafir, bahkan binatang."
+  },
+  {
+    q: "Nama الرَّحِيم menunjukkan rahmat Allah yang ...",
+    options: ["Umum bagi semua makhluk", "Khusus bagi hamba-hamba-Nya yang beriman", "Hanya di dunia", "Hanya bagi orang kafir"],
+    answer: 1,
+    explain: "الرَّحِيم menunjukkan rahmat Allah yang khusus bagi hamba-hamba-Nya yang beriman, seperti iman, hidayah, ampunan, dan keselamatan di akhirat."
+  },
+  {
+    q: "Nilai dalam Basmalah yang berarti 'memohon pertolongan kepada Allah' adalah ...",
+    options: ["Tabarruk", "Tawakal", "Isti'anah", "Raja'"],
+    answer: 2,
+    explain: "Isti'anah berarti memohon pertolongan kepada Allah, menyadari bahwa pertolongan Allah-lah yang membuat amal menjadi mudah."
+  },
+  {
+    q: "Nilai dalam Basmalah yang berarti 'mengharap keberkahan' adalah ...",
+    options: ["Tabarruk", "Isti'anah", "Tawakal", "Akhdzul asbab"],
+    answer: 0,
+    explain: "Tabarruk berarti memohon keberkahan dari Allah سبحانه وتعالى."
+  },
+  {
+    q: "Istilah « Akhdzul asbab » dalam Basmalah berarti ...",
+    options: ["Meninggalkan usaha sepenuhnya", "Menempuh sebab dan usaha", "Berserah tanpa berbuat apa pun", "Mengandalkan kemampuan diri"],
+    answer: 1,
+    explain: "Akhdzul asbab berarti menempuh sebab. Basmalah bukan pengganti usaha; kita berbuat, meniatkan, dan berazam, lalu memohon pertolongan Allah."
+  },
+  {
+    q: "Menurut pembahasan adab komunikasi, ketika berbicara sebaiknya dimulai dengan ...",
+    options: ["بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ", "السَّلَامُ عَلَيْكُمْ", "الْحَمْدُ لِلَّهِ", "سُبْحَانَ اللهِ"],
+    answer: 1,
+    explain: "Berbicara dimulai dengan السَّلَامُ عَلَيْكُمْ karena berbicara adalah ucapan; sedangkan menulis pesan/SMS dimulai dengan Basmalah karena menulis dipandang sebagai risalah."
+  },
+  {
+    q: "Sikap yang benar terhadap klaim tafsir yang tidak memiliki dalil jelas, seperti 'seluruh makna Basmalah tersimpul dalam huruf باء', adalah ...",
+    options: ["Menerimanya karena terdengar indah", "Menolaknya dan kembali kepada dalil, kaidah bahasa, serta pemahaman ulama", "Menyebarkannya agar banyak yang tahu", "Menganggapnya sebagai rahasia Al-Qur'an"],
+    answer: 1,
+    explain: "Klaim semacam itu tidak boleh diterima hanya karena terdengar indah. Dalam tafsir, harus kembali kepada dalil, penjelasan yang benar, kaidah bahasa, dan pemahaman ulama yang memiliki dasar ilmu."
+  }
+];
+
+/* ================= QUIZ LOGIC ================= */
+const TOTAL = quizData.length;
+let currentIndex = 0;
+let score = 0;           // skor: benar pada percobaan pertama
+let firstAttempt = true;
+let answeredCorrectly = false;
+
+const qNumber = document.getElementById('qNumber');
+const qScore = document.getElementById('qScore');
+const progressFill = document.getElementById('progressFill');
+const questionText = document.getElementById('questionText');
+const optionsBox = document.getElementById('optionsBox');
+const explanationBox = document.getElementById('explanationBox');
+const quizBody = document.getElementById('quizBody');
+const resultBox = document.getElementById('resultBox');
+const toastEl = document.getElementById('toast');
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* --- Toast --- */
+let toastTimer = null;
+function showToast(msg, type) {
+  clearTimeout(toastTimer);
+  toastEl.textContent = msg;
+  toastEl.className = 'toast ' + type + ' show';
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('show');
+  }, 1400);
+}
+
+/* --- Render Question --- */
+function renderQuestion() {
+  if (currentIndex >= TOTAL) {
+    showResult();
+    return;
+  }
+
+  answeredCorrectly = false;
+  firstAttempt = true;
+  explanationBox.innerHTML = '';
+
+  const item = quizData[currentIndex];
+
+  qNumber.textContent = `Soal ${currentIndex + 1} dari ${TOTAL}`;
+  qScore.textContent = `Skor: ${score}`;
+  progressFill.style.width = `${(currentIndex / TOTAL) * 100}%`;
+
+  questionText.textContent = item.q;
+
+  optionsBox.innerHTML = '';
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => handleAnswer(i, btn));
+    optionsBox.appendChild(btn);
+  });
+}
+
+/* --- Handle Answer --- */
+function handleAnswer(selected, btnEl) {
+  if (answeredCorrectly) return;
+
+  const item = quizData[currentIndex];
+  const buttons = Array.from(optionsBox.querySelectorAll('.option'));
+
+  if (selected === item.answer) {
+    // BENAR
+    answeredCorrectly = true;
+    btnEl.classList.add('correct');
+    buttons.forEach(b => b.disabled = true);
+
+    if (firstAttempt) score++;
+    qScore.textContent = `Skor: ${score}`;
+
+    showToast('✓ Jawaban Benar!', 'ok');
+
+    explanationBox.innerHTML = `<div class="explanation"><strong>✓ Benar!</strong> ${item.explain}</div>`;
+
+    setTimeout(() => {
+      currentIndex++;
+      if (currentIndex >= TOTAL) {
+        progressFill.style.width = '100%';
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    }, 1000);
+
+  } else {
+    // SALAH
+    firstAttempt = false;
+    btnEl.classList.add('wrong');
+    btnEl.disabled = true;
+
+    showToast('✗ Salah — Pilih jawaban lain!', 'err');
+  }
+}
+
+/* --- Show Result --- */
+function showResult() {
+  quizBody.style.display = 'none';
+  resultBox.style.display = 'block';
+
+  const percent = Math.round((score / TOTAL) * 100);
+
+  let emoji, title, msg;
+  if (percent === 100) {
+    emoji = '🏆';
+    title = 'Masya Allah — Sempurna!';
+    msg = 'Anda menjawab seluruh soal dengan benar pada percobaan pertama. Pemahaman Anda tentang Basmalah sangat baik. Barakallahu fiik, teruslah mengamalkan ilmunya.';
+  } else if (percent >= 80) {
+    emoji = '🌟';
+    title = 'Luar Biasa!';
+    msg = 'Pemahaman Anda tentang Basmalah sudah sangat baik. Pertahankan semangat belajar dan amalkan apa yang telah dipahami.';
+  } else if (percent >= 60) {
+    emoji = '👍';
+    title = 'Bagus, Terus Tingkatkan!';
+    msg = 'Anda sudah memahami sebagian besar materi. Baca kembali bagian yang belum dikuasai agar pemahaman semakin kuat.';
+  } else if (percent >= 40) {
+    emoji = '📖';
+    title = 'Cukup Baik — Mari Belajar Lagi';
+    msg = 'Masih banyak bagian yang perlu dipelajari ulang. Tenang, jangan menyerah — pelajari kembali artikelnya, lalu ulangi kuis ini.';
+  } else {
+    emoji = '💪';
+    title = 'Jangan Menyerah!';
+    msg = 'Belajar itu proses. Baca kembali materi Basmalah dengan tenang, lalu coba kuis ini sekali lagi. Anda pasti bisa lebih baik!';
+  }
+
+  resultBox.innerHTML = `
+    <div class="result-box">
+      <span class="result-emoji">${emoji}</span>
+      <div class="result-score">${score}<small> / ${TOTAL}</small></div>
+      <div class="result-percent">Nilai: ${percent}%</div>
+      <div class="result-title">${title}</div>
+      <p class="result-msg">${msg}</p>
+      <button class="btn" id="restartBtn">🔄 Ulangi Kuis</button>
+    </div>
+  `;
+
+  document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* --- Restart --- */
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  firstAttempt = true;
+  answeredCorrectly = false;
+
+  resultBox.style.display = 'none';
+  quizBody.style.display = 'block';
+  progressFill.style.width = '0%';
+
+  renderQuestion();
+  quizBody.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* --- Init --- */
+renderQuestion();
+</script>
+
+</body>
+</html>
