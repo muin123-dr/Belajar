@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilmu Tajwid</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ VARIABEL & TEMA ============ */
+:root{
+  --bg:#fdfaf3;
+  --card:#ffffff;
+  --bar:rgba(253,250,243,.92);
+  --text:#2b2118;
+  --muted:#6b5c4a;
+  --accent:#0f7b5f;
+  --accent-soft:rgba(15,123,95,.08);
+  --border:rgba(0,0,0,.08);
+  --shadow:0 2px 12px rgba(0,0,0,.06);
+  --font:'Amiri', 'Scheherazade New', serif;
+  --fs:17px;
+}
+
+body[data-theme="kertas"]{
+  --bg:#fdfaf3; --card:#ffffff; --bar:rgba(253,250,243,.92);
+  --text:#2b2118; --muted:#6b5c4a; --accent:#0f7b5f; --accent-soft:rgba(15,123,95,.08);
+  --border:rgba(0,0,0,.08); --shadow:0 2px 12px rgba(0,0,0,.06);
+}
+body[data-theme="kuning"]{
+  --bg:#e7d9ae; --card:#f3e8c4; --bar:rgba(231,217,174,.93);
+  --text:#3b2a12; --muted:#6b5227; --accent:#8a6a1f; --accent-soft:rgba(138,106,31,.12);
+  --border:rgba(59,42,18,.18); --shadow:0 2px 12px rgba(59,42,18,.12);
+}
+body[data-theme="hijau"]{
+  --bg:#e8f1e8; --card:#f5fbf5; --bar:rgba(232,241,232,.93);
+  --text:#1e3826; --muted:#4d6b55; --accent:#1f6b45; --accent-soft:rgba(31,107,69,.09);
+  --border:rgba(30,56,38,.12); --shadow:0 2px 12px rgba(30,56,38,.08);
+}
+body[data-theme="biru"]{
+  --bg:#e9eff7; --card:#f7fafd; --bar:rgba(233,239,247,.93);
+  --text:#1d2c40; --muted:#4a6076; --accent:#1f5a8a; --accent-soft:rgba(31,90,138,.09);
+  --border:rgba(29,44,64,.12); --shadow:0 2px 12px rgba(29,44,64,.08);
+}
+body[data-theme="gelap"]{
+  --bg:#14161a; --card:#1c2026; --bar:rgba(20,22,26,.93);
+  --text:#e6e0d4; --muted:#a39b8a; --accent:#4fb98a; --accent-soft:rgba(79,185,138,.12);
+  --border:rgba(255,255,255,.09); --shadow:0 2px 12px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:var(--fs);
+  line-height:1.75;
+  transition:background .3s ease, color .3s ease;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ============ HEADER (STICKY, TIPIS) ============ */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  background:var(--bar);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.brand{
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+.brand span.orn{font-size:15px;opacity:.85;}
+.icon-btn{
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:transparent;
+  color:var(--accent);
+  font-size:17px;
+  cursor:pointer;
+  transition:background .2s, transform .2s;
+  font-family:inherit;
+}
+.icon-btn:hover{background:var(--accent-soft);}
+.icon-btn:active{transform:scale(.94);}
+
+/* ============ KONTEN ============ */
+main{
+  max-width:760px;
+  margin:0 auto;
+  padding:18px 14px 60px;
+}
+.ornament{
+  text-align:center;
+  color:var(--accent);
+  font-size:20px;
+  opacity:.55;
+  margin:4px 0 18px;
+  letter-spacing:6px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:background .3s ease, border-color .3s ease;
+}
+.card-head{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  background:transparent;
+  border:none;
+  color:inherit;
+  font-family:inherit;
+  font-size:1em;
+  cursor:pointer;
+  text-align:left;
+  line-height:1.4;
+}
+.card-head:hover{background:var(--accent-soft);}
+.card-num{
+  min-width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:8px;
+  background:var(--accent);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  flex-shrink:0;
+}
+body[data-theme="gelap"] .card-num{color:#14161a;}
+.card-title{flex:1;font-weight:700;letter-spacing:.2px;}
+.chev{
+  color:var(--accent);
+  font-size:14px;
+  transition:transform .25s ease;
+  flex-shrink:0;
+}
+.card.open .chev{transform:rotate(180deg);}
+
+.card-body{
+  display:none;
+  padding:0 16px 18px;
+}
+.card.open .card-body{
+  display:block;
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(-6px);}
+  to{opacity:1;transform:none;}
+}
+
+.point{margin-bottom:6px;}
+.point h3{
+  font-size:1em;
+  color:var(--accent);
+  margin:18px 0 6px;
+  padding-inline-start:10px;
+  border-inline-start:3px solid var(--accent);
+  line-height:1.5;
+}
+.point:first-child h3{margin-top:6px;}
+p{margin:8px 0;}
+.muted{color:var(--muted);font-size:.92em;}
+
+.list{
+  list-style:none;
+  padding:0;
+  margin:10px 0;
+}
+.list li{
+  position:relative;
+  padding-inline-start:22px;
+  margin-bottom:8px;
+}
+.list li::before{
+  content:"۞";
+  position:absolute;
+  inset-inline-start:0;
+  color:var(--accent);
+  font-size:.85em;
+  top:2px;
+  opacity:.8;
+}
+
+/* ============ ARAB & KUTIPAN ============ */
+.ar{
+  direction:rtl;
+  unicode-bidi:isolate;
+  text-align:right;
+  font-size:1.28em;
+  line-height:2.05;
+  margin:10px 0;
+  color:var(--text);
+  font-weight:700;
+}
+.ar-inline{
+  direction:rtl;
+  unicode-bidi:isolate;
+  font-size:1.12em;
+  font-weight:700;
+  color:var(--accent);
+}
+
+.quote{
+  margin:12px 0;
+  padding:10px 14px;
+  background:var(--accent-soft);
+  border-inline-start:3px solid var(--accent);
+  border-radius:8px;
+}
+.quote .ar{margin:0 0 6px;font-size:1.22em;}
+.tr{
+  font-style:italic;
+  color:var(--muted);
+  font-size:.92em;
+  margin:0;
+  line-height:1.7;
+}
+
+.hadits{
+  margin:14px 0;
+  padding:14px;
+  border:1px dashed var(--accent);
+  border-radius:12px;
+  background:var(--accent-soft);
+}
+
+/* ============ PANEL PENGATURAN ============ */
+.settings-panel{
+  position:fixed;
+  top:54px;
+  right:12px;
+  z-index:60;
+  width:min(330px, calc(100vw - 24px));
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 12px 34px rgba(0,0,0,.22);
+  padding:14px;
+  display:none;
+  max-height:calc(100vh - 80px);
+  overflow-y:auto;
+}
+.settings-panel.open{display:block;animation:fadeIn .22s ease;}
+.set-group{margin-bottom:14px;}
+.set-group:last-child{margin-bottom:0;}
+.set-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:8px;
+  display:block;
+}
+.opts{display:flex;flex-wrap:wrap;gap:7px;}
+.opt{
+  padding:7px 11px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  font-family:inherit;
+  font-size:13px;
+  line-height:1.2;
+  transition:all .2s;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.opt:hover{background:var(--accent-soft);}
+.opt.active{
+  border-color:var(--accent);
+  color:var(--accent);
+  font-weight:700;
+  background:var(--accent-soft);
+}
+.swatch{
+  width:14px;height:14px;border-radius:4px;
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.fs-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.fs-btn{
+  width:38px;height:38px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--accent);
+  font-size:19px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .2s;
+}
+.fs-btn:hover{background:var(--accent-soft);}
+.fs-val{
+  min-width:52px;
+  text-align:center;
+  font-weight:700;
+  color:var(--text);
+  font-size:14px;
+}
+
+/* ============ TOMBOL KE ATAS ============ */
+.to-top{
+  position:fixed;
+  right:16px;
+  bottom:20px;
+  z-index:55;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--accent);
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity .3s, transform .3s, background .3s;
+  font-family:inherit;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{background:var(--accent-soft);}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--border);
+  background:var(--card);
+  padding:22px 14px 28px;
+  text-align:center;
+  transition:background .3s;
+}
+footer img{
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  border-radius:12px;
+  display:block;
+  margin:0 auto 10px;
+}
+footer .fname{
+  font-size:14px;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.5px;
+}
+footer .fsub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+footer .far{font-size:13px;color:var(--muted);margin-top:10px;direction:rtl;unicode-bidi:isolate;}
+
+@media (max-width:520px){
+  main{padding:14px 11px 60px;}
+  .card-head{padding:13px 13px;}
+  .card-body{padding:0 13px 16px;}
+  .ar{font-size:1.2em;}
+}
+</style>
+</head>
+
+<body data-theme="kertas">
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <div class="brand"><span class="orn">۞</span> Ilmu Tajwid</div>
+  <button class="icon-btn" id="settingsBtn" aria-label="Pengaturan">⚙</button>
+</header>
+
+<main>
+
+  <div class="ornament">۞ ❁ ۞</div>
+
+  <!-- ============ CARD 1: DEFINISI ============ -->
+  <div class="card">
+    <button class="card-head">
+      <span class="card-num">١</span>
+      <span class="card-title">Definisi Ilmu Tajwid</span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="card-body">
+
+      <div class="point">
+        <h3>A. Secara Bahasa (Lughatan)</h3>
+        <p>Semua kitab klasik sepakat bahwa kata <strong>Tajwid</strong>
+        (<span class="ar-inline" lang="ar">التجويد</span>) berasal dari kata
+        <em>jawwada – yujawwidu – tajwidan</em>, yang secara bahasa berarti:</p>
+        <ul class="list">
+          <li><span class="ar-inline" lang="ar">التحسين</span> (<em>At-Tahsin</em>):
+              memperbaiki atau membuat sesuatu menjadi baik dan indah.</li>
+          <li><span class="ar-inline" lang="ar">الإتقان</span> (<em>Al-Itqan</em>):
+              melakukan sesuatu dengan sungguh-sungguh, teliti, dan sempurna.</li>
+        </ul>
+      </div>
+
+      <div class="point">
+        <h3>B. Secara Istilah menurut Kitab-Kitab Rujukan</h3>
+
+        <p><strong>1. Al-Muqaddimah Al-Jazariyyah &amp; Syarahnya</strong><br>
+        <span class="muted">Imam Al-Jazari dan para pensyarahnya (seperti dalam
+        <em>Fathu Rabbi al-Bariyyah</em>) mendefinisikan tajwid sebagai:</span></p>
+        <blockquote class="quote">
+          <p class="ar" lang="ar">إِخْرَاجُ كُلِّ حَرْفٍ مِنْ مَخْرَجِهِ مَعَ إِعْطَائِهِ حَقَّهُ وَمُسْتَحَقَّهُ</p>
+          <p class="tr">“Mengeluarkan setiap huruf dari makhraj-nya dengan memberikan
+          <em>hak</em> dan <em>mustahak</em>-nya.”</p>
+        </blockquote>
+        <p class="muted"><strong>Keterangan:</strong> “Hak” huruf adalah sifat-sifat asli
+        yang selalu melekat padanya (seperti <em>jahr</em>, <em>syiddah</em>), sedangkan
+        “mustahak” adalah sifat-sifat yang terkadang muncul tergantung kondisi
+        (seperti <em>tafkhim</em>, <em>tarqiq</em>, atau <em>idgham</em>).</p>
+
+        <p><strong>2. Tuhfatul Athfal &amp; Syarahnya (Fathu Dzi al-Jalal)</strong><br>
+        <span class="muted">Syekh Sulaiman Al-Jamzuri dan para pensyarahnya
+        mendefinisikan tajwid sebagai:</span></p>
+        <blockquote class="quote">
+          <p class="ar" lang="ar">عِلْمٌ يُعْرَفُ بِهِ كَيْفِيَّةُ النُّطْقِ بِالْكَلِمَاتِ الْقُرْآنِيَّةِ عَلَى الْكَيْفِيَّةِ الَّتِي أُنْزِلَ بِهَا عَلَى النَّبِيِّ الْكَرِيمِ</p>
+          <p class="tr">“Ilmu yang menjelaskan tata cara mengucapkan kata-kata Al-Qur’an
+          sesuai dengan cara yang diturunkan kepada Nabi Muhammad ﷺ.”</p>
+        </blockquote>
+
+        <p><strong>3. Hidayat al-Mustafid</strong><br>
+        <span class="muted">Syekh Muhammad al-Mahmud menekankan pada aspek pemenuhan
+        hak huruf:</span></p>
+        <blockquote class="quote">
+          <p class="ar" lang="ar">عِلْمٌ يُعْرَفُ بِهِ إِعْطَاءُ كُلِّ حَرْفٍ حَقَّهُ مَخْرَجًا وَصِفَةً</p>
+          <p class="tr">“Ilmu yang diketahui dengannya cara memberikan hak setiap huruf,
+          baik dari segi makhraj maupun sifatnya.”</p>
+        </blockquote>
+
+        <p><strong>4. Ghayat al-Murid fi ‘Ilm al-Tajwid</strong><br>
+        <span class="muted">Syekh ‘Atiyyah Qabil Nasr menyempurnakan definisi klasik
+        dengan menambahkan aspek keteraturan:</span></p>
+        <blockquote class="quote">
+          <p class="ar" lang="ar">إِعْطَاءُ الْحُرُوفِ حُقُوقَهَا، وَتَرْتِيبُهَا مَرَاتِبَهَا، وَرَدُّ الْحَرْفِ إِلَى مَخْرَجِهِ</p>
+          <p class="tr">“Memberikan hak-hak huruf, mengatur tingkatan-tingkatannya,
+          dan mengembalikan huruf ke makhraj aslinya.”</p>
+        </blockquote>
+      </div>
+
+      <div class="point">
+        <h3>Kesimpulan: Definisi Ilmu Tajwid yang Paling Pas</h3>
+        <p>Berdasarkan sintesis (penarikan benang merah) dari semua definisi di atas,
+        definisi Ilmu Tajwid yang paling komprehensif, akurat, dan pas adalah:</p>
+        <blockquote class="quote">
+          <p class="tr" style="font-style:normal;color:var(--text);font-size:1em;">
+          “<strong>Ilmu Tajwid</strong> adalah ilmu yang mempelajari kaidah-kaidah dan
+          aturan-aturan untuk mengucapkan huruf-huruf Al-Qur’an secara benar, dengan cara
+          mengeluarkan setiap huruf dari makhraj-nya, serta memberikan <em>hak</em>
+          (sifat-sifat asli yang wajib) dan <em>mustahak</em>-nya (sifat-sifat tambahan
+          yang bersifat kondisional) sebagaimana yang diturunkan kepada Rasulullah ﷺ,
+          sehingga tercapai bacaan yang indah (<em>tahsin</em>), sempurna (<em>itqan</em>),
+          dan terhindar dari kesalahan (<em>lahn</em>).”</p>
+        </blockquote>
+
+        <p><strong>Mengapa definisi ini yang paling pas?</strong> Definisi ini mencakup
+        4 unsur fundamental yang tidak boleh dipisahkan dalam ilmu tajwid:</p>
+        <ul class="list">
+          <li><strong>Objeknya:</strong> khusus huruf-huruf Al-Qur’an
+              (bukan bahasa Arab secara umum).</li>
+          <li><strong>Metodenya:</strong> mengenal <em>makhraj</em> (tempat keluar huruf)
+              dan <em>sifat</em> (karakteristik huruf).</li>
+          <li><strong>Standar Validitasnya:</strong> bersifat <em>tawqifi</em> (mengikuti
+              cara baca yang diturunkan melalui sanad yang bersambung kepada Rasulullah ﷺ,
+              bukan sekadar logika bahasa).</li>
+          <li><strong>Tujuannya:</strong> mencapai <em>At-Tahsin</em> (keindahan bacaan)
+              dan <em>Al-Itqan</em> (ketepatan / keterbebasan dari kesalahan
+              <em>lahn jali</em> maupun <em>lahn khafi</em>).</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ CARD 2: URGENSI ============ -->
+  <div class="card">
+    <button class="card-head">
+      <span class="card-num">٢</span>
+      <span class="card-title">Urgensi Ilmu Tajwid</span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="card-body">
+
+      <div class="point">
+        <h3>A. Dari Al-Muqaddimah Al-Jazariyyah dan Syarahnya</h3>
+        <p>Imam Ibn al-Jazari memberikan penegasan hukum yang sangat keras dan tidak bisa
+        ditawar dalam bait yang sangat masyhur:</p>
+        <div class="hadits">
+          <p class="ar" lang="ar">وَالأَخْذُ بِالتَّجْوِيدِ حَتْمٌ لَازِمُ &nbsp;۞&nbsp; مَنْ لَمْ يُصَحِّحِ الْقُرْآنَ آثِمُ</p>
+          <p class="tr">“Mengambil (belajar dan mengamalkan) tajwid adalah suatu keharusan
+          yang pasti… Barangsiapa yang tidak memperbaiki (membaca dengan benar) Al-Qur’an,
+          maka ia berdosa.”</p>
+        </div>
+        <p class="muted">Para pensyarah menjelaskan bahwa kata
+        <span class="ar-inline" lang="ar">آثِمُ</span> (berdosa) di sini merujuk pada
+        jatuhnya seseorang ke dalam <em>lahn jali</em> (kesalahan fatal yang mengubah makna),
+        yang hukumnya haram dan berdosa bagi setiap muslim yang membaca Al-Qur’an.</p>
+      </div>
+
+      <div class="point">
+        <h3>B. Dari Tuhfatul Athfal dan Syarahnya (Fathu Dzi al-Jalal)</h3>
+        <p>Syekh Sulaiman Al-Jamzuri menyusun kitab ini sebagai respons terhadap kebutuhan
+        mendesak untuk menjaga kemurnian bacaan. Para pensyarahnya menekankan bahwa:</p>
+        <ul class="list">
+          <li>Tujuan utama mempelajari matan ini adalah untuk <strong>menjaga lisan dari
+              kesalahan (<em>lahn</em>)</strong> saat membaca Al-Qur’an, karena membaca
+              tanpa tajwid berpotensi mengubah makna-makna yang dikandung oleh Kalamullah.</li>
+          <li>Ilmu ini menjadi jembatan untuk meniru cara baca yang “diturunkan”
+              (<em>tawqifi</em>), bukan hasil rekayasa lidah Arab semata.</li>
+        </ul>
+      </div>
+
+      <div class="point">
+        <h3>C. Dari Hidayat al-Mustafid dan Ghayat al-Murid</h3>
+        <p>Syekh Muhammad al-Mahmud (penulis <em>Hidayat al-Mustafid</em>) dan Syekh
+        ‘Atiyyah Qabil Nasr (penulis <em>Ghayat al-Murid</em>) merumuskan urgensi tajwid
+        dari sisi tujuan praktis dan spiritual:</p>
+        <blockquote class="quote">
+          <p class="ar" lang="ar">غَايَةُ التَّجْوِيدِ هِيَ تَمْكِينُ الْقَارِئِ مِنْ جَوْدَةِ الْقِرَاءَةِ، وَحُسْنِ الْأَدَاءِ، وَعِصْمَةِ لِسَانِهِ مِنَ اللَّحْنِ عِنْدَ تِلَاوَةِ الْقُرْآنِ الْكَرِيمِ لِكَيْ يَنَالَ رِضَا رَبِّهِ</p>
+          <p class="tr">“Gaya (tujuan) dari tajwid adalah memungkinkan pembaca untuk membaca
+          dengan berkualitas, berpenampilan baik, dan menjaga lisannya dari kesalahan
+          (<em>lahn</em>) saat membaca Al-Qur’an, agar ia meraih ridha Tuhannya…”</p>
+        </blockquote>
+      </div>
+
+      <div class="point">
+        <h3>Kesimpulan: 4 Argumen Fundamental Mengapa Wajib Mempelajari Tajwid</h3>
+
+        <p><strong>Argumen 1 — Menjaga Kemurnian Makna Kalamullah (Alasan Teologis)</strong><br>
+        Al-Qur’an adalah firman Allah yang setiap hurufnya bernilai mukjizat. Kesalahan
+        dalam membaca (disebut <em>Lahn</em>) terbagi dua:</p>
+        <ul class="list">
+          <li><strong>Lahn Jali:</strong> kesalahan yang mengubah makna (misal: membaca
+              <span class="ar-inline" lang="ar">أَنْعَمْتَ</span> menjadi
+              <span class="ar-inline" lang="ar">أَنْعَمْتُ</span>). Hukumnya haram dan berdosa.</li>
+          <li><strong>Lahn Khafi:</strong> kesalahan yang tidak mengubah makna tetapi
+              merusak keindahan dan kaidah asli (misal: meninggalkan <em>ghunnah</em>
+              atau <em>mad</em>).</li>
+        </ul>
+        <p class="muted">Kita wajib belajar tajwid agar tidak secara tidak sadar
+        “mengubah” firman Allah, yang merupakan bentuk pengkhianatan terhadap amanah wahyu.</p>
+
+        <p><strong>Argumen 2 — Hukum Syar’i yang Mengikat (Alasan Hukum)</strong><br>
+        Sebagaimana ditegaskan Imam Ibn al-Jazari, mengambil ilmu tajwid adalah
+        <em>hatmun lazim</em> (keharusan yang pasti). Para ulama sepakat bahwa mempelajari
+        teori tajwid adalah <em>fardhu kifayah</em>, tetapi mengamalkan hukum-hukumnya saat
+        membaca Al-Qur’an adalah <em>fardhu ‘ain</em> (wajib bagi setiap individu muslim)
+        untuk menghindari dosa.</p>
+        <p class="muted">Seorang muslim tidak bisa berdalih “tidak tahu” untuk membenarkan
+        kesalahan baca, karena kewajiban mempelajari dasar-dasar perbaikan bacaan sudah
+        berlaku atas dirinya.</p>
+
+        <p><strong>Argumen 3 — Meneladani Rasulullah ﷺ secara Utuh (Alasan Historis-Sanad)</strong><br>
+        Tajwid bukan ilmu bahasa yang diciptakan oleh ulama, melainkan ilmu yang
+        “diturunkan” (<em>tawqifi</em>). Rasulullah ﷺ menerima bacaan dari Jibril ‘alaihissalam,
+        dan para sahabat belajar langsung dari mulut beliau (<em>talaqqi</em>).</p>
+        <p class="muted">Mempelajari tajwid dengan sanad yang bersambung adalah satu-satunya
+        cara untuk memastikan bahwa bacaan kita hari ini sama persis dengan bacaan yang
+        dibaca oleh Rasulullah ﷺ, bukan hasil interpretasi mandiri yang rentan salah.</p>
+
+        <p><strong>Argumen 4 — Meraih Ridha Allah dan Kekhusyukan (Alasan Spiritual)</strong><br>
+        Sebagaimana dinyatakan dalam <em>Ghayat al-Murid</em>, tujuan akhir tajwid adalah
+        “menjaga lisan dari kesalahan agar meraih ridha Tuhan”. Bacaan yang indah
+        (<em>tahsin</em>) dan sempurna (<em>itqan</em>) akan memantulkan cahaya Al-Qur’an
+        ke dalam hati, baik bagi pembacanya maupun pendengarnya, sehingga memudahkan proses
+        <em>tadabbur</em> (perenungan makna).</p>
+        <p class="muted">Kita belajar tajwid bukan untuk pamer kemampuan, melainkan sebagai
+        bentuk <em>adab</em> (etika) tertinggi seorang hamba ketika berhadapan dengan Kalam
+        Tuhannya, yang pada akhirnya akan mendatangkan ketenangan jiwa dan ridha Allah ﷻ.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ CARD 3: RANGKUMAN PENUTUP ============ -->
+  <div class="card">
+    <button class="card-head">
+      <span class="card-num">٣</span>
+      <span class="card-title">Rangkuman: Satu Paragraf Kuat</span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="card-body">
+      <p class="muted">Jika Anda perlu menyampaikan ini dalam pengajaran, mukadimah karya
+      tulis, atau nasihat, Anda dapat merangkumnya dalam satu paragraf kuat seperti ini:</p>
+      <blockquote class="quote">
+        <p style="margin:0;color:var(--text);font-size:1em;line-height:1.85;">
+        “Mempelajari ilmu tajwid adalah suatu keharusan (<em>hatmun lazim</em>), bukan
+        pilihan. Sebagaimana ditegaskan oleh Imam Ibn al-Jazari, ‘Barangsiapa yang tidak
+        memperbaiki bacaan Al-Qur’annya, maka ia berdosa’. Urgensi ini didasari oleh empat
+        alasan fundamental: <strong>(1)</strong> menjaga kemurnian firman Allah dari
+        distorsi makna akibat kesalahan baca (<em>lahn</em>), <strong>(2)</strong> memenuhi
+        kewajiban syar’i untuk membaca Al-Qur’an sesuai kaidah yang diturunkan,
+        <strong>(3)</strong> menjaga ketersambungan sanad bacaan kita hingga kepada
+        Rasulullah ﷺ, dan <strong>(4)</strong> meraih ridha Allah melalui bacaan yang indah
+        (<em>tahsin</em>) dan sempurna (<em>itqan</em>). Oleh karena itu, mengabaikan ilmu
+        tajwid sama dengan mengabaikan adab tertinggi dalam berinteraksi dengan Kalamullah.”</p>
+      </blockquote>
+    </div>
+  </div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <img src="https://muin123-dr.github.io/Belajar/bhsArab/moe.png" alt="Logo Belajar Bahasa Arab">
+  <div class="fname">Belajar Bahasa Arab</div>
+  <div class="fsub">Ilmu Tajwid — Definisi &amp; Urgensi</div>
+  <div class="far">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+</footer>
+
+<!-- ============ TOMBOL KE ATAS ============ -->
+<button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
+
+<!-- ============ PANEL PENGATURAN ============ -->
+<div class="settings-panel" id="settingsPanel">
+
+  <div class="set-group">
+    <span class="set-label">Background</span>
+    <div class="opts" id="bgOpts">
+      <button class="opt" data-theme="kertas"><span class="swatch" style="background:#fdfaf3"></span>Kertas</button>
+      <button class="opt" data-theme="kuning"><span class="swatch" style="background:#e7d9ae"></span>Kitab Kuning</button>
+      <button class="opt" data-theme="hijau"><span class="swatch" style="background:#e8f1e8"></span>Hijau Lembut</button>
+      <button class="opt" data-theme="biru"><span class="swatch" style="background:#e9eff7"></span>Biru Lembut</button>
+      <button class="opt" data-theme="gelap"><span class="swatch" style="background:#14161a"></span>Mode Gelap</button>
+    </div>
+  </div>
+
+  <div class="set-group">
+    <span class="set-label">Font</span>
+    <div class="opts" id="fontOpts">
+      <button class="opt" data-font="amiri">Amiri</button>
+      <button class="opt" data-font="scheherazade">Scheherazade</button>
+      <button class="opt" data-font="naskh">Noto Naskh</button>
+      <button class="opt" data-font="lateef">Lateef</button>
+    </div>
+  </div>
+
+  <div class="set-group">
+    <span class="set-label">Ukuran Font</span>
+    <div class="fs-row">
+      <button class="fs-btn" id="fsMinus" aria-label="Perkecil">−</button>
+      <span class="fs-val" id="fsVal">17 px</span>
+      <button class="fs-btn" id="fsPlus" aria-label="Perbesar">+</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- AKORDEON ---------- */
+  document.querySelectorAll('.card-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.card').classList.toggle('open');
+    });
+  });
+
+  /* ---------- PENGATURAN ---------- */
+  var root      = document.documentElement;
+  var body      = document.body;
+  var panel     = document.getElementById('settingsPanel');
+  var settingsBtn = document.getElementById('settingsBtn');
+
+  var FONTS = {
+    amiri:       "'Amiri', 'Scheherazade New', serif",
+    scheherazade:"'Scheherazade New', 'Amiri', serif",
+    naskh:       "'Noto Naskh Arabic', 'Amiri', serif",
+    lateef:      "'Lateef', 'Amiri', serif"
+  };
+
+  var state = {
+    theme: localStorage.getItem('tj-theme') || 'kertas',
+    font:  localStorage.getItem('tj-font')  || 'amiri',
+    fs:    parseInt(localStorage.getItem('tj-fs') || '17', 10)
+  };
+
+  function markActive(containerSel, attr, value){
+    document.querySelectorAll(containerSel + ' .opt').forEach(function(b){
+      b.classList.toggle('active', b.dataset[attr] === value);
+    });
+  }
+
+  function applyTheme(t){
+    state.theme = t;
+    body.setAttribute('data-theme', t);
+    markActive('#bgOpts', 'theme', t);
+    localStorage.setItem('tj-theme', t);
+  }
+
+  function applyFont(f){
+    state.font = f;
+    root.style.setProperty('--font', FONTS[f] || FONTS.amiri);
+    markActive('#fontOpts', 'font', f);
+    localStorage.setItem('tj-font', f);
+  }
+
+  function applyFs(size){
+    state.fs = Math.min(28, Math.max(13, size));
+    root.style.setProperty('--fs', state.fs + 'px');
+    document.getElementById('fsVal').textContent = state.fs + ' px';
+    localStorage.setItem('tj-fs', state.fs);
+  }
+
+  /* Event: pilihan background */
+  document.querySelectorAll('#bgOpts .opt').forEach(function(b){
+    b.addEventListener('click', function(){ applyTheme(b.dataset.theme); });
+  });
+
+  /* Event: pilihan font */
+  document.querySelectorAll('#fontOpts .opt').forEach(function(b){
+    b.addEventListener('click', function(){ applyFont(b.dataset.font); });
+  });
+
+  /* Event: ukuran font */
+  document.getElementById('fsPlus').addEventListener('click', function(){
+    applyFs(state.fs + 1);
+  });
+  document.getElementById('fsMinus').addEventListener('click', function(){
+    applyFs(state.fs - 1);
+  });
+
+  /* Buka/tutup panel */
+  settingsBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    panel.classList.toggle('open');
+  });
+  panel.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(){
+    panel.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') panel.classList.remove('open');
+  });
+
+  /* Terapkan state awal */
+  applyTheme(state.theme);
+  applyFont(state.font);
+  applyFs(state.fs);
+
+  /* ---------- TOMBOL KE ATAS ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 160){
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+})();
+</script>
+
+</body>
+</html>
